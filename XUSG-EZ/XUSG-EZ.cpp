@@ -242,7 +242,11 @@ EZ::CommandList::uptr EZ::CommandList::MakeUnique()
 	if (Device::GetApi() == API::VULKAN) return make_unique<CommandList_VK>();
 #endif
 
+#ifdef _WIN32
 	return make_unique<CommandList_DX12>();
+#else
+	return nullptr;
+#endif
 }
 
 EZ::CommandList::sptr EZ::CommandList::MakeShared()
@@ -252,7 +256,11 @@ EZ::CommandList::sptr EZ::CommandList::MakeShared()
 	if (Device::GetApi() == API::VULKAN) return make_shared<CommandList_VK>();
 #endif
 
+#ifdef _WIN32
 	return make_shared<CommandList_DX12>();
+#else
+	return nullptr;
+#endif
 }
 
 EZ::CommandList::uptr EZ::CommandList::MakeUnique(XUSG::CommandList* pCommandList,
@@ -283,11 +291,15 @@ EZ::CommandList::uptr EZ::CommandList::MakeUnique(XUSG::CommandList* pCommandLis
 			constantSlots, constantSpaces, slotExt, spaceExt);
 #endif
 
+#ifdef _WIN32
 	return make_unique<CommandList_DX12>(pCommandList, samplerHeapSize, cbvSrvUavHeapSize,
 		samplerStartSpaces, maxSamplers, pMaxCbvsEachSpace, pMaxSrvsEachSpace, pMaxUavsEachSpace,
 		cbvStartSpaces, maxCbvSpaces, srvStartSpaces, maxSrvSpaces, uavStartSpaces, maxUavSpaces,
 		max32BitConstants,
 		constantSlots, constantSpaces, slotExt, spaceExt);
+#else
+	return nullptr;
+#endif
 }
 
 EZ::CommandList::sptr EZ::CommandList::MakeShared(XUSG::CommandList* pCommandList,
@@ -318,9 +330,13 @@ EZ::CommandList::sptr EZ::CommandList::MakeShared(XUSG::CommandList* pCommandLis
 			constantSlots, constantSpaces, slotExt, spaceExt);
 #endif
 
+#ifdef _WIN32
 	return make_shared<CommandList_DX12>(pCommandList, samplerHeapSize, cbvSrvUavHeapSize,
 		samplerStartSpaces, maxSamplers, pMaxCbvsEachSpace, pMaxSrvsEachSpace, pMaxUavsEachSpace,
 		cbvStartSpaces, maxCbvSpaces, srvStartSpaces, maxSrvSpaces, uavStartSpaces, maxUavSpaces,
 		max32BitConstants,
 		constantSlots, constantSpaces, slotExt, spaceExt);
+#else
+	return nullptr;
+#endif
 }

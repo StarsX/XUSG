@@ -4,6 +4,7 @@
 
 #pragma once
 
+#ifdef _WIN32
 namespace XUSG
 {
 	// DX12 enum transfer functions
@@ -94,3 +95,4 @@ namespace XUSG
 	uint32_t GetDXGIPresentFlag(PresentFlag presentFlag);
 	uint32_t GetDXGIPresentFlags(PresentFlag presentFlags);
 }
+#endif

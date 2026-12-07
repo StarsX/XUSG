@@ -141,7 +141,7 @@ namespace
 		return false;
 	}
 
-#if defined(_DEBUG)
+#ifdef _DEBUG
 	bool HasLayer(const vector<VkLayerProperties>& props, const char* name)
 	{
 		for (const auto& prop : props)
@@ -1827,7 +1827,7 @@ bool Device_VK::createInstance()
 
 	// Enable the validation layer. It is optional, the same way the D3D12 debug layer is.
 	vector<const char*> enabledLayers;
-#if defined(_DEBUG)
+#ifdef _DEBUG
 	uint32_t layerCount = 0;
 	vkEnumerateInstanceLayerProperties(&layerCount, nullptr);
 	vector<VkLayerProperties> layers(layerCount);
@@ -2418,11 +2418,11 @@ bool Device_VK::createDevice()
 	auto cooperativeVectorIsExt = false;
 	auto cooperativeVectorExt = false;
 #endif
-#if defined(VK_EXT_cooperative_vector)
+#ifdef VK_EXT_cooperative_vector
 	cooperativeVectorIsExt = HasExtension(exts, VK_EXT_COOPERATIVE_VECTOR_EXTENSION_NAME);
 	cooperativeVectorExt = cooperativeVectorIsExt;
 #endif
-#if defined(VK_NV_cooperative_vector)
+#ifdef VK_NV_cooperative_vector
 	if (!cooperativeVectorExt)
 		cooperativeVectorExt = HasExtension(exts, VK_NV_COOPERATIVE_VECTOR_EXTENSION_NAME);
 #endif
@@ -2543,10 +2543,10 @@ bool Device_VK::createDevice()
 	VkPhysicalDevicePipelineLibraryGroupHandlesFeaturesKHR pipelineLibraryGroupHandlesQuery = {};
 	VkPhysicalDeviceGraphicsPipelineLibraryFeaturesEXT graphicsPipelineLibraryQuery = {};
 	VkPhysicalDeviceCooperativeMatrixFeaturesKHR cooperativeMatrixQuery = {};
-#if defined(VK_EXT_cooperative_vector)
+#ifdef VK_EXT_cooperative_vector
 	VkPhysicalDeviceCooperativeVectorFeaturesEXT cooperativeVectorExtQuery = {};
 #endif
-#if defined(VK_NV_cooperative_vector)
+#ifdef VK_NV_cooperative_vector
 	VkPhysicalDeviceCooperativeVectorFeaturesNV cooperativeVectorNvQuery = {};
 #endif
 	VkPhysicalDeviceShaderBfloat16FeaturesKHR shaderBfloat16Query = {};
@@ -2735,14 +2735,14 @@ bool Device_VK::createDevice()
 		cooperativeMatrixQuery.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_MATRIX_FEATURES_KHR;
 		linkQuery(cooperativeMatrixQuery.pNext, &cooperativeMatrixQuery);
 	}
-#if defined(VK_EXT_cooperative_vector)
+#ifdef VK_EXT_cooperative_vector
 	if (cooperativeVectorIsExt)
 	{
 		cooperativeVectorExtQuery.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_VECTOR_FEATURES_EXT;
 		linkQuery(cooperativeVectorExtQuery.pNext, &cooperativeVectorExtQuery);
 	}
 #endif
-#if defined(VK_NV_cooperative_vector)
+#ifdef VK_NV_cooperative_vector
 	if (cooperativeVectorExt && !cooperativeVectorIsExt)
 	{
 		cooperativeVectorNvQuery.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_VECTOR_FEATURES_NV;
@@ -3177,7 +3177,7 @@ bool Device_VK::createDevice()
 	}
 	if (!m_cooperativeMatrix || features.features.robustBufferAccess != VK_TRUE)
 		m_cooperativeMatrixRobustBufferAccess = false;
-#if defined(VK_EXT_cooperative_vector)
+#ifdef VK_EXT_cooperative_vector
 	if (cooperativeVectorIsExt)
 	{
 		m_cooperativeVector = cooperativeVectorExtQuery.cooperativeVector == VK_TRUE;
@@ -3185,7 +3185,7 @@ bool Device_VK::createDevice()
 		m_cooperativeVectorRobustBufferAccess = cooperativeVectorExtQuery.cooperativeVectorRobustBufferAccess == VK_TRUE;
 	}
 #endif
-#if defined(VK_NV_cooperative_vector)
+#ifdef VK_NV_cooperative_vector
 	if (cooperativeVectorExt && !cooperativeVectorIsExt)
 	{
 		m_cooperativeVector = cooperativeVectorNvQuery.cooperativeVector == VK_TRUE;
@@ -3243,11 +3243,11 @@ bool Device_VK::createDevice()
 		m_workgroupMemoryExplicitLayoutScalarBlockLayout || m_workgroupMemoryExplicitLayout8BitAccess ||
 		m_workgroupMemoryExplicitLayout16BitAccess;
 	if (m_cooperativeMatrix) enabled.push_back(VK_KHR_COOPERATIVE_MATRIX_EXTENSION_NAME);
-#if defined(VK_EXT_cooperative_vector)
+#ifdef VK_EXT_cooperative_vector
 	if (m_cooperativeVector && cooperativeVectorIsExt)
 		enabled.push_back(VK_EXT_COOPERATIVE_VECTOR_EXTENSION_NAME);
 #endif
-#if defined(VK_NV_cooperative_vector)
+#ifdef VK_NV_cooperative_vector
 	if (m_cooperativeVector && !cooperativeVectorIsExt)
 		enabled.push_back(VK_NV_COOPERATIVE_VECTOR_EXTENSION_NAME);
 #endif
@@ -3843,7 +3843,7 @@ bool Device_VK::createDevice()
 		featureChain = &cooperativeMatrixEnable;
 	}
 
-#if defined(VK_EXT_cooperative_vector)
+#ifdef VK_EXT_cooperative_vector
 	VkPhysicalDeviceCooperativeVectorFeaturesEXT cooperativeVectorExtEnable = {};
 	if (m_cooperativeVector && cooperativeVectorIsExt)
 	{
@@ -3856,7 +3856,7 @@ bool Device_VK::createDevice()
 		featureChain = &cooperativeVectorExtEnable;
 	}
 #endif
-#if defined(VK_NV_cooperative_vector)
+#ifdef VK_NV_cooperative_vector
 	VkPhysicalDeviceCooperativeVectorFeaturesNV cooperativeVectorNvEnable = {};
 	if (m_cooperativeVector && !cooperativeVectorIsExt)
 	{
@@ -4181,7 +4181,7 @@ bool Device_VK::createDevice()
 #if defined(VK_EXT_cooperative_vector) || defined(VK_NV_cooperative_vector)
 	if (m_cooperativeVector)
 	{
-#if defined(VK_EXT_cooperative_vector)
+#ifdef VK_EXT_cooperative_vector
 		const auto convertName = cooperativeVectorIsExt ?
 			"vkConvertCooperativeVectorMatrixEXT" : "vkConvertCooperativeVectorMatrixNV";
 		const auto cmdConvertName = cooperativeVectorIsExt ?

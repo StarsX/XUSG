@@ -2,6 +2,7 @@
 // Copyright (c) XU, Tianchen. All rights reserved.
 //--------------------------------------------------------------------------------------
 
+#ifdef _WIN32
 #include "XUSG_DX12.h"
 #include "XUSGCommand_DX12.h"
 #include "XUSGResource_DX12.h"
@@ -1055,3 +1056,4 @@ CommandList_DX12* XUSG::AsDX12(CommandList* p)
 	assert(!p || p->GetBackend());
 	return static_cast<CommandList_DX12*>(p ? p->GetBackend() : nullptr);
 }
+#endif

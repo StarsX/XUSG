@@ -2,6 +2,7 @@
 // Copyright (c) XU, Tianchen. All rights reserved.
 //--------------------------------------------------------------------------------------
 
+#ifdef _WIN32
 #include "XUSG_DX12.h"
 #include "XUSGReflector_DX12.h"
 #include "dxcapi.h"
@@ -319,3 +320,4 @@ uint32_t Reflector_DX12::GetResourceSpaceByName(const char* name, uint32_t defau
 
 	return m_isDxil ? desc.Space : 0;
 }
+#endif

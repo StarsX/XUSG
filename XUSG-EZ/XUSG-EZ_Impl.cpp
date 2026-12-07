@@ -2,8 +2,10 @@
 // Copyright (c) XU, Tianchen. All rights reserved.
 //--------------------------------------------------------------------------------------
 
+#ifdef _WIN32
 #include "Core/XUSGCommand_DX12.h"
 #include "Core/XUSG_DX12.h"
+#endif
 #ifndef XUSG_NO_VULKAN
 #include "Core/XUSGCommand_VK.h"
 #endif
@@ -1625,6 +1627,7 @@ uint32_t EZ::CommandList_Impl<Base>::generateBarriers(ResourceBarrier* pBarriers
 	return numBarriers;
 }
 
+#ifdef _WIN32
 bool EZ::CommandList_DX12::adopt(XUSG::CommandList* pCommandList)
 {
 	const auto pCommandListDX12 = AsDX12(pCommandList);
@@ -1641,6 +1644,7 @@ bool EZ::CommandList_DX12::adopt(XUSG::CommandList* pCommandList)
 
 	return true;
 }
+#endif
 
 #ifndef XUSG_NO_VULKAN
 bool EZ::CommandList_VK::adopt(XUSG::CommandList* pCommandList)
@@ -1652,7 +1656,9 @@ bool EZ::CommandList_VK::adopt(XUSG::CommandList* pCommandList)
 }
 #endif
 
+#ifdef _WIN32
 template class EZ::CommandList_Impl<XUSG::CommandList_DX12>;
+#endif
 #ifndef XUSG_NO_VULKAN
 template class EZ::CommandList_Impl<XUSG::CommandList_VK>;
 #endif

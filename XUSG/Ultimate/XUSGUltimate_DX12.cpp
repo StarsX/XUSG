@@ -2,6 +2,7 @@
 // Copyright (c) XU, Tianchen. All rights reserved.
 //--------------------------------------------------------------------------------------
 
+#ifdef _WIN32
 #include "Core/XUSG_DX12.h"
 #include "Core/XUSGCommand_DX12.h"
 #include "Core/XUSGResource_DX12.h"
@@ -1719,3 +1720,4 @@ D3D12_LINEAR_ALGEBRA_DATATYPE XUSG::Ultimate::GetDX12LinearAlgebraDataType(Linea
 
 	return dataTypes[static_cast<uint32_t>(dataType)];
 }
+#endif

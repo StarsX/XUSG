@@ -2,6 +2,7 @@
 // Copyright (c) XU, Tianchen. All rights reserved.
 //--------------------------------------------------------------------------------------
 
+#ifdef _WIN32
 #include "XUSG_DX12.h"
 #include "XUSGPipelineLayout_DX12.h"
 #include "XUSGEnum_DX12.h"
@@ -499,3 +500,4 @@ PipelineLayoutLib_DX12* XUSG::AsDX12(PipelineLayoutLib* p)
 	assert(!p || p->GetBackend());
 	return static_cast<PipelineLayoutLib_DX12*>(p ? p->GetBackend() : nullptr);
 }
+#endif

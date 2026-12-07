@@ -2,6 +2,7 @@
 // Copyright (c) XU, Tianchen. All rights reserved.
 //--------------------------------------------------------------------------------------
 
+#ifdef _WIN32
 #include "XUSG_DX12.h"
 #include "XUSGReflector_DX12.h"
 #include "XUSGShader_DX12.h"
@@ -110,3 +111,4 @@ Reflector::sptr& ShaderLib_DX12::checkReflectorStorage(Shader::Stage stage, uint
 
 	return m_reflectors[stage][index];
 }
+#endif

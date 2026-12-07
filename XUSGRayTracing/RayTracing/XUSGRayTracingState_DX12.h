@@ -6,6 +6,7 @@
 
 #include "XUSGRayTracing.h"
 
+#ifdef _WIN32
 namespace XUSG
 {
 	namespace RayTracing
@@ -127,3 +128,4 @@ namespace XUSG
 		State_DX12* AsDX12(State* p);
 	}
 }
+#endif

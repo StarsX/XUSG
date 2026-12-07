@@ -2,6 +2,7 @@
 // Copyright (c) XU, Tianchen. All rights reserved.
 //--------------------------------------------------------------------------------------
 
+#ifdef _WIN32
 #include "Core/XUSG_DX12.h"
 #include "XUSGRayTracing_DX12.h"
 
@@ -186,3 +187,4 @@ D3D12_RAYTRACING_INSTANCE_FLAGS XUSG::RayTracing::GetDXRInstanceFlags(InstanceFl
 
 	return flags;
 }
+#endif

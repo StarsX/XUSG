@@ -10,7 +10,7 @@ using namespace XUSG::Ultimate;
 
 namespace
 {
-#if defined(VK_EXT_cooperative_vector)
+#ifdef VK_EXT_cooperative_vector
 	using ConvertCooperativeVectorMatrixInfo = VkConvertCooperativeVectorMatrixInfoEXT;
 	using CooperativeVectorMatrixLayout = VkCooperativeVectorMatrixLayoutEXT;
 	const auto ConvertCooperativeVectorMatrixInfoType = VK_STRUCTURE_TYPE_CONVERT_COOPERATIVE_VECTOR_MATRIX_INFO_EXT;
@@ -233,7 +233,7 @@ namespace
 #if defined(VK_EXT_cooperative_vector) || defined(VK_NV_cooperative_vector)
 	CooperativeVectorMatrixLayout GetVKLinearAlgebraMatrixLayout(LinearAlgebraMatrixLayout layout)
 	{
-#if defined(VK_EXT_cooperative_vector)
+#ifdef VK_EXT_cooperative_vector
 		static const CooperativeVectorMatrixLayout layouts[] =
 		{
 			VK_COOPERATIVE_VECTOR_MATRIX_LAYOUT_ROW_MAJOR_EXT,

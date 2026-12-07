@@ -2,10 +2,12 @@
 // Copyright (c) XU, Tianchen. All rights reserved.
 //--------------------------------------------------------------------------------------
 
+#ifdef _WIN32
 #include "Core/XUSGCommand_DX12.h"
 #include "Core/XUSGResource_DX12.h"
 #include "Core/XUSGPipelineLayout_DX12.h"
 #include "Ultimate/XUSGUltimate_DX12.h"
+#endif
 #include "XUSG-EZ_Impl.h"
 #include "XUSGUltimate-EZ_Impl.h"
 
@@ -30,7 +32,11 @@ EZ::CommandList::uptr EZ::CommandList::MakeUnique()
 	if (XUSG::Device::GetApi() == API::VULKAN) return make_unique<EZ::CommandList_VK>();
 #endif
 
+#ifdef _WIN32
 	return make_unique<EZ::CommandList_DX12>();
+#else
+	return nullptr;
+#endif
 }
 
 EZ::CommandList::sptr EZ::CommandList::MakeShared()
@@ -40,7 +46,11 @@ EZ::CommandList::sptr EZ::CommandList::MakeShared()
 	if (XUSG::Device::GetApi() == API::VULKAN) return make_shared<EZ::CommandList_VK>();
 #endif
 
+#ifdef _WIN32
 	return make_shared<EZ::CommandList_DX12>();
+#else
+	return nullptr;
+#endif
 }
 
 EZ::CommandList::uptr EZ::CommandList::MakeUnique(Ultimate::CommandList* pCommandList,
@@ -71,11 +81,15 @@ EZ::CommandList::uptr EZ::CommandList::MakeUnique(Ultimate::CommandList* pComman
 			constantSlots, constantSpaces, slotExt, spaceExt);
 #endif
 
+#ifdef _WIN32
 	return make_unique<EZ::CommandList_DX12>(pCommandList, samplerHeapSize, cbvSrvUavHeapSize,
 		samplerStartSpaces, maxSamplers, pMaxCbvsEachSpace, pMaxSrvsEachSpace, pMaxUavsEachSpace,
 		cbvStartSpaces, maxCbvSpaces, srvStartSpaces, maxSrvSpaces, uavStartSpaces, maxUavSpaces,
 		max32BitConstants,
 		constantSlots, constantSpaces, slotExt, spaceExt);
+#else
+	return nullptr;
+#endif
 }
 
 EZ::CommandList::sptr EZ::CommandList::MakeShared(Ultimate::CommandList* pCommandList,
@@ -106,9 +120,13 @@ EZ::CommandList::sptr EZ::CommandList::MakeShared(Ultimate::CommandList* pComman
 			constantSlots, constantSpaces, slotExt, spaceExt);
 #endif
 
+#ifdef _WIN32
 	return make_shared<EZ::CommandList_DX12>(pCommandList, samplerHeapSize, cbvSrvUavHeapSize,
 		samplerStartSpaces, maxSamplers, pMaxCbvsEachSpace, pMaxSrvsEachSpace, pMaxUavsEachSpace,
 		cbvStartSpaces, maxCbvSpaces, srvStartSpaces, maxSrvSpaces, uavStartSpaces, maxUavSpaces,
 		max32BitConstants,
 		constantSlots, constantSpaces, slotExt, spaceExt);
+#else
+	return nullptr;
+#endif
 }

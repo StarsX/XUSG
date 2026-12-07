@@ -205,7 +205,7 @@ namespace XUSG
 			PFN_vkCmdSetSampleLocationsEXT SetSampleLocations;
 			PFN_vkCmdSetSampleLocationsEnableEXT SetSampleLocationsEnable;
 			PFN_vkGetPhysicalDeviceMultisamplePropertiesEXT GetMultisampleProperties;
-#if defined(VK_EXT_cooperative_vector)
+#ifdef VK_EXT_cooperative_vector
 			PFN_vkConvertCooperativeVectorMatrixEXT ConvertCooperativeVectorMatrix;
 			PFN_vkCmdConvertCooperativeVectorMatrixEXT CmdConvertCooperativeVectorMatrix;
 #elif defined(VK_NV_cooperative_vector)

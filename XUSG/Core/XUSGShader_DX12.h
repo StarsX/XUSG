@@ -6,6 +6,7 @@
 
 #include "XUSG.h"
 
+#ifdef _WIN32
 namespace XUSG
 {
 	class ShaderLib_DX12:
@@ -38,3 +39,4 @@ namespace XUSG
 		std::mutex m_mtx;
 	};
 }
+#endif

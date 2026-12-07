@@ -6,6 +6,7 @@
 
 #include "XUSGUltimate.h"
 
+#ifdef _WIN32
 namespace XUSG
 {
 	namespace Ultimate
@@ -207,3 +208,4 @@ namespace XUSG
 		D3D12_LINEAR_ALGEBRA_DATATYPE GetDX12LinearAlgebraDataType(LinearAlgebraDataType dataType);
 	}
 }
+#endif

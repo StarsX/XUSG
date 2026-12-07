@@ -2,6 +2,7 @@
 // Copyright (c) XU, Tianchen. All rights reserved.
 //--------------------------------------------------------------------------------------
 
+#ifdef _WIN32
 #include "Core/XUSG_DX12.h"
 #include "Core/XUSGResource_DX12.h"
 #include "XUSGRayTracing_DX12.h"
@@ -501,3 +502,4 @@ void PartitionedTLAS_DX12::build(CommandList* pCommandList, const Resource* pScr
 	desc.pPartitionedTlasOperationData = &data;
 	pCommandList->ExecuteIndirectRTASOperations(1, &desc);
 }
+#endif

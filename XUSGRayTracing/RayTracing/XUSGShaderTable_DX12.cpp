@@ -2,6 +2,7 @@
 // Copyright (c) XU, Tianchen. All rights reserved.
 //--------------------------------------------------------------------------------------
 
+#ifdef _WIN32
 #include "DXFrameworkHelper.h"
 #include "Core/XUSG_DX12.h"
 #include "Core/XUSGResource_DX12.h"
@@ -137,3 +138,4 @@ size_t ShaderTable_DX12::Align(size_t byteSize)
 {
 	return XUSG::Align(byteSize, D3D12_RAYTRACING_SHADER_TABLE_BYTE_ALIGNMENT);
 }
+#endif

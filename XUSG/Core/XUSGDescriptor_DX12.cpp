@@ -2,6 +2,7 @@
 // Copyright (c) XU, Tianchen. All rights reserved.
 //--------------------------------------------------------------------------------------
 
+#ifdef _WIN32
 #include "XUSG_DX12.h"
 #include "XUSGDescriptor_DX12.h"
 #include "XUSGResource_DX12.h"
@@ -641,3 +642,4 @@ DescriptorTableLib_DX12* XUSG::AsDX12(DescriptorTableLib* p)
 	assert(!p || p->GetBackend());
 	return static_cast<DescriptorTableLib_DX12*>(p ? p->GetBackend() : nullptr);
 }
+#endif

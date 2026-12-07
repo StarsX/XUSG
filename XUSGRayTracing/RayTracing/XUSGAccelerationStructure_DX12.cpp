@@ -2,6 +2,7 @@
 // Copyright (c) XU, Tianchen. All rights reserved.
 //--------------------------------------------------------------------------------------
 
+#ifdef _WIN32
 #include "Core/XUSG_DX12.h"
 #include "Core/XUSGResource_DX12.h"
 #include "Core/XUSGEnum_DX12.h"
@@ -666,3 +667,4 @@ AccelerationStructure_DX12* XUSG::RayTracing::AsDX12(AccelerationStructure* p)
 	assert(!p || p->GetBackend());
 	return static_cast<AccelerationStructure_DX12*>(p ? p->GetBackend() : nullptr);
 }
+#endif

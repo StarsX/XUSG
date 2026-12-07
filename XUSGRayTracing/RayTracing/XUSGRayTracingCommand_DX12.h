@@ -4,8 +4,10 @@
 
 #pragma once
 
-#include "Ultimate/XUSGUltimate_DX12.h"
 #include "XUSGRayTracing.h"
+
+#ifdef _WIN32
+#include "Ultimate/XUSGUltimate_DX12.h"
 
 namespace XUSG
 {
@@ -65,3 +67,4 @@ namespace XUSG
 		D3D12_RAYTRACING_ACCELERATION_STRUCTURE_COPY_MODE GetDXRAccelerationStructureCopyMode(CopyMode mode);
 	}
 }
+#endif

@@ -6,6 +6,7 @@
 
 #include "XUSGUltimate.h"
 
+#ifdef _WIN32
 namespace XUSG
 {
 	namespace WorkGraph
@@ -166,3 +167,4 @@ namespace XUSG
 		State_DX12* AsDX12(State* p);
 	}
 }
+#endif

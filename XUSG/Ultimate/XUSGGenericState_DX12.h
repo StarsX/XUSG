@@ -49,6 +49,7 @@ namespace XUSG
 			uint8_t NumPartialLibraries;
 		};
 
+#ifdef _WIN32
 		class State_DX12 :
 			public virtual State
 		{
@@ -179,5 +180,6 @@ namespace XUSG
 		};
 
 		State_DX12* AsDX12(State* p);
+#endif
 	}
 }

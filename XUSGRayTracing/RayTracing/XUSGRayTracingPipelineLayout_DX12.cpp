@@ -2,6 +2,7 @@
 // Copyright (c) XU, Tianchen. All rights reserved.
 //--------------------------------------------------------------------------------------
 
+#ifdef _WIN32
 #include "Core/XUSG_DX12.h"
 #include "Core/XUSGPipelineLayout_DX12.h"
 #include "Core/XUSGEnum_DX12.h"
@@ -141,3 +142,4 @@ void RayTracing::PipelineLayout_DX12::convertToRootParam1_0(D3D12_ROOT_PARAMETER
 		rootParam.Constants = rootParam1.Constants;
 	}
 }
+#endif

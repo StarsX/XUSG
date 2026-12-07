@@ -6,6 +6,7 @@
 
 #include "XUSG.h"
 
+#ifdef _WIN32
 namespace XUSG
 {
 	namespace Util
@@ -113,3 +114,4 @@ namespace XUSG
 
 	PipelineLayoutLib_DX12* AsDX12(PipelineLayoutLib* p);
 }
+#endif

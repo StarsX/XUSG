@@ -6,6 +6,7 @@
 
 #include "XUSGRayTracing.h"
 
+#ifdef _WIN32
 namespace XUSG
 {
 	namespace RayTracing
@@ -49,3 +50,4 @@ namespace XUSG
 		D3D12_RAYTRACING_INSTANCE_FLAGS GetDXRInstanceFlags(InstanceFlag instanceFlags);
 	}
 }
+#endif

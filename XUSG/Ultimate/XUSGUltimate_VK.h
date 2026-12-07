@@ -119,7 +119,7 @@ namespace XUSG
 				VkRenderingFragmentShadingRateAttachmentInfoKHR m_shadingRateInfo = {};
 			};
 
-#if defined(VK_EXT_cooperative_vector)
+#ifdef VK_EXT_cooperative_vector
 			std::vector<VkConvertCooperativeVectorMatrixInfoEXT>	m_matrixConversions;
 #elif defined(VK_NV_cooperative_vector)
 			std::vector<VkConvertCooperativeVectorMatrixInfoNV>	m_matrixConversions;

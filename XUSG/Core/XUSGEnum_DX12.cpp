@@ -2,6 +2,7 @@
 // Copyright (c) XU, Tianchen. All rights reserved.
 //--------------------------------------------------------------------------------------
 
+#ifdef _WIN32
 #include "XUSG_DX12.h"
 #include "XUSGEnum_DX12.h"
 
@@ -1738,3 +1739,4 @@ uint32_t XUSG::GetDXGIPresentFlags(PresentFlag presentFlags)
 
 	return flags;
 }
+#endif

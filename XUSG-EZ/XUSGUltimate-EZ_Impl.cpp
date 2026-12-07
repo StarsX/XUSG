@@ -2,10 +2,12 @@
 // Copyright (c) XU, Tianchen. All rights reserved.
 //--------------------------------------------------------------------------------------
 
+#ifdef _WIN32
 #include "Core/XUSGCommand_DX12.h"
 #include "Core/XUSGPipelineLayout_DX12.h"
 #include "Core/XUSGResource_DX12.h"
 #include "Ultimate/XUSGUltimate_DX12.h"
+#endif
 #ifndef XUSG_NO_VULKAN
 #include "Core/XUSGCommand_VK.h"
 #include "Ultimate/XUSGUltimate_VK.h"
@@ -1195,13 +1197,16 @@ void XUSG::Ultimate::EZ::CommandList_Impl<CoreList, UltimateList>::queueResource
 	if (count < 1) barriers.resize(start);
 }
 
+#ifdef _WIN32
 bool XUSG::Ultimate::EZ::CommandList_DX12::adoptUltimate(Ultimate::CommandList* pCommandList)
 {
 	m_commandListU = dynamic_cast<Ultimate::CommandList_DX12*>(pCommandList)->GetGraphicsCommandList();
 
 	return true;
 }
+#endif
 
+#ifdef _WIN32
 bool XUSG::Ultimate::EZ::CommandList_DX12::hasMeshShader() const
 {
 	return m_commandListU != nullptr;
@@ -1216,6 +1221,7 @@ bool XUSG::Ultimate::EZ::CommandList_DX12::hasComputeGraph() const
 {
 	return m_commandListU != nullptr;
 }
+#endif
 
 #ifndef XUSG_NO_VULKAN
 bool XUSG::Ultimate::EZ::CommandList_VK::adoptUltimate(Ultimate::CommandList* pCommandList)
@@ -1245,7 +1251,9 @@ bool XUSG::Ultimate::EZ::CommandList_VK::hasComputeGraph() const
 }
 #endif
 
+#ifdef _WIN32
 template class XUSG::Ultimate::EZ::CommandList_Impl<XUSG::CommandList_DX12, Ultimate::CommandList_DX12>;
+#endif
 #ifndef XUSG_NO_VULKAN
 template class XUSG::Ultimate::EZ::CommandList_Impl<XUSG::CommandList_VK, Ultimate::CommandList_VK>;
 #endif

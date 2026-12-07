@@ -2,6 +2,7 @@
 // Copyright (c) XU, Tianchen. All rights reserved.
 //--------------------------------------------------------------------------------------
 
+#ifdef _WIN32
 #include "Core/XUSGCommand_DX12.h"
 #include "Core/XUSGResource_DX12.h"
 #include "Core/XUSGPipelineLayout_DX12.h"
@@ -11,6 +12,7 @@
 #include "XUSGWorkGraph_DX12.h"
 #include "XUSGComputeGraph_DX12.h"
 #include "XUSGGenericState_DX12.h"
+#endif
 #ifndef XUSG_NO_VULKAN
 #include "Core/XUSGCommand_VK.h"
 #include "Core/XUSGPipelineLayout_VK.h"
@@ -33,7 +35,11 @@ Ultimate::CommandList::uptr Ultimate::CommandList::MakeUnique()
 	Device::LockApi();
 	XUSG_IF_VK(return make_unique<CommandList_VK>();)
 
+#ifdef _WIN32
 	return make_unique<CommandList_DX12>();
+#else
+	return nullptr;
+#endif
 }
 
 Ultimate::CommandList::sptr Ultimate::CommandList::MakeShared()
@@ -41,7 +47,11 @@ Ultimate::CommandList::sptr Ultimate::CommandList::MakeShared()
 	Device::LockApi();
 	XUSG_IF_VK(return make_shared<CommandList_VK>();)
 
+#ifdef _WIN32
 	return make_shared<CommandList_DX12>();
+#else
+	return nullptr;
+#endif
 }
 
 Ultimate::CommandList::uptr Ultimate::CommandList::MakeUnique(XUSG::CommandList& commandList)
@@ -49,7 +59,11 @@ Ultimate::CommandList::uptr Ultimate::CommandList::MakeUnique(XUSG::CommandList&
 	Device::LockApi();
 	XUSG_IF_VK(return make_unique<CommandList_VK>(commandList);)
 
+#ifdef _WIN32
 	return make_unique<CommandList_DX12>(commandList);
+#else
+	return nullptr;
+#endif
 }
 
 Ultimate::CommandList::sptr Ultimate::CommandList::MakeShared(XUSG::CommandList& commandList)
@@ -57,7 +71,11 @@ Ultimate::CommandList::sptr Ultimate::CommandList::MakeShared(XUSG::CommandList&
 	Device::LockApi();
 	XUSG_IF_VK(return make_shared<CommandList_VK>(commandList);)
 
+#ifdef _WIN32
 	return make_shared<CommandList_DX12>(commandList);
+#else
+	return nullptr;
+#endif
 }
 
 Ultimate::PipelineLayoutLib::uptr Ultimate::PipelineLayoutLib::MakeUnique()
@@ -65,7 +83,11 @@ Ultimate::PipelineLayoutLib::uptr Ultimate::PipelineLayoutLib::MakeUnique()
 	Device::LockApi();
 	XUSG_IF_VK(return make_unique<PipelineLayoutLib_VK>();)
 
+#ifdef _WIN32
 	return make_unique<PipelineLayoutLib_DX12>();
+#else
+	return nullptr;
+#endif
 }
 
 Ultimate::PipelineLayoutLib::sptr Ultimate::PipelineLayoutLib::MakeShared()
@@ -73,7 +95,11 @@ Ultimate::PipelineLayoutLib::sptr Ultimate::PipelineLayoutLib::MakeShared()
 	Device::LockApi();
 	XUSG_IF_VK(return make_shared<PipelineLayoutLib_VK>();)
 
+#ifdef _WIN32
 	return make_shared<PipelineLayoutLib_DX12>();
+#else
+	return nullptr;
+#endif
 }
 
 Ultimate::PipelineLayoutLib::uptr Ultimate::PipelineLayoutLib::MakeUnique(Device* pDevice)
@@ -81,7 +107,11 @@ Ultimate::PipelineLayoutLib::uptr Ultimate::PipelineLayoutLib::MakeUnique(Device
 	Device::LockApi();
 	XUSG_IF_VK(return make_unique<PipelineLayoutLib_VK>(pDevice);)
 
+#ifdef _WIN32
 	return make_unique<PipelineLayoutLib_DX12>(pDevice);
+#else
+	return nullptr;
+#endif
 }
 
 Ultimate::PipelineLayoutLib::sptr Ultimate::PipelineLayoutLib::MakeShared(Device* pDevice)
@@ -89,7 +119,11 @@ Ultimate::PipelineLayoutLib::sptr Ultimate::PipelineLayoutLib::MakeShared(Device
 	Device::LockApi();
 	XUSG_IF_VK(return make_shared<PipelineLayoutLib_VK>(pDevice);)
 
+#ifdef _WIN32
 	return make_shared<PipelineLayoutLib_DX12>(pDevice);
+#else
+	return nullptr;
+#endif
 }
 
 Ultimate::State::uptr Ultimate::State::MakeUnique()
@@ -97,7 +131,11 @@ Ultimate::State::uptr Ultimate::State::MakeUnique()
 	Device::LockApi();
 	XUSG_IF_VK(return make_unique<State_VK>();)
 
+#ifdef _WIN32
 	return make_unique<State_DX12>();
+#else
+	return nullptr;
+#endif
 }
 
 Ultimate::State::sptr Ultimate::State::MakeShared()
@@ -105,7 +143,11 @@ Ultimate::State::sptr Ultimate::State::MakeShared()
 	Device::LockApi();
 	XUSG_IF_VK(return make_shared<State_VK>();)
 
+#ifdef _WIN32
 	return make_shared<State_DX12>();
+#else
+	return nullptr;
+#endif
 }
 
 Ultimate::PipelineLib::uptr Ultimate::PipelineLib::MakeUnique()
@@ -113,7 +155,11 @@ Ultimate::PipelineLib::uptr Ultimate::PipelineLib::MakeUnique()
 	Device::LockApi();
 	XUSG_IF_VK(return make_unique<PipelineLib_VK>();)
 
+#ifdef _WIN32
 	return make_unique<PipelineLib_DX12>();
+#else
+	return nullptr;
+#endif
 }
 
 Ultimate::PipelineLib::sptr Ultimate::PipelineLib::MakeShared()
@@ -121,7 +167,11 @@ Ultimate::PipelineLib::sptr Ultimate::PipelineLib::MakeShared()
 	Device::LockApi();
 	XUSG_IF_VK(return make_shared<PipelineLib_VK>();)
 
+#ifdef _WIN32
 	return make_shared<PipelineLib_DX12>();
+#else
+	return nullptr;
+#endif
 }
 
 Ultimate::PipelineLib::uptr Ultimate::PipelineLib::MakeUnique(Device* pDevice)
@@ -129,7 +179,11 @@ Ultimate::PipelineLib::uptr Ultimate::PipelineLib::MakeUnique(Device* pDevice)
 	Device::LockApi();
 	XUSG_IF_VK(return make_unique<PipelineLib_VK>(pDevice);)
 
+#ifdef _WIN32
 	return make_unique<PipelineLib_DX12>(pDevice);
+#else
+	return nullptr;
+#endif
 }
 
 Ultimate::PipelineLib::sptr Ultimate::PipelineLib::MakeShared(Device* pDevice)
@@ -137,7 +191,11 @@ Ultimate::PipelineLib::sptr Ultimate::PipelineLib::MakeShared(Device* pDevice)
 	Device::LockApi();
 	XUSG_IF_VK(return make_shared<PipelineLib_VK>(pDevice);)
 
+#ifdef _WIN32
 	return make_shared<PipelineLib_DX12>(pDevice);
+#else
+	return nullptr;
+#endif
 }
 
 Ultimate::SamplerFeedBack::uptr Ultimate::SamplerFeedBack::MakeUnique()
@@ -145,7 +203,11 @@ Ultimate::SamplerFeedBack::uptr Ultimate::SamplerFeedBack::MakeUnique()
 	Device::LockApi();
 	XUSG_IF_VK(return make_unique<SamplerFeedBack_VK>();)
 
+#ifdef _WIN32
 	return make_unique<SamplerFeedBack_DX12>();
+#else
+	return nullptr;
+#endif
 }
 
 Ultimate::SamplerFeedBack::sptr Ultimate::SamplerFeedBack::MakeShared()
@@ -153,7 +215,11 @@ Ultimate::SamplerFeedBack::sptr Ultimate::SamplerFeedBack::MakeShared()
 	Device::LockApi();
 	XUSG_IF_VK(return make_shared<SamplerFeedBack_VK>();)
 
+#ifdef _WIN32
 	return make_shared<SamplerFeedBack_DX12>();
+#else
+	return nullptr;
+#endif
 }
 
 uint32_t Ultimate::SetBarrier(ResourceBarrier* pBufferBarriers, Buffer* pBuffer, ResourceState dstState,
@@ -229,7 +295,11 @@ void Ultimate::GetLinearAlgebraMatrixInfo(const Device* pDevice, LinearAlgebraMa
 {
 	XUSG_IF_VK(return GetVKLinearAlgebraMatrixInfo(pDevice, matrixInfo);)
 
+#ifdef _WIN32
 	return GetDX12LinearAlgebraMatrixInfo(pDevice, matrixInfo);
+#else
+	return;
+#endif
 }
 
 void Ultimate::EnableAsyncCommandsFallback(bool enable)
@@ -241,7 +311,9 @@ void Ultimate::EnableAsyncCommandsFallback(bool enable)
 		return;
 	)
 
+#ifdef _WIN32
 	EnableDX12AsyncCommandsFallback(enable);
+#endif
 }
 
 bool Ultimate::GetAsyncCommandsImpl(Device* pDevice, AsyncCommandsImpl* pImpl)
@@ -253,7 +325,11 @@ bool Ultimate::GetAsyncCommandsImpl(Device* pDevice, AsyncCommandsImpl* pImpl)
 		return true;
 	)
 
+#ifdef _WIN32
 	return GetDX12AsyncCommandsImpl(pDevice, pImpl);
+#else
+	return false;
+#endif
 }
 
 void Ultimate::SetLinearAlgebraMatrixConversionInfo(LinearAlgebraMatrixConversionInfo& conversion,
@@ -657,7 +733,11 @@ WorkGraph::State::uptr WorkGraph::State::MakeUnique()
 	Device::LockApi();
 	assert(Device::GetApi() != API::VULKAN && "Work graph is not implemented on Vulkan");
 
+#ifdef _WIN32
 	return make_unique<State_DX12>();
+#else
+	return nullptr;
+#endif
 }
 
 WorkGraph::State::sptr WorkGraph::State::MakeShared()
@@ -665,7 +745,11 @@ WorkGraph::State::sptr WorkGraph::State::MakeShared()
 	Device::LockApi();
 	assert(Device::GetApi() != API::VULKAN && "Work graph is not implemented on Vulkan");
 
+#ifdef _WIN32
 	return make_shared<State_DX12>();
+#else
+	return nullptr;
+#endif
 }
 
 WorkGraph::PipelineLib::uptr WorkGraph::PipelineLib::MakeUnique()
@@ -673,7 +757,11 @@ WorkGraph::PipelineLib::uptr WorkGraph::PipelineLib::MakeUnique()
 	Device::LockApi();
 	assert(Device::GetApi() != API::VULKAN && "Work graph is not implemented on Vulkan");
 
+#ifdef _WIN32
 	return make_unique<PipelineLib_DX12>();
+#else
+	return nullptr;
+#endif
 }
 
 WorkGraph::PipelineLib::sptr WorkGraph::PipelineLib::MakeShared()
@@ -681,7 +769,11 @@ WorkGraph::PipelineLib::sptr WorkGraph::PipelineLib::MakeShared()
 	Device::LockApi();
 	assert(Device::GetApi() != API::VULKAN && "Work graph is not implemented on Vulkan");
 
+#ifdef _WIN32
 	return make_shared<PipelineLib_DX12>();
+#else
+	return nullptr;
+#endif
 }
 
 WorkGraph::PipelineLib::uptr WorkGraph::PipelineLib::MakeUnique(Device* pDevice)
@@ -689,7 +781,11 @@ WorkGraph::PipelineLib::uptr WorkGraph::PipelineLib::MakeUnique(Device* pDevice)
 	Device::LockApi();
 	assert(Device::GetApi() != API::VULKAN && "Work graph is not implemented on Vulkan");
 
+#ifdef _WIN32
 	return make_unique<PipelineLib_DX12>(pDevice);
+#else
+	return nullptr;
+#endif
 }
 
 WorkGraph::PipelineLib::sptr WorkGraph::PipelineLib::MakeShared(Device* pDevice)
@@ -697,7 +793,11 @@ WorkGraph::PipelineLib::sptr WorkGraph::PipelineLib::MakeShared(Device* pDevice)
 	Device::LockApi();
 	assert(Device::GetApi() != API::VULKAN && "Work graph is not implemented on Vulkan");
 
+#ifdef _WIN32
 	return make_shared<PipelineLib_DX12>(pDevice);
+#else
+	return nullptr;
+#endif
 }
 
 Generic::State::uptr Generic::State::MakeUnique()
@@ -705,7 +805,11 @@ Generic::State::uptr Generic::State::MakeUnique()
 	Device::LockApi();
 	XUSG_IF_VK(return make_unique<State_VK>();)
 
+#ifdef _WIN32
 	return make_unique<State_DX12>();
+#else
+	return nullptr;
+#endif
 }
 
 Generic::State::sptr Generic::State::MakeShared()
@@ -713,7 +817,11 @@ Generic::State::sptr Generic::State::MakeShared()
 	Device::LockApi();
 	XUSG_IF_VK(return make_shared<State_VK>();)
 
+#ifdef _WIN32
 	return make_shared<State_DX12>();
+#else
+	return nullptr;
+#endif
 }
 
 Generic::PipelineLib::uptr Generic::PipelineLib::MakeUnique()
@@ -721,7 +829,11 @@ Generic::PipelineLib::uptr Generic::PipelineLib::MakeUnique()
 	Device::LockApi();
 	XUSG_IF_VK(return make_unique<PipelineLib_VK>();)
 
+#ifdef _WIN32
 	return make_unique<PipelineLib_DX12>();
+#else
+	return nullptr;
+#endif
 }
 
 Generic::PipelineLib::sptr Generic::PipelineLib::MakeShared()
@@ -729,7 +841,11 @@ Generic::PipelineLib::sptr Generic::PipelineLib::MakeShared()
 	Device::LockApi();
 	XUSG_IF_VK(return make_shared<PipelineLib_VK>();)
 
+#ifdef _WIN32
 	return make_shared<PipelineLib_DX12>();
+#else
+	return nullptr;
+#endif
 }
 
 Generic::PipelineLib::uptr Generic::PipelineLib::MakeUnique(Device* pDevice)
@@ -737,7 +853,11 @@ Generic::PipelineLib::uptr Generic::PipelineLib::MakeUnique(Device* pDevice)
 	Device::LockApi();
 	XUSG_IF_VK(return make_unique<PipelineLib_VK>(pDevice);)
 
+#ifdef _WIN32
 	return make_unique<PipelineLib_DX12>(pDevice);
+#else
+	return nullptr;
+#endif
 }
 
 Generic::PipelineLib::sptr Generic::PipelineLib::MakeShared(Device* pDevice)
@@ -745,7 +865,11 @@ Generic::PipelineLib::sptr Generic::PipelineLib::MakeShared(Device* pDevice)
 	Device::LockApi();
 	XUSG_IF_VK(return make_shared<PipelineLib_VK>(pDevice);)
 
+#ifdef _WIN32
 	return make_shared<PipelineLib_DX12>(pDevice);
+#else
+	return nullptr;
+#endif
 }
 
 bool ComputeGraph::GetVersion(Device* pDevice, uint64_t maxVersion, uint64_t* pHighestVersion)
@@ -759,7 +883,11 @@ bool ComputeGraph::GetVersion(Device* pDevice, uint64_t maxVersion, uint64_t* pH
 		return false;
 	)
 
+#ifdef _WIN32
 	return GetDX12Version(pDevice, maxVersion, pHighestVersion);
+#else
+	return false;
+#endif
 }
 
 bool ComputeGraph::GetSupport(Device* pDevice, Support* pSupport)
@@ -776,7 +904,11 @@ bool ComputeGraph::GetSupport(Device* pDevice, Support* pSupport)
 		return false;
 	)
 
+#ifdef _WIN32
 	return GetDX12Support(pDevice, pSupport);
+#else
+	return false;
+#endif
 }
 
 bool ComputeGraph::Exchange(Device* pDevice, ExchangeType type, uint64_t irVersion,
@@ -795,7 +927,11 @@ bool ComputeGraph::Exchange(Device* pDevice, ExchangeType type, uint64_t irVersi
 		return false;
 	)
 
+#ifdef _WIN32
 	return GetDX12Exchange(pDevice, type, irVersion, pInputData, inputDataByteSize, pOutputData, pOutputDataByteSize);
+#else
+	return false;
+#endif
 }
 
 ComputeGraph::State::uptr ComputeGraph::State::MakeUnique()
@@ -803,7 +939,11 @@ ComputeGraph::State::uptr ComputeGraph::State::MakeUnique()
 	Device::LockApi();
 	assert(Device::GetApi() != API::VULKAN && "Compute graph is not implemented on Vulkan");
 
+#ifdef _WIN32
 	return make_unique<State_DX12>();
+#else
+	return nullptr;
+#endif
 }
 
 ComputeGraph::State::sptr ComputeGraph::State::MakeShared()
@@ -811,7 +951,11 @@ ComputeGraph::State::sptr ComputeGraph::State::MakeShared()
 	Device::LockApi();
 	assert(Device::GetApi() != API::VULKAN && "Compute graph is not implemented on Vulkan");
 
+#ifdef _WIN32
 	return make_shared<State_DX12>();
+#else
+	return nullptr;
+#endif
 }
 
 ComputeGraph::PipelineLib::uptr ComputeGraph::PipelineLib::MakeUnique()
@@ -819,7 +963,11 @@ ComputeGraph::PipelineLib::uptr ComputeGraph::PipelineLib::MakeUnique()
 	Device::LockApi();
 	assert(Device::GetApi() != API::VULKAN && "Compute graph is not implemented on Vulkan");
 
+#ifdef _WIN32
 	return make_unique<PipelineLib_DX12>();
+#else
+	return nullptr;
+#endif
 }
 
 ComputeGraph::PipelineLib::sptr ComputeGraph::PipelineLib::MakeShared()
@@ -827,7 +975,11 @@ ComputeGraph::PipelineLib::sptr ComputeGraph::PipelineLib::MakeShared()
 	Device::LockApi();
 	assert(Device::GetApi() != API::VULKAN && "Compute graph is not implemented on Vulkan");
 
+#ifdef _WIN32
 	return make_shared<PipelineLib_DX12>();
+#else
+	return nullptr;
+#endif
 }
 
 ComputeGraph::PipelineLib::uptr ComputeGraph::PipelineLib::MakeUnique(Device* pDevice)
@@ -835,7 +987,11 @@ ComputeGraph::PipelineLib::uptr ComputeGraph::PipelineLib::MakeUnique(Device* pD
 	Device::LockApi();
 	assert(Device::GetApi() != API::VULKAN && "Compute graph is not implemented on Vulkan");
 
+#ifdef _WIN32
 	return make_unique<PipelineLib_DX12>(pDevice);
+#else
+	return nullptr;
+#endif
 }
 
 ComputeGraph::PipelineLib::sptr ComputeGraph::PipelineLib::MakeShared(Device* pDevice)
@@ -843,5 +999,9 @@ ComputeGraph::PipelineLib::sptr ComputeGraph::PipelineLib::MakeShared(Device* pD
 	Device::LockApi();
 	assert(Device::GetApi() != API::VULKAN && "Compute graph is not implemented on Vulkan");
 
+#ifdef _WIN32
 	return make_shared<PipelineLib_DX12>(pDevice);
+#else
+	return nullptr;
+#endif
 }

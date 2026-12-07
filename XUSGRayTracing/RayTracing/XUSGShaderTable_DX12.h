@@ -6,6 +6,7 @@
 
 #include "XUSGRayTracing.h"
 
+#ifdef _WIN32
 namespace XUSG
 {
 	namespace RayTracing
@@ -71,3 +72,4 @@ namespace XUSG
 		};
 	}
 }
+#endif
