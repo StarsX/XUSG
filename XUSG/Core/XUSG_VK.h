@@ -205,6 +205,13 @@ namespace XUSG
 			PFN_vkCmdSetSampleLocationsEXT SetSampleLocations;
 			PFN_vkCmdSetSampleLocationsEnableEXT SetSampleLocationsEnable;
 			PFN_vkGetPhysicalDeviceMultisamplePropertiesEXT GetMultisampleProperties;
+#if defined(VK_EXT_cooperative_vector)
+			PFN_vkConvertCooperativeVectorMatrixEXT ConvertCooperativeVectorMatrix;
+			PFN_vkCmdConvertCooperativeVectorMatrixEXT CmdConvertCooperativeVectorMatrix;
+#elif defined(VK_NV_cooperative_vector)
+			PFN_vkConvertCooperativeVectorMatrixNV ConvertCooperativeVectorMatrix;
+			PFN_vkCmdConvertCooperativeVectorMatrixNV CmdConvertCooperativeVectorMatrix;
+#endif
 		};
 
 		const ExtProcs& GetExtProcs() const;
@@ -347,6 +354,9 @@ namespace XUSG
 		bool HasPipelineLibraryGroupHandles() const;
 		bool HasCooperativeMatrix() const;
 		bool HasCooperativeMatrixRobustBufferAccess() const;
+		bool HasCooperativeVector() const;
+		bool HasCooperativeVectorTraining() const;
+		bool HasCooperativeVectorRobustBufferAccess() const;
 		bool HasShaderBFloat16Type() const;
 		bool HasShaderBFloat16DotProduct() const;
 		bool HasShaderBFloat16CooperativeMatrix() const;
@@ -562,6 +572,9 @@ namespace XUSG
 		bool				m_cooperativeMatrixConversions;
 		bool				m_cooperativeMatrixPerElementOperations;
 		bool				m_cooperativeMatrixGetCoordinate;
+		bool				m_cooperativeVector;
+		bool				m_cooperativeVectorTraining;
+		bool				m_cooperativeVectorRobustBufferAccess;
 		uint32_t			m_cbvAlignment;
 		uint32_t			m_subgroupSize;
 		VkShaderStageFlags	m_subgroupStages;

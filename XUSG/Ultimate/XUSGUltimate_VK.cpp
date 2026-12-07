@@ -10,6 +10,18 @@ using namespace XUSG::Ultimate;
 
 namespace
 {
+#if defined(VK_EXT_cooperative_vector)
+	using ConvertCooperativeVectorMatrixInfo = VkConvertCooperativeVectorMatrixInfoEXT;
+	using CooperativeVectorMatrixLayout = VkCooperativeVectorMatrixLayoutEXT;
+	const auto ConvertCooperativeVectorMatrixInfoType = VK_STRUCTURE_TYPE_CONVERT_COOPERATIVE_VECTOR_MATRIX_INFO_EXT;
+	const VkPipelineStageFlags2 ConvertLinearAlgebraMatrixStage = VK_PIPELINE_STAGE_2_CONVERT_COOPERATIVE_VECTOR_MATRIX_BIT_EXT;
+#elif defined(VK_NV_cooperative_vector)
+	using ConvertCooperativeVectorMatrixInfo = VkConvertCooperativeVectorMatrixInfoNV;
+	using CooperativeVectorMatrixLayout = VkCooperativeVectorMatrixLayoutNV;
+	const auto ConvertCooperativeVectorMatrixInfoType = VK_STRUCTURE_TYPE_CONVERT_COOPERATIVE_VECTOR_MATRIX_INFO_NV;
+	const VkPipelineStageFlags2 ConvertLinearAlgebraMatrixStage = VK_PIPELINE_STAGE_2_CONVERT_COOPERATIVE_VECTOR_MATRIX_BIT_NV;
+#endif
+
 	void AddMeshStages(const XUSG::Device_VK* pDevice, VkPipelineStageFlags2& stage)
 	{
 		if (pDevice && pDevice->HasMeshShader())
@@ -58,7 +70,14 @@ namespace
 			AddAccelerationStructureStage(pDevice, stage);
 		if ((sync & BarrierSync::COPY) == BarrierSync::COPY) stage |= VK_PIPELINE_STAGE_2_COPY_BIT;
 		if ((sync & BarrierSync::CONVERT_LINEAR_ALGEBRA_MATRIX) == BarrierSync::CONVERT_LINEAR_ALGEBRA_MATRIX)
+		{
+#if defined(VK_EXT_cooperative_vector) || defined(VK_NV_cooperative_vector)
+			if (pDevice && pDevice->HasCooperativeVector()) stage |= ConvertLinearAlgebraMatrixStage;
+			else stage |= VK_PIPELINE_STAGE_2_COPY_BIT;
+#else
 			stage |= VK_PIPELINE_STAGE_2_COPY_BIT;
+#endif
+		}
 		if ((sync & BarrierSync::RESOLVE) == BarrierSync::RESOLVE) stage |= VK_PIPELINE_STAGE_2_RESOLVE_BIT;
 		if ((sync & BarrierSync::EXECUTE_INDIRECT) == BarrierSync::EXECUTE_INDIRECT) stage |= VK_PIPELINE_STAGE_2_DRAW_INDIRECT_BIT;
 		if ((sync & BarrierSync::ALL_SHADING) == BarrierSync::ALL_SHADING)
@@ -210,6 +229,91 @@ namespace
 		info.imageMemoryBarrierCount = static_cast<uint32_t>(images.size());
 		info.pImageMemoryBarriers = images.empty() ? nullptr : images.data();
 	}
+
+#if defined(VK_EXT_cooperative_vector) || defined(VK_NV_cooperative_vector)
+	CooperativeVectorMatrixLayout GetVKLinearAlgebraMatrixLayout(LinearAlgebraMatrixLayout layout)
+	{
+#if defined(VK_EXT_cooperative_vector)
+		static const CooperativeVectorMatrixLayout layouts[] =
+		{
+			VK_COOPERATIVE_VECTOR_MATRIX_LAYOUT_ROW_MAJOR_EXT,
+			VK_COOPERATIVE_VECTOR_MATRIX_LAYOUT_COLUMN_MAJOR_EXT,
+			VK_COOPERATIVE_VECTOR_MATRIX_LAYOUT_INFERENCING_OPTIMAL_EXT,
+			VK_COOPERATIVE_VECTOR_MATRIX_LAYOUT_TRAINING_OPTIMAL_EXT
+		};
+
+		assert(layouts[static_cast<uint32_t>(LinearAlgebraMatrixLayout::ROW_MAJOR)] == VK_COOPERATIVE_VECTOR_MATRIX_LAYOUT_ROW_MAJOR_EXT);
+		assert(layouts[static_cast<uint32_t>(LinearAlgebraMatrixLayout::COLUMN_MAJOR)] == VK_COOPERATIVE_VECTOR_MATRIX_LAYOUT_COLUMN_MAJOR_EXT);
+		assert(layouts[static_cast<uint32_t>(LinearAlgebraMatrixLayout::MUL_OPTIMAL)] == VK_COOPERATIVE_VECTOR_MATRIX_LAYOUT_INFERENCING_OPTIMAL_EXT);
+		assert(layouts[static_cast<uint32_t>(LinearAlgebraMatrixLayout::OUTER_PRODUCT_OPTIMAL)] == VK_COOPERATIVE_VECTOR_MATRIX_LAYOUT_TRAINING_OPTIMAL_EXT);
+#else
+		static const CooperativeVectorMatrixLayout layouts[] =
+		{
+			VK_COOPERATIVE_VECTOR_MATRIX_LAYOUT_ROW_MAJOR_NV,
+			VK_COOPERATIVE_VECTOR_MATRIX_LAYOUT_COLUMN_MAJOR_NV,
+			VK_COOPERATIVE_VECTOR_MATRIX_LAYOUT_INFERENCING_OPTIMAL_NV,
+			VK_COOPERATIVE_VECTOR_MATRIX_LAYOUT_TRAINING_OPTIMAL_NV
+		};
+
+		assert(layouts[static_cast<uint32_t>(LinearAlgebraMatrixLayout::ROW_MAJOR)] == VK_COOPERATIVE_VECTOR_MATRIX_LAYOUT_ROW_MAJOR_NV);
+		assert(layouts[static_cast<uint32_t>(LinearAlgebraMatrixLayout::COLUMN_MAJOR)] == VK_COOPERATIVE_VECTOR_MATRIX_LAYOUT_COLUMN_MAJOR_NV);
+		assert(layouts[static_cast<uint32_t>(LinearAlgebraMatrixLayout::MUL_OPTIMAL)] == VK_COOPERATIVE_VECTOR_MATRIX_LAYOUT_INFERENCING_OPTIMAL_NV);
+		assert(layouts[static_cast<uint32_t>(LinearAlgebraMatrixLayout::OUTER_PRODUCT_OPTIMAL)] == VK_COOPERATIVE_VECTOR_MATRIX_LAYOUT_TRAINING_OPTIMAL_NV);
+#endif
+
+		return layouts[static_cast<uint32_t>(layout)];
+	}
+
+	VkComponentTypeKHR GetVKLinearAlgebraDataType(LinearAlgebraDataType dataType)
+	{
+		static const VkComponentTypeKHR dataTypes[] =
+		{
+			VK_COMPONENT_TYPE_SINT16_KHR,
+			VK_COMPONENT_TYPE_UINT16_KHR,
+			VK_COMPONENT_TYPE_SINT32_KHR,
+			VK_COMPONENT_TYPE_UINT32_KHR,
+			VK_COMPONENT_TYPE_FLOAT16_KHR,
+			VK_COMPONENT_TYPE_FLOAT32_KHR,
+			VK_COMPONENT_TYPE_UINT8_KHR,
+			VK_COMPONENT_TYPE_SINT8_KHR,
+			VK_COMPONENT_TYPE_FLOAT8_E4M3_EXT,
+			VK_COMPONENT_TYPE_FLOAT8_E5M2_EXT
+		};
+
+		assert(dataTypes[static_cast<uint32_t>(LinearAlgebraDataType::SINT16)] == VK_COMPONENT_TYPE_SINT16_KHR);
+		assert(dataTypes[static_cast<uint32_t>(LinearAlgebraDataType::UINT16)] == VK_COMPONENT_TYPE_UINT16_KHR);
+		assert(dataTypes[static_cast<uint32_t>(LinearAlgebraDataType::SINT32)] == VK_COMPONENT_TYPE_SINT32_KHR);
+		assert(dataTypes[static_cast<uint32_t>(LinearAlgebraDataType::UINT32)] == VK_COMPONENT_TYPE_UINT32_KHR);
+		assert(dataTypes[static_cast<uint32_t>(LinearAlgebraDataType::FLOAT16)] == VK_COMPONENT_TYPE_FLOAT16_KHR);
+		assert(dataTypes[static_cast<uint32_t>(LinearAlgebraDataType::FLOAT32)] == VK_COMPONENT_TYPE_FLOAT32_KHR);
+		assert(dataTypes[static_cast<uint32_t>(LinearAlgebraDataType::UINT8)] == VK_COMPONENT_TYPE_UINT8_KHR);
+		assert(dataTypes[static_cast<uint32_t>(LinearAlgebraDataType::SINT8)] == VK_COMPONENT_TYPE_SINT8_KHR);
+		assert(dataTypes[static_cast<uint32_t>(LinearAlgebraDataType::FLOAT8_E4M3FN)] == VK_COMPONENT_TYPE_FLOAT8_E4M3_EXT);
+		assert(dataTypes[static_cast<uint32_t>(LinearAlgebraDataType::FLOAT8_E5M2)] == VK_COMPONENT_TYPE_FLOAT8_E5M2_EXT);
+
+		return dataTypes[static_cast<uint32_t>(dataType)];
+	}
+
+	void SetConvertCooperativeVectorMatrixInfo(ConvertCooperativeVectorMatrixInfo& desc, size_t& dstSize,
+		const LinearAlgebraMatrixConversionInfo& conversion)
+	{
+		dstSize = conversion.DstInfo.Size;
+		desc = {};
+		desc.sType = ConvertCooperativeVectorMatrixInfoType;
+		desc.srcSize = conversion.SrcSize;
+		desc.srcData.deviceAddress = conversion.Src;
+		desc.pDstSize = &dstSize;
+		desc.dstData.deviceAddress = conversion.Dst;
+		desc.srcComponentType = GetVKLinearAlgebraDataType(conversion.SrcDataType);
+		desc.dstComponentType = GetVKLinearAlgebraDataType(conversion.DstInfo.DataType);
+		desc.numRows = conversion.DstInfo.NumRows;
+		desc.numColumns = conversion.DstInfo.NumColumns;
+		desc.srcLayout = GetVKLinearAlgebraMatrixLayout(conversion.SrcLayout);
+		desc.srcStride = conversion.SrcStride;
+		desc.dstLayout = GetVKLinearAlgebraMatrixLayout(conversion.DstInfo.Layout);
+		desc.dstStride = conversion.DstInfo.Stride;
+	}
+#endif
 }
 
 //--------------------------------------------------------------------------------------
@@ -675,9 +779,57 @@ void CommandList_VK::DispatchGraph(uint32_t numBindings, const ProgramBinding* p
 
 void CommandList_VK::ConvertLinearAlgebraMatrix(const LinearAlgebraMatrixConversionInfo* pConversions, uint32_t numConversions)
 {
+#if defined(VK_EXT_cooperative_vector) || defined(VK_NV_cooperative_vector)
+	assert(pConversions);
+	assert(m_pDevice);
+	m_matrixDstSizes.resize(numConversions);
+	m_matrixConversions.resize(numConversions);
+	for (auto i = 0u; i < numConversions; ++i)
+		SetConvertCooperativeVectorMatrixInfo(m_matrixConversions[i], m_matrixDstSizes[i], pConversions[i]);
+
+	const auto cmdConvert = m_pDevice->GetExtProcs().CmdConvertCooperativeVectorMatrix;
+	assert(cmdConvert);
+	if (!cmdConvert) return;
+
+	cmdConvert(m_state->m_commandBuffer, numConversions, m_matrixConversions.data());
+#else
 	assert(!"ConvertLinearAlgebraMatrix is not implemented on Vulkan");
 	(void)pConversions;
 	(void)numConversions;
+#endif
+}
+
+void XUSG::Ultimate::GetVKLinearAlgebraMatrixInfo(const Device* pDevice, LinearAlgebraMatrixInfo& matrixInfo)
+{
+#if defined(VK_EXT_cooperative_vector) || defined(VK_NV_cooperative_vector)
+	const auto pDeviceVK = AsVK(const_cast<Device*>(pDevice));
+	assert(pDeviceVK);
+	const auto convertMatrix = pDeviceVK->GetExtProcs().ConvertCooperativeVectorMatrix;
+	assert(convertMatrix);
+	if (!convertMatrix) return;
+
+	const auto dataType = GetVKLinearAlgebraDataType(matrixInfo.DataType);
+	const auto layout = GetVKLinearAlgebraMatrixLayout(matrixInfo.Layout);
+	size_t dstSize = matrixInfo.Size;
+	ConvertCooperativeVectorMatrixInfo info = {};
+	info.sType = ConvertCooperativeVectorMatrixInfoType;
+	info.pDstSize = &dstSize;
+	info.srcComponentType = dataType;
+	info.dstComponentType = dataType;
+	info.numRows = matrixInfo.NumRows;
+	info.numColumns = matrixInfo.NumColumns;
+	info.srcLayout = layout;
+	info.dstLayout = layout;
+	info.dstStride = matrixInfo.Stride;
+
+	const auto result = convertMatrix(pDeviceVK->GetDevice(), &info);
+	assert(result == VK_SUCCESS);
+	if (result == VK_SUCCESS) matrixInfo.Size = static_cast<uint32_t>(dstSize);
+#else
+	assert(!"GetLinearAlgebraMatrixInfo is not implemented on Vulkan");
+	(void)pDevice;
+	(void)matrixInfo;
+#endif
 }
 
 namespace XUSG::Ultimate

@@ -540,19 +540,6 @@ static D3D12_LINEAR_ALGEBRA_MATRIX_CONVERSION_DEST_INFO GetDX12LinearAlgebraConv
 	return destInfo;
 }
 
-MIDL_INTERFACE("536d9bb6-9eee-4c75-86e8-e29e29e08ed3")
-ID3D12GraphicsCommandListPreview0 : public ID3D12GraphicsCommandList10
-{
-public:
-	virtual void STDMETHODCALLTYPE SetWorkGraphMaximumGPUInputRecords(
-		_In_  UINT MaxRecords,
-		_In_  UINT MaxNodeInputs) = 0;
-
-	virtual void STDMETHODCALLTYPE ConvertLinearAlgebraMatrix(
-		_In_  const D3D12_LINEAR_ALGEBRA_MATRIX_CONVERSION_INFO* pDesc,
-		_In_  UINT DescCount) = 0;
-};
-
 void CommandList_DX12::ConvertLinearAlgebraMatrix(const LinearAlgebraMatrixConversionInfo* pConversions, uint32_t numConversions)
 {
 	assert(pConversions);
@@ -571,19 +558,20 @@ void CommandList_DX12::ConvertLinearAlgebraMatrix(const LinearAlgebraMatrixConve
 		desc.DataDesc.SrcVA = conversion.Src;
 	}
 
+#if defined(D3D12_SDK_VERSION) && (D3D12_SDK_VERSION >= 621)
+	com_ptr<ID3D12GraphicsCommandList13> commandList = nullptr;
+#else
 	com_ptr<ID3D12GraphicsCommandListPreview> commandList = nullptr;
-	auto hr = m_commandList->QueryInterface(IID_PPV_ARGS(&commandList));
+#endif
+	const auto hr = m_commandList->QueryInterface(IID_PPV_ARGS(&commandList));
 
-	if (FAILED(hr) || !commandList)
-	{
-		com_ptr<ID3D12GraphicsCommandListPreview0> commandList = nullptr;
-		hr = m_commandList->QueryInterface(IID_PPV_ARGS(&commandList));
+#if defined(D3D12_SDK_VERSION) && (D3D12_SDK_VERSION >= 621)
+	if (FAILED(hr)) OutputDebugString(L"Couldn't get ID3D12GraphicsCommandList13 for the command list.\n");
+#else
+	if (FAILED(hr)) OutputDebugString(L"Couldn't get DirectX preview interface for the command list.\n");
+#endif
 
-		if (FAILED(hr)) OutputDebugString(L"Couldn't get DirectX preview interface for the command list.\n");
-
-		commandList->ConvertLinearAlgebraMatrix(m_matrixConversions.data(), numConversions);
-	}
-	else commandList->ConvertLinearAlgebraMatrix(m_matrixConversions.data(), numConversions);
+	commandList->ConvertLinearAlgebraMatrix(m_matrixConversions.data(), numConversions);
 }
 
 void CommandList_DX12::CopyBufferRegions(uint32_t numRegions, Resource* const* ppDestBuffers, const uint64_t* pDestOffsets,
@@ -1359,31 +1347,24 @@ bool XUSG::Ultimate::GetDX12AsyncCommandsImpl(Device* pDevice, AsyncCommandsImpl
 	return true;
 }
 
-MIDL_INTERFACE("55ea41d3-6bf5-4332-bbf9-905e6b4e2930")
-ID3D12DevicePreview0 : public IUnknown
-{
-public:
-	virtual void STDMETHODCALLTYPE GetLinearAlgebraMatrixConversionDestinationInfo(
-		_Inout_  D3D12_LINEAR_ALGEBRA_MATRIX_CONVERSION_DEST_INFO * pDesc) = 0;
-};
-
 void XUSG::Ultimate::GetDX12LinearAlgebraMatrixInfo(const Device* pDevice, LinearAlgebraMatrixInfo& matrixInfo)
 {
 	auto destInfo = GetDX12LinearAlgebraConversionDestInfo(matrixInfo);
 
+#if defined(D3D12_SDK_VERSION) && (D3D12_SDK_VERSION >= 621)
+	com_ptr<ID3D12Device17> device = nullptr;
+#else
 	com_ptr<ID3D12DevicePreview> device = nullptr;
-	auto hr = static_cast<ID3D12Device*>(pDevice->GetNativeHandle())->QueryInterface(IID_PPV_ARGS(&device));
+#endif
+	const auto hr = static_cast<ID3D12Device*>(pDevice->GetNativeHandle())->QueryInterface(IID_PPV_ARGS(&device));
 
-	if (FAILED(hr) || !device)
-	{
-		com_ptr<ID3D12DevicePreview0> device = nullptr;
-		hr = static_cast<ID3D12Device*>(pDevice->GetNativeHandle())->QueryInterface(IID_PPV_ARGS(&device));
+#if defined(D3D12_SDK_VERSION) && (D3D12_SDK_VERSION >= 621)
+	if (FAILED(hr)) OutputDebugString(L"Couldn't get ID3D12Device17 for the device.\n");
+#else
+	if (FAILED(hr)) OutputDebugString(L"Couldn't get DirectX preview interface for the device.\n");
+#endif
 
-		if (FAILED(hr)) OutputDebugString(L"Couldn't get DirectX preview interface for the device.\n");
-
-		device->GetLinearAlgebraMatrixConversionDestinationInfo(&destInfo);
-	}
-	else device->GetLinearAlgebraMatrixConversionDestinationInfo(&destInfo);
+	device->GetLinearAlgebraMatrixConversionDestinationInfo(&destInfo);
 
 	matrixInfo.Size = destInfo.DestSize;
 }

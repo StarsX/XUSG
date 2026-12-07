@@ -466,6 +466,9 @@ Device_VK::Device_VK() :
 	m_cooperativeMatrixConversions(false),
 	m_cooperativeMatrixPerElementOperations(false),
 	m_cooperativeMatrixGetCoordinate(false),
+	m_cooperativeVector(false),
+	m_cooperativeVectorTraining(false),
+	m_cooperativeVectorRobustBufferAccess(false),
 	m_cbvAlignment(256),
 	m_subgroupSize(0),
 	m_subgroupStages(0),
@@ -1391,6 +1394,21 @@ bool Device_VK::HasCooperativeMatrix() const
 bool Device_VK::HasCooperativeMatrixRobustBufferAccess() const
 {
 	return m_cooperativeMatrixRobustBufferAccess;
+}
+
+bool Device_VK::HasCooperativeVector() const
+{
+	return m_cooperativeVector;
+}
+
+bool Device_VK::HasCooperativeVectorTraining() const
+{
+	return m_cooperativeVectorTraining;
+}
+
+bool Device_VK::HasCooperativeVectorRobustBufferAccess() const
+{
+	return m_cooperativeVectorRobustBufferAccess;
 }
 
 bool Device_VK::HasShaderBFloat16Type() const
@@ -2396,6 +2414,18 @@ bool Device_VK::createDevice()
 	else if (core11 && HasExtension(exts, VK_EXT_PIPELINE_LIBRARY_GROUP_HANDLES_EXTENSION_NAME))
 		pipelineLibraryGroupHandlesExtName = VK_EXT_PIPELINE_LIBRARY_GROUP_HANDLES_EXTENSION_NAME;
 	const auto cooperativeMatrixExt = HasExtension(exts, VK_KHR_COOPERATIVE_MATRIX_EXTENSION_NAME);
+#if defined(VK_EXT_cooperative_vector) || defined(VK_NV_cooperative_vector)
+	auto cooperativeVectorIsExt = false;
+	auto cooperativeVectorExt = false;
+#endif
+#if defined(VK_EXT_cooperative_vector)
+	cooperativeVectorIsExt = HasExtension(exts, VK_EXT_COOPERATIVE_VECTOR_EXTENSION_NAME);
+	cooperativeVectorExt = cooperativeVectorIsExt;
+#endif
+#if defined(VK_NV_cooperative_vector)
+	if (!cooperativeVectorExt)
+		cooperativeVectorExt = HasExtension(exts, VK_NV_COOPERATIVE_VECTOR_EXTENSION_NAME);
+#endif
 	const auto shaderBfloat16Ext = HasExtension(exts, VK_KHR_SHADER_BFLOAT16_EXTENSION_NAME);
 	const auto shaderFloat8Ext = HasExtension(exts, VK_EXT_SHADER_FLOAT8_EXTENSION_NAME);
 	const auto workgroupLayoutExt = HasExtension(exts, VK_KHR_WORKGROUP_MEMORY_EXPLICIT_LAYOUT_EXTENSION_NAME);
@@ -2513,6 +2543,12 @@ bool Device_VK::createDevice()
 	VkPhysicalDevicePipelineLibraryGroupHandlesFeaturesKHR pipelineLibraryGroupHandlesQuery = {};
 	VkPhysicalDeviceGraphicsPipelineLibraryFeaturesEXT graphicsPipelineLibraryQuery = {};
 	VkPhysicalDeviceCooperativeMatrixFeaturesKHR cooperativeMatrixQuery = {};
+#if defined(VK_EXT_cooperative_vector)
+	VkPhysicalDeviceCooperativeVectorFeaturesEXT cooperativeVectorExtQuery = {};
+#endif
+#if defined(VK_NV_cooperative_vector)
+	VkPhysicalDeviceCooperativeVectorFeaturesNV cooperativeVectorNvQuery = {};
+#endif
 	VkPhysicalDeviceShaderBfloat16FeaturesKHR shaderBfloat16Query = {};
 	VkPhysicalDeviceShaderFloat8FeaturesEXT shaderFloat8Query = {};
 	VkPhysicalDeviceWorkgroupMemoryExplicitLayoutFeaturesKHR workgroupLayoutQuery = {};
@@ -2699,6 +2735,20 @@ bool Device_VK::createDevice()
 		cooperativeMatrixQuery.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_MATRIX_FEATURES_KHR;
 		linkQuery(cooperativeMatrixQuery.pNext, &cooperativeMatrixQuery);
 	}
+#if defined(VK_EXT_cooperative_vector)
+	if (cooperativeVectorIsExt)
+	{
+		cooperativeVectorExtQuery.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_VECTOR_FEATURES_EXT;
+		linkQuery(cooperativeVectorExtQuery.pNext, &cooperativeVectorExtQuery);
+	}
+#endif
+#if defined(VK_NV_cooperative_vector)
+	if (cooperativeVectorExt && !cooperativeVectorIsExt)
+	{
+		cooperativeVectorNvQuery.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_VECTOR_FEATURES_NV;
+		linkQuery(cooperativeVectorNvQuery.pNext, &cooperativeVectorNvQuery);
+	}
+#endif
 	if (shaderBfloat16Ext)
 	{
 		shaderBfloat16Query.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_BFLOAT16_FEATURES_KHR;
@@ -3127,6 +3177,24 @@ bool Device_VK::createDevice()
 	}
 	if (!m_cooperativeMatrix || features.features.robustBufferAccess != VK_TRUE)
 		m_cooperativeMatrixRobustBufferAccess = false;
+#if defined(VK_EXT_cooperative_vector)
+	if (cooperativeVectorIsExt)
+	{
+		m_cooperativeVector = cooperativeVectorExtQuery.cooperativeVector == VK_TRUE;
+		m_cooperativeVectorTraining = cooperativeVectorExtQuery.cooperativeVectorTraining == VK_TRUE;
+		m_cooperativeVectorRobustBufferAccess = cooperativeVectorExtQuery.cooperativeVectorRobustBufferAccess == VK_TRUE;
+	}
+#endif
+#if defined(VK_NV_cooperative_vector)
+	if (cooperativeVectorExt && !cooperativeVectorIsExt)
+	{
+		m_cooperativeVector = cooperativeVectorNvQuery.cooperativeVector == VK_TRUE;
+		m_cooperativeVectorTraining = cooperativeVectorNvQuery.cooperativeVectorTraining == VK_TRUE;
+	}
+#endif
+	if (!m_cooperativeVector || features.features.robustBufferAccess != VK_TRUE)
+		m_cooperativeVectorRobustBufferAccess = false;
+	if (!m_cooperativeVector) m_cooperativeVectorTraining = false;
 	if (shaderBfloat16Ext)
 	{
 		m_shaderBFloat16Type = shaderBfloat16Query.shaderBFloat16Type == VK_TRUE;
@@ -3175,6 +3243,14 @@ bool Device_VK::createDevice()
 		m_workgroupMemoryExplicitLayoutScalarBlockLayout || m_workgroupMemoryExplicitLayout8BitAccess ||
 		m_workgroupMemoryExplicitLayout16BitAccess;
 	if (m_cooperativeMatrix) enabled.push_back(VK_KHR_COOPERATIVE_MATRIX_EXTENSION_NAME);
+#if defined(VK_EXT_cooperative_vector)
+	if (m_cooperativeVector && cooperativeVectorIsExt)
+		enabled.push_back(VK_EXT_COOPERATIVE_VECTOR_EXTENSION_NAME);
+#endif
+#if defined(VK_NV_cooperative_vector)
+	if (m_cooperativeVector && !cooperativeVectorIsExt)
+		enabled.push_back(VK_NV_COOPERATIVE_VECTOR_EXTENSION_NAME);
+#endif
 	if (m_shaderBFloat16Type || m_shaderBFloat16DotProduct || m_shaderBFloat16CooperativeMatrix)
 		enabled.push_back(VK_KHR_SHADER_BFLOAT16_EXTENSION_NAME);
 	if (m_shaderFloat8 || m_shaderFloat8CooperativeMatrix) enabled.push_back(VK_EXT_SHADER_FLOAT8_EXTENSION_NAME);
@@ -3767,6 +3843,31 @@ bool Device_VK::createDevice()
 		featureChain = &cooperativeMatrixEnable;
 	}
 
+#if defined(VK_EXT_cooperative_vector)
+	VkPhysicalDeviceCooperativeVectorFeaturesEXT cooperativeVectorExtEnable = {};
+	if (m_cooperativeVector && cooperativeVectorIsExt)
+	{
+		cooperativeVectorExtEnable.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_VECTOR_FEATURES_EXT;
+		cooperativeVectorExtEnable.pNext = featureChain;
+		cooperativeVectorExtEnable.cooperativeVector = VK_TRUE;
+		cooperativeVectorExtEnable.cooperativeVectorTraining = m_cooperativeVectorTraining ? VK_TRUE : VK_FALSE;
+		cooperativeVectorExtEnable.cooperativeVectorRobustBufferAccess =
+			m_cooperativeVectorRobustBufferAccess ? VK_TRUE : VK_FALSE;
+		featureChain = &cooperativeVectorExtEnable;
+	}
+#endif
+#if defined(VK_NV_cooperative_vector)
+	VkPhysicalDeviceCooperativeVectorFeaturesNV cooperativeVectorNvEnable = {};
+	if (m_cooperativeVector && !cooperativeVectorIsExt)
+	{
+		cooperativeVectorNvEnable.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_VECTOR_FEATURES_NV;
+		cooperativeVectorNvEnable.pNext = featureChain;
+		cooperativeVectorNvEnable.cooperativeVector = VK_TRUE;
+		cooperativeVectorNvEnable.cooperativeVectorTraining = m_cooperativeVectorTraining ? VK_TRUE : VK_FALSE;
+		featureChain = &cooperativeVectorNvEnable;
+	}
+#endif
+
 	VkPhysicalDeviceShaderBfloat16FeaturesKHR shaderBfloat16Enable = {};
 	if (m_shaderBFloat16Type || m_shaderBFloat16DotProduct || m_shaderBFloat16CooperativeMatrix)
 	{
@@ -3859,7 +3960,8 @@ bool Device_VK::createDevice()
 	enabledFeatures.multiDrawIndirect = supported.multiDrawIndirect;
 	enabledFeatures.depthClamp = supported.depthClamp;
 	enabledFeatures.fragmentStoresAndAtomics = supported.fragmentStoresAndAtomics;
-	enabledFeatures.robustBufferAccess = m_cooperativeMatrixRobustBufferAccess ? VK_TRUE : VK_FALSE;
+	enabledFeatures.robustBufferAccess =
+		(m_cooperativeMatrixRobustBufferAccess || m_cooperativeVectorRobustBufferAccess) ? VK_TRUE : VK_FALSE;
 	enabledFeatures.shaderInt64 = supported.shaderInt64;
 	enabledFeatures.shaderInt16 = m_shaderInt16 ? VK_TRUE : VK_FALSE;
 	enabledFeatures.shaderFloat64 = m_shaderFloat64 ? VK_TRUE : VK_FALSE;
@@ -4076,6 +4178,34 @@ bool Device_VK::createDevice()
 		assert(m_ext.BeginQueryIndexed);
 		assert(m_ext.EndQueryIndexed);
 	}
+#if defined(VK_EXT_cooperative_vector) || defined(VK_NV_cooperative_vector)
+	if (m_cooperativeVector)
+	{
+#if defined(VK_EXT_cooperative_vector)
+		const auto convertName = cooperativeVectorIsExt ?
+			"vkConvertCooperativeVectorMatrixEXT" : "vkConvertCooperativeVectorMatrixNV";
+		const auto cmdConvertName = cooperativeVectorIsExt ?
+			"vkCmdConvertCooperativeVectorMatrixEXT" : "vkCmdConvertCooperativeVectorMatrixNV";
+		m_ext.ConvertCooperativeVectorMatrix = reinterpret_cast<PFN_vkConvertCooperativeVectorMatrixEXT>(
+			vkGetDeviceProcAddr(m_device, convertName));
+		m_ext.CmdConvertCooperativeVectorMatrix = reinterpret_cast<PFN_vkCmdConvertCooperativeVectorMatrixEXT>(
+			vkGetDeviceProcAddr(m_device, cmdConvertName));
+#elif defined(VK_NV_cooperative_vector)
+		m_ext.ConvertCooperativeVectorMatrix = reinterpret_cast<PFN_vkConvertCooperativeVectorMatrixNV>(
+			vkGetDeviceProcAddr(m_device, "vkConvertCooperativeVectorMatrixNV"));
+		m_ext.CmdConvertCooperativeVectorMatrix = reinterpret_cast<PFN_vkCmdConvertCooperativeVectorMatrixNV>(
+			vkGetDeviceProcAddr(m_device, "vkCmdConvertCooperativeVectorMatrixNV"));
+#endif
+		assert(m_ext.ConvertCooperativeVectorMatrix);
+		assert(m_ext.CmdConvertCooperativeVectorMatrix);
+		if (!m_ext.ConvertCooperativeVectorMatrix || !m_ext.CmdConvertCooperativeVectorMatrix)
+		{
+			m_cooperativeVector = false;
+			m_cooperativeVectorTraining = false;
+			m_cooperativeVectorRobustBufferAccess = false;
+		}
+	}
+#endif
 	if (m_sampleLocations)
 	{
 		m_ext.SetSampleLocations = reinterpret_cast<PFN_vkCmdSetSampleLocationsEXT>(

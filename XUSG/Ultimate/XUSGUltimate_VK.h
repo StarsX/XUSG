@@ -119,8 +119,18 @@ namespace XUSG
 				VkRenderingFragmentShadingRateAttachmentInfoKHR m_shadingRateInfo = {};
 			};
 
+#if defined(VK_EXT_cooperative_vector)
+			std::vector<VkConvertCooperativeVectorMatrixInfoEXT>	m_matrixConversions;
+#elif defined(VK_NV_cooperative_vector)
+			std::vector<VkConvertCooperativeVectorMatrixInfoNV>	m_matrixConversions;
+#endif
+#if defined(VK_EXT_cooperative_vector) || defined(VK_NV_cooperative_vector)
+			std::vector<size_t>	m_matrixDstSizes;
+#endif
 			std::shared_ptr<UltimateState> m_ultimate;
 		};
+
+		void GetVKLinearAlgebraMatrixInfo(const Device* pDevice, LinearAlgebraMatrixInfo& matrixInfo);
 
 		class PipelineLayoutLib_VK :
 			public XUSG::PipelineLayoutLib_VK,

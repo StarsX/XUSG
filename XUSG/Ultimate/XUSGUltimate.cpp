@@ -227,12 +227,7 @@ uint32_t Ultimate::SetBarrier(ResourceBarrier* pTextureBarriers, Texture* pTextu
 
 void Ultimate::GetLinearAlgebraMatrixInfo(const Device* pDevice, LinearAlgebraMatrixInfo& matrixInfo)
 {
-	if (Device::GetApi() == API::VULKAN)
-	{
-		assert(!"GetLinearAlgebraMatrixInfo is not implemented on Vulkan");
-
-		return;
-	}
+	XUSG_IF_VK(return GetVKLinearAlgebraMatrixInfo(pDevice, matrixInfo);)
 
 	return GetDX12LinearAlgebraMatrixInfo(pDevice, matrixInfo);
 }
