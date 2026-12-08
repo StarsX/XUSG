@@ -210,6 +210,14 @@
       <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">stdafx.h</ForcedIncludeFiles>
       <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">stdafx.h</ForcedIncludeFiles>
       <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|x64'">stdafx.h</ForcedIncludeFiles>
+      <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">$(ProjectDir);$(ProjectDir)..\XUSG;$(ProjectDir)..\XUSGRayTracing\Common;$(ProjectDir)..\XUSGRayTracing;$(ProjectDir)..\D3D12RaytracingFallback\Include;$(OutDir)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">$(ProjectDir);$(ProjectDir)..\XUSG;$(ProjectDir)..\XUSGRayTracing\Common;$(ProjectDir)..\XUSGRayTracing;$(ProjectDir)..\D3D12RaytracingFallback\Include;$(OutDir)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">$(ProjectDir);$(ProjectDir)..\XUSG;$(ProjectDir)..\XUSGRayTracing\Common;$(ProjectDir)..\XUSGRayTracing;$(ProjectDir)..\D3D12RaytracingFallback\Include;$(VULKAN_SDK)\Include;$(OutDir)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='Release|x64'">$(ProjectDir);$(ProjectDir)..\XUSG;$(ProjectDir)..\XUSGRayTracing\Common;$(ProjectDir)..\XUSGRayTracing;$(ProjectDir)..\D3D12RaytracingFallback\Include;$(VULKAN_SDK)\Include;$(OutDir)</AdditionalIncludeDirectories>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
     <ClCompile Include="..\XUSGRayTracing\RayTracing\XUSGRayTracingCommand_VK.cpp">
       <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">stdafx.h</ForcedIncludeFiles>
@@ -298,12 +306,28 @@
       <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">stdafx.h</ForcedIncludeFiles>
       <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">stdafx.h</ForcedIncludeFiles>
       <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|x64'">stdafx.h</ForcedIncludeFiles>
+      <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">$(ProjectDir);$(ProjectDir)..\XUSG;$(ProjectDir)..\XUSGRayTracing\Common;$(ProjectDir)..\XUSGRayTracing;$(ProjectDir)..\D3D12RaytracingFallback\Include;$(OutDir)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">$(ProjectDir);$(ProjectDir)..\XUSG;$(ProjectDir)..\XUSGRayTracing\Common;$(ProjectDir)..\XUSGRayTracing;$(ProjectDir)..\D3D12RaytracingFallback\Include;$(OutDir)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">$(ProjectDir);$(ProjectDir)..\XUSG;$(ProjectDir)..\XUSGRayTracing\Common;$(ProjectDir)..\XUSGRayTracing;$(ProjectDir)..\D3D12RaytracingFallback\Include;$(VULKAN_SDK)\Include;$(OutDir)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='Release|x64'">$(ProjectDir);$(ProjectDir)..\XUSG;$(ProjectDir)..\XUSGRayTracing\Common;$(ProjectDir)..\XUSGRayTracing;$(ProjectDir)..\D3D12RaytracingFallback\Include;$(VULKAN_SDK)\Include;$(OutDir)</AdditionalIncludeDirectories>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
     <ClCompile Include="XUSGRayTracing-EZ_Impl.cpp">
       <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">stdafx.h</ForcedIncludeFiles>
       <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">stdafx.h</ForcedIncludeFiles>
       <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">stdafx.h</ForcedIncludeFiles>
       <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|x64'">stdafx.h</ForcedIncludeFiles>
+      <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">$(ProjectDir);$(ProjectDir)..\XUSG;$(ProjectDir)..\XUSGRayTracing\Common;$(ProjectDir)..\XUSGRayTracing;$(ProjectDir)..\D3D12RaytracingFallback\Include;$(OutDir)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">$(ProjectDir);$(ProjectDir)..\XUSG;$(ProjectDir)..\XUSGRayTracing\Common;$(ProjectDir)..\XUSGRayTracing;$(ProjectDir)..\D3D12RaytracingFallback\Include;$(OutDir)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">$(ProjectDir);$(ProjectDir)..\XUSG;$(ProjectDir)..\XUSGRayTracing\Common;$(ProjectDir)..\XUSGRayTracing;$(ProjectDir)..\D3D12RaytracingFallback\Include;$(VULKAN_SDK)\Include;$(OutDir)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='Release|x64'">$(ProjectDir);$(ProjectDir)..\XUSG;$(ProjectDir)..\XUSGRayTracing\Common;$(ProjectDir)..\XUSGRayTracing;$(ProjectDir)..\D3D12RaytracingFallback\Include;$(VULKAN_SDK)\Include;$(OutDir)</AdditionalIncludeDirectories>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
     <ClCompile Include="XUSGUltimate-EZ.cpp">
       <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">stdafx.h</ForcedIncludeFiles>
