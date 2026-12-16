@@ -6,6 +6,7 @@
 
 #include "XUSG.h"
 
+#ifdef _WIN32
 namespace XUSG
 {
 	class Reflector_DX12 :
@@ -26,3 +27,4 @@ namespace XUSG
 		bool m_isDxil;
 	};
 }
+#endif

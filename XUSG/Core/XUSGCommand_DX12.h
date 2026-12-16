@@ -6,6 +6,7 @@
 
 #include "XUSG.h"
 
+#ifdef _WIN32
 namespace XUSG
 {
 	class CommandAllocator_DX12 :
@@ -221,3 +222,4 @@ namespace XUSG
 
 	CommandList_DX12* AsDX12(CommandList* p);
 }
+#endif

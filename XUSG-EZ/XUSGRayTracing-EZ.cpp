@@ -2,11 +2,13 @@
 // Copyright (c) XU, Tianchen. All rights reserved.
 //--------------------------------------------------------------------------------------
 
+#ifdef _WIN32
 #include "Core/XUSGCommand_DX12.h"
 #include "Core/XUSGResource_DX12.h"
 #include "Core/XUSGPipelineLayout_DX12.h"
 #include "Ultimate/XUSGUltimate_DX12.h"
 #include "RayTracing/XUSGRayTracingCommand_DX12.h"
+#endif
 #include "XUSG-EZ_Impl.h"
 #include "XUSGUltimate-EZ_Impl.h"
 #include "XUSGRayTracing-EZ_Impl.h"
@@ -42,7 +44,11 @@ EZ::CommandList::uptr EZ::CommandList::MakeUnique()
 	if (XUSG::Device::GetApi() == API::VULKAN) return make_unique<CommandList_VK>();
 #endif
 
+#ifdef _WIN32
 	return make_unique<CommandList_DX12>();
+#else
+	return nullptr;
+#endif
 }
 
 EZ::CommandList::sptr EZ::CommandList::MakeShared()
@@ -52,7 +58,11 @@ EZ::CommandList::sptr EZ::CommandList::MakeShared()
 	if (XUSG::Device::GetApi() == API::VULKAN) return make_shared<CommandList_VK>();
 #endif
 
+#ifdef _WIN32
 	return make_shared<CommandList_DX12>();
+#else
+	return nullptr;
+#endif
 }
 
 EZ::CommandList::uptr EZ::CommandList::MakeUnique(RayTracing::CommandList* pCommandList,
@@ -64,7 +74,11 @@ EZ::CommandList::uptr EZ::CommandList::MakeUnique(RayTracing::CommandList* pComm
 		return make_unique<CommandList_VK>(pCommandList, samplerHeapSize, cbvSrvUavHeapSize);
 #endif
 
+#ifdef _WIN32
 	return make_unique<CommandList_DX12>(pCommandList, samplerHeapSize, cbvSrvUavHeapSize);
+#else
+	return nullptr;
+#endif
 }
 
 EZ::CommandList::sptr EZ::CommandList::MakeShared(RayTracing::CommandList* pCommandList,
@@ -76,5 +90,9 @@ EZ::CommandList::sptr EZ::CommandList::MakeShared(RayTracing::CommandList* pComm
 		return make_shared<CommandList_VK>(pCommandList, samplerHeapSize, cbvSrvUavHeapSize);
 #endif
 
+#ifdef _WIN32
 	return make_shared<CommandList_DX12>(pCommandList, samplerHeapSize, cbvSrvUavHeapSize);
+#else
+	return nullptr;
+#endif
 }

@@ -2,12 +2,14 @@
 // Copyright (c) XU, Tianchen. All rights reserved.
 //--------------------------------------------------------------------------------------
 
+#ifdef _WIN32
 #include "Core/XUSGCommand_DX12.h"
 #include "Core/XUSGPipelineLayout_DX12.h"
 #include "Core/XUSGResource_DX12.h"
 #include "Ultimate/XUSGUltimate_DX12.h"
 #include "RayTracing/XUSGRayTracingCommand_DX12.h"
 #include "RayTracing/XUSGRayTracingState_DX12.h"
+#endif
 #ifndef XUSG_NO_VULKAN
 #include "Core/XUSGCommand_VK.h"
 #include "Ultimate/XUSGUltimate_VK.h"
@@ -1041,6 +1043,7 @@ const ShaderTable* XUSG::RayTracing::EZ::CommandList_Impl<CoreList, UltimateList
 	return shaderTablePair->second.get();
 }
 
+#ifdef _WIN32
 bool XUSG::RayTracing::EZ::CommandList_DX12::bindRayTracing(RayTracing::CommandList* pCommandList)
 {
 	m_pDeviceRT = pCommandList->GetRTDevice();
@@ -1061,6 +1064,7 @@ bool XUSG::RayTracing::EZ::CommandList_DX12::supportsMeshShader() const
 
 	return SUCCEEDED(hr) && featureSupportData.MeshShaderTier != D3D12_MESH_SHADER_TIER_NOT_SUPPORTED;
 }
+#endif
 
 #ifndef XUSG_NO_VULKAN
 bool XUSG::RayTracing::EZ::CommandList_VK::bindRayTracing(RayTracing::CommandList* pCommandList)
@@ -1080,7 +1084,9 @@ bool XUSG::RayTracing::EZ::CommandList_VK::supportsMeshShader() const
 }
 #endif
 
+#ifdef _WIN32
 template class XUSG::RayTracing::EZ::CommandList_Impl<XUSG::CommandList_DX12, Ultimate::CommandList_DX12, RayTracing::CommandList_DX12>;
+#endif
 #ifndef XUSG_NO_VULKAN
 template class XUSG::RayTracing::EZ::CommandList_Impl<XUSG::CommandList_VK, Ultimate::CommandList_VK, RayTracing::CommandList_VK>;
 #endif

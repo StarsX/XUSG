@@ -2,6 +2,7 @@
 // Copyright (c) XU, Tianchen. All rights reserved.
 //--------------------------------------------------------------------------------------
 
+#ifdef _WIN32
 #include "Core/XUSG_DX12.h"
 #include "Core/XUSGCommand_DX12.h"
 #include "Core/XUSGResource_DX12.h"
@@ -534,7 +535,7 @@ const Generic::DepthStencil* PipelineLib_DX12::GetDepthStencil(DepthStencilPrese
 	return m_depthStencils[preset].get();
 }
 
-#if !defined(D3D12_PARTIAL_GRAPHICS_PROGRAM_TYPE_GENERIC)
+#ifndef D3D12_PARTIAL_GRAPHICS_PROGRAM_TYPE_GENERIC
 static constexpr D3D12_PARTIAL_GRAPHICS_PROGRAM_TYPE D3D12_PARTIAL_GRAPHICS_PROGRAM_TYPE_GENERIC =
 	static_cast<D3D12_PARTIAL_GRAPHICS_PROGRAM_TYPE>(3);
 #endif
@@ -904,3 +905,4 @@ State_DX12* XUSG::Generic::AsDX12(State* p)
 	assert(!p || p->GetBackend());
 	return static_cast<State_DX12*>(p ? p->GetBackend() : nullptr);
 }
+#endif

@@ -6,6 +6,7 @@
 
 #include "XUSG.h"
 
+#ifdef _WIN32
 namespace XUSG
 {
 	struct DescriptorTableProperty_DX12
@@ -118,3 +119,4 @@ namespace XUSG
 
 	DescriptorTableLib_DX12* AsDX12(DescriptorTableLib* p);
 }
+#endif

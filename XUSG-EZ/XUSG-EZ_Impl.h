@@ -5,7 +5,9 @@
 #pragma once
 
 #include "XUSG-EZ.h"
+#ifdef _WIN32
 #include "Core/XUSGCommand_DX12.h"
+#endif
 #ifndef XUSG_NO_VULKAN
 #include "Core/XUSGCommand_VK.h"
 #endif
@@ -366,11 +368,14 @@ namespace XUSG
 			Blob m_shaders[NUM_SHADER];
 		};
 
+#ifdef _WIN32
 		extern template class CommandList_Impl<XUSG::CommandList_DX12>;
+#endif
 #ifndef XUSG_NO_VULKAN
 		extern template class CommandList_Impl<XUSG::CommandList_VK>;
 #endif
 
+#ifdef _WIN32
 		class CommandList_DX12 :
 			public virtual CommandList_Impl<XUSG::CommandList_DX12>
 		{
@@ -380,6 +385,7 @@ namespace XUSG
 		protected:
 			bool adopt(XUSG::CommandList* pCommandList);
 		};
+#endif
 
 #ifndef XUSG_NO_VULKAN
 		class CommandList_VK :

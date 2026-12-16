@@ -332,13 +332,6 @@ typedef interface ID3D12WorkGraphProperties ID3D12WorkGraphProperties;
 #endif 	/* __ID3D12WorkGraphProperties_FWD_DEFINED__ */
 
 
-#ifndef __ID3D12WorkGraphProperties1_FWD_DEFINED__
-#define __ID3D12WorkGraphProperties1_FWD_DEFINED__
-typedef interface ID3D12WorkGraphProperties1 ID3D12WorkGraphProperties1;
-
-#endif 	/* __ID3D12WorkGraphProperties1_FWD_DEFINED__ */
-
-
 #ifndef __ID3D12Device5_FWD_DEFINED__
 #define __ID3D12Device5_FWD_DEFINED__
 typedef interface ID3D12Device5 ID3D12Device5;
@@ -738,18 +731,11 @@ typedef interface ID3D12GraphicsCommandList11 ID3D12GraphicsCommandList11;
 #endif 	/* __ID3D12GraphicsCommandList11_FWD_DEFINED__ */
 
 
-#ifndef __ID3D12Extension_FWD_DEFINED__
-#define __ID3D12Extension_FWD_DEFINED__
-typedef interface ID3D12Extension ID3D12Extension;
+#ifndef __ID3D12Device17_FWD_DEFINED__
+#define __ID3D12Device17_FWD_DEFINED__
+typedef interface ID3D12Device17 ID3D12Device17;
 
-#endif 	/* __ID3D12Extension_FWD_DEFINED__ */
-
-
-#ifndef __ID3D12DeviceApiExtensions_FWD_DEFINED__
-#define __ID3D12DeviceApiExtensions_FWD_DEFINED__
-typedef interface ID3D12DeviceApiExtensions ID3D12DeviceApiExtensions;
-
-#endif 	/* __ID3D12DeviceApiExtensions_FWD_DEFINED__ */
+#endif 	/* __ID3D12Device17_FWD_DEFINED__ */
 
 
 #ifndef __ID3D12DeviceDumpFile_FWD_DEFINED__
@@ -759,13 +745,6 @@ typedef interface ID3D12DeviceDumpFile ID3D12DeviceDumpFile;
 #endif 	/* __ID3D12DeviceDumpFile_FWD_DEFINED__ */
 
 
-#ifndef __ID3D12DevicePreview_FWD_DEFINED__
-#define __ID3D12DevicePreview_FWD_DEFINED__
-typedef interface ID3D12DevicePreview ID3D12DevicePreview;
-
-#endif 	/* __ID3D12DevicePreview_FWD_DEFINED__ */
-
-
 #ifndef __ID3D12GraphicsCommandList12_FWD_DEFINED__
 #define __ID3D12GraphicsCommandList12_FWD_DEFINED__
 typedef interface ID3D12GraphicsCommandList12 ID3D12GraphicsCommandList12;
@@ -773,32 +752,11 @@ typedef interface ID3D12GraphicsCommandList12 ID3D12GraphicsCommandList12;
 #endif 	/* __ID3D12GraphicsCommandList12_FWD_DEFINED__ */
 
 
-#ifndef __ID3D12GraphicsCommandListPreview_FWD_DEFINED__
-#define __ID3D12GraphicsCommandListPreview_FWD_DEFINED__
-typedef interface ID3D12GraphicsCommandListPreview ID3D12GraphicsCommandListPreview;
+#ifndef __ID3D12GraphicsCommandList13_FWD_DEFINED__
+#define __ID3D12GraphicsCommandList13_FWD_DEFINED__
+typedef interface ID3D12GraphicsCommandList13 ID3D12GraphicsCommandList13;
 
-#endif 	/* __ID3D12GraphicsCommandListPreview_FWD_DEFINED__ */
-
-
-#ifndef __ID3D12CommandListGpuCopyDescriptors_FWD_DEFINED__
-#define __ID3D12CommandListGpuCopyDescriptors_FWD_DEFINED__
-typedef interface ID3D12CommandListGpuCopyDescriptors ID3D12CommandListGpuCopyDescriptors;
-
-#endif 	/* __ID3D12CommandListGpuCopyDescriptors_FWD_DEFINED__ */
-
-
-#ifndef __ID3D12TileMappingQueue_FWD_DEFINED__
-#define __ID3D12TileMappingQueue_FWD_DEFINED__
-typedef interface ID3D12TileMappingQueue ID3D12TileMappingQueue;
-
-#endif 	/* __ID3D12TileMappingQueue_FWD_DEFINED__ */
-
-
-#ifndef __ID3D12DeviceExecuteTileMappings_FWD_DEFINED__
-#define __ID3D12DeviceExecuteTileMappings_FWD_DEFINED__
-typedef interface ID3D12DeviceExecuteTileMappings ID3D12DeviceExecuteTileMappings;
-
-#endif 	/* __ID3D12DeviceExecuteTileMappings_FWD_DEFINED__ */
+#endif 	/* __ID3D12GraphicsCommandList13_FWD_DEFINED__ */
 
 
 #ifndef __ID3D12DSRDeviceFactory_FWD_DEFINED__
@@ -813,20 +771,6 @@ typedef interface ID3D12DSRDeviceFactory ID3D12DSRDeviceFactory;
 typedef interface ID3D12GBVDiagnostics ID3D12GBVDiagnostics;
 
 #endif 	/* __ID3D12GBVDiagnostics_FWD_DEFINED__ */
-
-
-#ifndef __ID3D12DeviceRaytracing2_FWD_DEFINED__
-#define __ID3D12DeviceRaytracing2_FWD_DEFINED__
-typedef interface ID3D12DeviceRaytracing2 ID3D12DeviceRaytracing2;
-
-#endif 	/* __ID3D12DeviceRaytracing2_FWD_DEFINED__ */
-
-
-#ifndef __ID3D12CommandListRaytracing2_FWD_DEFINED__
-#define __ID3D12CommandListRaytracing2_FWD_DEFINED__
-typedef interface ID3D12CommandListRaytracing2 ID3D12CommandListRaytracing2;
-
-#endif 	/* __ID3D12CommandListRaytracing2_FWD_DEFINED__ */
 
 
 #ifndef __ID3D12DeviceStatistics_FWD_DEFINED__
@@ -1333,6 +1277,8 @@ extern "C"{
 
 #define	D3D12_KEEP_UNORDERED_ACCESS_VIEWS	( 0xffffffff )
 
+#define	D3D12_LAST_SDK_VERSION_BEFORE_CLAMPING	( 619 )
+
 #define D3D12_LINEAR_GAMMA	( 1.0f )
 #define	D3D12_MAJOR_VERSION	( 12 )
 
@@ -1384,7 +1330,7 @@ extern "C"{
 
 #define	D3D12_PIXEL_ADDRESS_RANGE_BIT_COUNT	( 15 )
 
-#define	D3D12_PREVIEW_SDK_VERSION	( 722 )
+#define	D3D12_PREVIEW_SDK_VERSION	( 723 )
 
 #define	D3D12_PRE_SCISSOR_PIXEL_ADDRESS_RANGE_BIT_COUNT	( 16 )
 
@@ -1438,15 +1384,7 @@ extern "C"{
 
 #define	D3D12_RAYTRACING_ACCELERATION_STRUCTURE_BYTE_ALIGNMENT	( 256 )
 
-#define	D3D12_RAYTRACING_CLAS_BYTE_ALIGNMENT	( 128 )
-
-#define	D3D12_RAYTRACING_CLUSTER_TEMPLATE_BOUNDS_BYTE_ALIGNMENT	( 32 )
-
-#define	D3D12_RAYTRACING_CLUSTER_TEMPLATE_BYTE_ALIGNMENT	( 32 )
-
 #define	D3D12_RAYTRACING_INSTANCE_DESCS_BYTE_ALIGNMENT	( 16 )
-
-#define	D3D12_RAYTRACING_MAXIMUM_GEOMETRY_INDEX	( 16777215 )
 
 #define	D3D12_RAYTRACING_MAX_ATTRIBUTE_SIZE_IN_BYTES	( 32 )
 
@@ -1533,7 +1471,7 @@ extern "C"{
 
 #define	D3D12_RS_SET_SHADING_RATE_COMBINER_COUNT	( 2 )
 
-#define	D3D12_SDK_VERSION	( 620 )
+#define	D3D12_SDK_VERSION	( 621 )
 
 #define	D3D12_SHADER_IDENTIFIER_SIZE_IN_BYTES	( 32 )
 
@@ -1708,28 +1646,6 @@ extern "C"{
 #define	D3D12_WORK_GRAPHS_DISPATCH_MAX_THREAD_GROUPS_PER_GRID	( 16777215 )
 
 #define	D3D12_WORK_GRAPHS_MAX_NODE_DEPTH	( 32 )
-
-#define	DIRECT3D_API_EXTENSIONS	( 1 )
-
-#define	DIRECT3D_DEBUG_BREAK	( 1 )
-
-#define	DIRECT3D_EXECUTE_TILE_MAPPINGS	( 1 )
-
-#define	DIRECT3D_GPU_COPY_DESCRIPTORS	( 1 )
-
-#define	DIRECT3D_LINEAR_ALGEBRA	( 1 )
-
-#define	DIRECT3D_LINEAR_ALGEBRA_V1_COMPAT	( 1 )
-
-#define	DIRECT3D_PREVIEW_BUILD	( 1 )
-
-#define	DIRECT3D_RAYTRACING2	( 1 )
-
-#define	DIRECT3D_UAV_OF_DEPTH_STENCIL	( 1 )
-
-#define	DIRECT3D_VARIABLE_GROUP_SHARED_MEMORY	( 1 )
-
-#define	DIRECT3D_VIDEO_HWDRM	( 1 )
 
 #endif
 
@@ -2674,8 +2590,7 @@ enum D3D12_PIPELINE_STATE_FLAGS
         D3D12_PIPELINE_STATE_FLAG_DISABLE_CACHED_BLOB	= 0x10,
         D3D12_PIPELINE_STATE_FLAG_DEBUG_BREAK_ALWAYS_BREAK	= 0x20,
         D3D12_PIPELINE_STATE_FLAG_DEBUG_BREAK_FORCE_NOP	= 0x40,
-        D3D12_PIPELINE_STATE_FLAG_RAYQUERY_ALLOW_OPACITY_MICROMAPS_ON_PRE_SM69_SHADERS	= 0x80,
-        D3D12_PIPELINE_STATE_FLAG_RAYQUERY_ALLOW_CLUSTERED_GEOMETRY_ON_PRE_SM69_SHADERS	= 0x100
+        D3D12_PIPELINE_STATE_FLAG_RAYQUERY_ALLOW_OPACITY_MICROMAPS_ON_PRE_SM69_SHADERS	= 0x80
     } 	D3D12_PIPELINE_STATE_FLAGS;
 
 DEFINE_ENUM_FLAG_OPERATORS( D3D12_PIPELINE_STATE_FLAGS )
@@ -2814,7 +2729,6 @@ enum D3D12_FEATURE
         D3D12_FEATURE_D3D12_OPTIONS1	= 8,
         D3D12_FEATURE_PROTECTED_RESOURCE_SESSION_SUPPORT	= 10,
         D3D12_FEATURE_ROOT_SIGNATURE	= 12,
-        D3D12_FEATURE_D3D12_OPTIONS_EXPERIMENTAL1	= 13,
         D3D12_FEATURE_ARCHITECTURE1	= 16,
         D3D12_FEATURE_D3D12_OPTIONS2	= 18,
         D3D12_FEATURE_SHADER_CACHE	= 19,
@@ -2863,14 +2777,14 @@ enum D3D12_FEATURE
         D3D12_FEATURE_MLIR_EXCHANGE	= 69,
         D3D12_FEATURE_MLIR_COMPUTE_GRAPH_VERSION	= 70,
         D3D12_FEATURE_DUMP_FILE	= 71,
-        D3D12_FEATURE_D3D12_OPTIONS_PREVIEW	= 72,
+        D3D12_FEATURE_VARIABLE_GROUPSHARED_LIMITS	= 72,
         D3D12_FEATURE_USER_DEFINED_ANNOTATION	= 73,
         D3D12_FEATURE_DEBUG_BREAK	= 74,
-        D3D12_FEATURE_D3D12_OPTIONS_RAYTRACING2	= 75,
         D3D12_FEATURE_LINEAR_ALGEBRA_SUPPORT	= 77,
         D3D12_FEATURE_LINEAR_ALGEBRA_MATRIX_OPERATION_SUPPORT	= 78,
         D3D12_FEATURE_EXPLICIT_PSDBS	= 79,
-        D3D12_FEATURE_LINEAR_ALGEBRA_OPERATION_ENUMERATION	= 80
+        D3D12_FEATURE_LINEAR_ALGEBRA_OPERATION_ENUMERATION	= 80,
+        D3D12_FEATURE_UAV_OF_DEPTH_STENCIL	= 81
     } 	D3D12_FEATURE;
 
 typedef 
@@ -2889,8 +2803,7 @@ enum D3D12_TILED_RESOURCES_TIER
         D3D12_TILED_RESOURCES_TIER_1	= 1,
         D3D12_TILED_RESOURCES_TIER_2	= 2,
         D3D12_TILED_RESOURCES_TIER_3	= 3,
-        D3D12_TILED_RESOURCES_TIER_4	= 4,
-        D3D12_TILED_RESOURCES_TIER_5	= 5
+        D3D12_TILED_RESOURCES_TIER_4	= 4
     } 	D3D12_TILED_RESOURCES_TIER;
 
 typedef 
@@ -2898,8 +2811,7 @@ enum D3D12_RESOURCE_BINDING_TIER
     {
         D3D12_RESOURCE_BINDING_TIER_1	= 1,
         D3D12_RESOURCE_BINDING_TIER_2	= 2,
-        D3D12_RESOURCE_BINDING_TIER_3	= 3,
-        D3D12_RESOURCE_BINDING_TIER_4	= 4
+        D3D12_RESOURCE_BINDING_TIER_3	= 3
     } 	D3D12_RESOURCE_BINDING_TIER;
 
 typedef 
@@ -3013,8 +2925,7 @@ typedef
 enum D3D12_WORK_GRAPHS_TIER
     {
         D3D12_WORK_GRAPHS_TIER_NOT_SUPPORTED	= 0,
-        D3D12_WORK_GRAPHS_TIER_1_0	= 10,
-        D3D12_WORK_GRAPHS_TIER_1_1	= 11
+        D3D12_WORK_GRAPHS_TIER_1_0	= 10
     } 	D3D12_WORK_GRAPHS_TIER;
 
 typedef struct D3D12_FEATURE_DATA_D3D12_OPTIONS
@@ -3249,8 +3160,7 @@ enum D3D12_RAYTRACING_TIER
         D3D12_RAYTRACING_TIER_NOT_SUPPORTED	= 0,
         D3D12_RAYTRACING_TIER_1_0	= 10,
         D3D12_RAYTRACING_TIER_1_1	= 11,
-        D3D12_RAYTRACING_TIER_1_2	= 12,
-        D3D12_RAYTRACING_TIER_2_0	= 20
+        D3D12_RAYTRACING_TIER_1_2	= 12
     } 	D3D12_RAYTRACING_TIER;
 
 typedef struct D3D12_FEATURE_DATA_D3D12_OPTIONS5
@@ -3548,8 +3458,6 @@ enum D3D12_HEAP_FLAGS
         D3D12_HEAP_FLAG_CREATE_NOT_RESIDENT	= 0x800,
         D3D12_HEAP_FLAG_CREATE_NOT_ZEROED	= 0x1000,
         D3D12_HEAP_FLAG_TOOLS_USE_MANUAL_WRITE_TRACKING	= 0x2000,
-        D3D12_HEAP_FLAG_TOOLS_ENABLE_MEMORY_TRACKING	= 0x4000,
-        D3D12_HEAP_FLAG_ALLOW_EXECUTE_TILE_MAPPINGS	= 0x8000,
         D3D12_HEAP_FLAG_ALLOW_ALL_BUFFERS_AND_TEXTURES	= 0,
         D3D12_HEAP_FLAG_ALLOW_ONLY_BUFFERS	= 0xc0,
         D3D12_HEAP_FLAG_ALLOW_ONLY_NON_RT_DS_TEXTURES	= 0x44,
@@ -3608,8 +3516,7 @@ enum D3D12_RESOURCE_FLAGS
         D3D12_RESOURCE_FLAG_RAYTRACING_ACCELERATION_STRUCTURE	= 0x100,
         D3D12_RESOURCE_FLAG_VIDEO_PROCESS_3DLUT_ONLY	= 0x200,
         D3D12_RESOURCE_FLAG_VIDEO_PROCESS_1DLUT_ONLY	= 0x800,
-        D3D12_RESOURCE_FLAG_USE_TIGHT_ALIGNMENT	= 0x400,
-        D3D12_RESOURCE_FLAG_ALLOW_EXECUTE_TILE_MAPPINGS	= 0x1000
+        D3D12_RESOURCE_FLAG_USE_TIGHT_ALIGNMENT	= 0x400
     } 	D3D12_RESOURCE_FLAGS;
 
 DEFINE_ENUM_FLAG_OPERATORS( D3D12_RESOURCE_FLAGS )
@@ -4992,13 +4899,13 @@ typedef HRESULT (WINAPI* PFN_D3D12_CREATE_ROOT_SIGNATURE_DESERIALIZER)(
                                      _In_reads_bytes_(SrcDataSizeInBytes) LPCVOID pSrcData,
                                      _In_ SIZE_T SrcDataSizeInBytes,
                                      _In_ REFIID pRootSignatureDeserializerInterface,
-                                     _Out_ void** ppRootSignatureDeserializer);
+                                     _COM_Outptr_ void** ppRootSignatureDeserializer);
 
 HRESULT WINAPI D3D12CreateRootSignatureDeserializer(
                                      _In_reads_bytes_(SrcDataSizeInBytes) LPCVOID pSrcData,
                                      _In_ SIZE_T SrcDataSizeInBytes,
                                      _In_ REFIID pRootSignatureDeserializerInterface,
-                                     _Out_ void** ppRootSignatureDeserializer);
+                                     _COM_Outptr_ void** ppRootSignatureDeserializer);
 
 typedef HRESULT (WINAPI* PFN_D3D12_SERIALIZE_VERSIONED_ROOT_SIGNATURE)(
                             _In_ const D3D12_VERSIONED_ROOT_SIGNATURE_DESC* pRootSignature,
@@ -5014,27 +4921,27 @@ typedef HRESULT (WINAPI* PFN_D3D12_CREATE_VERSIONED_ROOT_SIGNATURE_DESERIALIZER)
                                      _In_reads_bytes_(SrcDataSizeInBytes) LPCVOID pSrcData,
                                      _In_ SIZE_T SrcDataSizeInBytes,
                                      _In_ REFIID pRootSignatureDeserializerInterface,
-                                     _Out_ void** ppRootSignatureDeserializer);
+                                     _COM_Outptr_ void** ppRootSignatureDeserializer);
 
 HRESULT WINAPI D3D12CreateVersionedRootSignatureDeserializer(
                                      _In_reads_bytes_(SrcDataSizeInBytes) LPCVOID pSrcData,
                                      _In_ SIZE_T SrcDataSizeInBytes,
                                      _In_ REFIID pRootSignatureDeserializerInterface,
-                                     _Out_ void** ppRootSignatureDeserializer);
+                                     _COM_Outptr_ void** ppRootSignatureDeserializer);
 
 typedef HRESULT (WINAPI* PFN_D3D12_CREATE_VERSIONED_ROOT_SIGNATURE_DESERIALIZER_FROM_SUBOBJECT_IN_LIBRARY)(
                                      _In_reads_bytes_(SrcDataSizeInBytes) LPCVOID pSrcData,
                                      _In_ SIZE_T SrcDataSizeInBytes,
                                      _In_ LPCWSTR RootSignatureSubobjectName,
                                      _In_ REFIID pRootSignatureDeserializerInterface,
-                                     _Out_ void** ppRootSignatureDeserializer);
+                                     _COM_Outptr_ void** ppRootSignatureDeserializer);
 
 HRESULT WINAPI D3D12CreateVersionedRootSignatureDeserializerFromSubobjectInLibrary(
                                      _In_reads_bytes_(SrcDataSizeInBytes) LPCVOID pSrcData,
                                      _In_ SIZE_T SrcDataSizeInBytes,
                                      _In_opt_ LPCWSTR RootSignatureSubobjectName,
                                      _In_ REFIID pRootSignatureDeserializerInterface,
-                                     _Out_ void** ppRootSignatureDeserializer);
+                                     _COM_Outptr_ void** ppRootSignatureDeserializer);
 
 typedef struct D3D12_CPU_DESCRIPTOR_HANDLE
     {
@@ -5045,13 +4952,6 @@ typedef struct D3D12_GPU_DESCRIPTOR_HANDLE
     {
     UINT64 ptr;
     } 	D3D12_GPU_DESCRIPTOR_HANDLE;
-
-typedef struct D3D12_COPY_DESCRIPTORS_RANGE
-    {
-    UINT NumDescriptors;
-    D3D12_GPU_DESCRIPTOR_HANDLE DestRangeStart;
-    D3D12_GPU_DESCRIPTOR_HANDLE SrcRangeStart;
-    } 	D3D12_COPY_DESCRIPTORS_RANGE;
 
 // If rects are supplied in D3D12_DISCARD_REGION, below, the resource 
 // must have 2D subresources with all specified subresources the same dimension.
@@ -15472,236 +15372,7 @@ EXTERN_C const IID IID_ID3D12WorkGraphProperties;
 #endif 	/* __ID3D12WorkGraphProperties_INTERFACE_DEFINED__ */
 
 
-#ifndef __ID3D12WorkGraphProperties1_INTERFACE_DEFINED__
-#define __ID3D12WorkGraphProperties1_INTERFACE_DEFINED__
-
-/* interface ID3D12WorkGraphProperties1 */
-/* [unique][local][object][uuid] */ 
-
-
-EXTERN_C const IID IID_ID3D12WorkGraphProperties1;
-
-#if defined(__cplusplus) && !defined(CINTERFACE)
-    
-    MIDL_INTERFACE("5490ef66-165f-4b3f-9658-74e5c6d2e1d0")
-    ID3D12WorkGraphProperties1 : public ID3D12WorkGraphProperties
-    {
-    public:
-        virtual void STDMETHODCALLTYPE SetMaximumInputRecords( 
-            UINT WorkGraphIndex,
-            UINT MaxRecords,
-            UINT MaxNodeInputs) = 0;
-        
-    };
-    
-    
-#else 	/* C style interface */
-
-    typedef struct ID3D12WorkGraphProperties1Vtbl
-    {
-        BEGIN_INTERFACE
-        
-        DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
-        HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            ID3D12WorkGraphProperties1 * This,
-            REFIID riid,
-            _COM_Outptr_  void **ppvObject);
-        
-        DECLSPEC_XFGVIRT(IUnknown, AddRef)
-        ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            ID3D12WorkGraphProperties1 * This);
-        
-        DECLSPEC_XFGVIRT(IUnknown, Release)
-        ULONG ( STDMETHODCALLTYPE *Release )( 
-            ID3D12WorkGraphProperties1 * This);
-        
-        DECLSPEC_XFGVIRT(ID3D12WorkGraphProperties, GetNumWorkGraphs)
-        UINT ( STDMETHODCALLTYPE *GetNumWorkGraphs )( 
-            ID3D12WorkGraphProperties1 * This);
-        
-        DECLSPEC_XFGVIRT(ID3D12WorkGraphProperties, GetProgramName)
-        LPCWSTR ( STDMETHODCALLTYPE *GetProgramName )( 
-            ID3D12WorkGraphProperties1 * This,
-            UINT WorkGraphIndex);
-        
-        DECLSPEC_XFGVIRT(ID3D12WorkGraphProperties, GetWorkGraphIndex)
-        UINT ( STDMETHODCALLTYPE *GetWorkGraphIndex )( 
-            ID3D12WorkGraphProperties1 * This,
-            LPCWSTR pProgramName);
-        
-        DECLSPEC_XFGVIRT(ID3D12WorkGraphProperties, GetNumNodes)
-        UINT ( STDMETHODCALLTYPE *GetNumNodes )( 
-            ID3D12WorkGraphProperties1 * This,
-            UINT WorkGraphIndex);
-        
-        DECLSPEC_XFGVIRT(ID3D12WorkGraphProperties, GetNodeID)
-#if !defined(_WIN32)
-        D3D12_NODE_ID ( STDMETHODCALLTYPE *GetNodeID )( 
-            ID3D12WorkGraphProperties1 * This,
-            UINT WorkGraphIndex,
-            UINT NodeIndex);
-        
-#else
-        D3D12_NODE_ID *( STDMETHODCALLTYPE *GetNodeID )( 
-            ID3D12WorkGraphProperties1 * This,
-            D3D12_NODE_ID * RetVal,
-            UINT WorkGraphIndex,
-            UINT NodeIndex);
-        
-#endif
-        
-        DECLSPEC_XFGVIRT(ID3D12WorkGraphProperties, GetNodeIndex)
-        UINT ( STDMETHODCALLTYPE *GetNodeIndex )( 
-            ID3D12WorkGraphProperties1 * This,
-            UINT WorkGraphIndex,
-            D3D12_NODE_ID NodeID);
-        
-        DECLSPEC_XFGVIRT(ID3D12WorkGraphProperties, GetNodeLocalRootArgumentsTableIndex)
-        UINT ( STDMETHODCALLTYPE *GetNodeLocalRootArgumentsTableIndex )( 
-            ID3D12WorkGraphProperties1 * This,
-            UINT WorkGraphIndex,
-            UINT NodeIndex);
-        
-        DECLSPEC_XFGVIRT(ID3D12WorkGraphProperties, GetNumEntrypoints)
-        UINT ( STDMETHODCALLTYPE *GetNumEntrypoints )( 
-            ID3D12WorkGraphProperties1 * This,
-            UINT WorkGraphIndex);
-        
-        DECLSPEC_XFGVIRT(ID3D12WorkGraphProperties, GetEntrypointID)
-#if !defined(_WIN32)
-        D3D12_NODE_ID ( STDMETHODCALLTYPE *GetEntrypointID )( 
-            ID3D12WorkGraphProperties1 * This,
-            UINT WorkGraphIndex,
-            UINT EntrypointIndex);
-        
-#else
-        D3D12_NODE_ID *( STDMETHODCALLTYPE *GetEntrypointID )( 
-            ID3D12WorkGraphProperties1 * This,
-            D3D12_NODE_ID * RetVal,
-            UINT WorkGraphIndex,
-            UINT EntrypointIndex);
-        
-#endif
-        
-        DECLSPEC_XFGVIRT(ID3D12WorkGraphProperties, GetEntrypointIndex)
-        UINT ( STDMETHODCALLTYPE *GetEntrypointIndex )( 
-            ID3D12WorkGraphProperties1 * This,
-            UINT WorkGraphIndex,
-            D3D12_NODE_ID NodeID);
-        
-        DECLSPEC_XFGVIRT(ID3D12WorkGraphProperties, GetEntrypointRecordSizeInBytes)
-        UINT ( STDMETHODCALLTYPE *GetEntrypointRecordSizeInBytes )( 
-            ID3D12WorkGraphProperties1 * This,
-            UINT WorkGraphIndex,
-            UINT EntrypointIndex);
-        
-        DECLSPEC_XFGVIRT(ID3D12WorkGraphProperties, GetWorkGraphMemoryRequirements)
-        void ( STDMETHODCALLTYPE *GetWorkGraphMemoryRequirements )( 
-            ID3D12WorkGraphProperties1 * This,
-            UINT WorkGraphIndex,
-            _Out_  D3D12_WORK_GRAPH_MEMORY_REQUIREMENTS *pWorkGraphMemoryRequirements);
-        
-        DECLSPEC_XFGVIRT(ID3D12WorkGraphProperties, GetEntrypointRecordAlignmentInBytes)
-        UINT ( STDMETHODCALLTYPE *GetEntrypointRecordAlignmentInBytes )( 
-            ID3D12WorkGraphProperties1 * This,
-            UINT WorkGraphIndex,
-            UINT EntrypointIndex);
-        
-        DECLSPEC_XFGVIRT(ID3D12WorkGraphProperties1, SetMaximumInputRecords)
-        void ( STDMETHODCALLTYPE *SetMaximumInputRecords )( 
-            ID3D12WorkGraphProperties1 * This,
-            UINT WorkGraphIndex,
-            UINT MaxRecords,
-            UINT MaxNodeInputs);
-        
-        END_INTERFACE
-    } ID3D12WorkGraphProperties1Vtbl;
-
-    interface ID3D12WorkGraphProperties1
-    {
-        CONST_VTBL struct ID3D12WorkGraphProperties1Vtbl *lpVtbl;
-    };
-
-    
-
-#ifdef COBJMACROS
-
-
-#define ID3D12WorkGraphProperties1_QueryInterface(This,riid,ppvObject)	\
-    ( (This)->lpVtbl -> QueryInterface(This,riid,ppvObject) ) 
-
-#define ID3D12WorkGraphProperties1_AddRef(This)	\
-    ( (This)->lpVtbl -> AddRef(This) ) 
-
-#define ID3D12WorkGraphProperties1_Release(This)	\
-    ( (This)->lpVtbl -> Release(This) ) 
-
-
-#define ID3D12WorkGraphProperties1_GetNumWorkGraphs(This)	\
-    ( (This)->lpVtbl -> GetNumWorkGraphs(This) ) 
-
-#define ID3D12WorkGraphProperties1_GetProgramName(This,WorkGraphIndex)	\
-    ( (This)->lpVtbl -> GetProgramName(This,WorkGraphIndex) ) 
-
-#define ID3D12WorkGraphProperties1_GetWorkGraphIndex(This,pProgramName)	\
-    ( (This)->lpVtbl -> GetWorkGraphIndex(This,pProgramName) ) 
-
-#define ID3D12WorkGraphProperties1_GetNumNodes(This,WorkGraphIndex)	\
-    ( (This)->lpVtbl -> GetNumNodes(This,WorkGraphIndex) ) 
-#if !defined(_WIN32)
-
-#define ID3D12WorkGraphProperties1_GetNodeID(This,WorkGraphIndex,NodeIndex)	\
-    ( (This)->lpVtbl -> GetNodeID(This,WorkGraphIndex,NodeIndex) ) 
-#else
-#define ID3D12WorkGraphProperties1_GetNodeID(This,RetVal,WorkGraphIndex,NodeIndex)	\
-    ( (This)->lpVtbl -> GetNodeID(This,RetVal,WorkGraphIndex,NodeIndex) ) 
-#endif
-
-#define ID3D12WorkGraphProperties1_GetNodeIndex(This,WorkGraphIndex,NodeID)	\
-    ( (This)->lpVtbl -> GetNodeIndex(This,WorkGraphIndex,NodeID) ) 
-
-#define ID3D12WorkGraphProperties1_GetNodeLocalRootArgumentsTableIndex(This,WorkGraphIndex,NodeIndex)	\
-    ( (This)->lpVtbl -> GetNodeLocalRootArgumentsTableIndex(This,WorkGraphIndex,NodeIndex) ) 
-
-#define ID3D12WorkGraphProperties1_GetNumEntrypoints(This,WorkGraphIndex)	\
-    ( (This)->lpVtbl -> GetNumEntrypoints(This,WorkGraphIndex) ) 
-#if !defined(_WIN32)
-
-#define ID3D12WorkGraphProperties1_GetEntrypointID(This,WorkGraphIndex,EntrypointIndex)	\
-    ( (This)->lpVtbl -> GetEntrypointID(This,WorkGraphIndex,EntrypointIndex) ) 
-#else
-#define ID3D12WorkGraphProperties1_GetEntrypointID(This,RetVal,WorkGraphIndex,EntrypointIndex)	\
-    ( (This)->lpVtbl -> GetEntrypointID(This,RetVal,WorkGraphIndex,EntrypointIndex) ) 
-#endif
-
-#define ID3D12WorkGraphProperties1_GetEntrypointIndex(This,WorkGraphIndex,NodeID)	\
-    ( (This)->lpVtbl -> GetEntrypointIndex(This,WorkGraphIndex,NodeID) ) 
-
-#define ID3D12WorkGraphProperties1_GetEntrypointRecordSizeInBytes(This,WorkGraphIndex,EntrypointIndex)	\
-    ( (This)->lpVtbl -> GetEntrypointRecordSizeInBytes(This,WorkGraphIndex,EntrypointIndex) ) 
-
-#define ID3D12WorkGraphProperties1_GetWorkGraphMemoryRequirements(This,WorkGraphIndex,pWorkGraphMemoryRequirements)	\
-    ( (This)->lpVtbl -> GetWorkGraphMemoryRequirements(This,WorkGraphIndex,pWorkGraphMemoryRequirements) ) 
-
-#define ID3D12WorkGraphProperties1_GetEntrypointRecordAlignmentInBytes(This,WorkGraphIndex,EntrypointIndex)	\
-    ( (This)->lpVtbl -> GetEntrypointRecordAlignmentInBytes(This,WorkGraphIndex,EntrypointIndex) ) 
-
-
-#define ID3D12WorkGraphProperties1_SetMaximumInputRecords(This,WorkGraphIndex,MaxRecords,MaxNodeInputs)	\
-    ( (This)->lpVtbl -> SetMaximumInputRecords(This,WorkGraphIndex,MaxRecords,MaxNodeInputs) ) 
-
-#endif /* COBJMACROS */
-
-
-#endif 	/* C style interface */
-
-
-
-
-#endif 	/* __ID3D12WorkGraphProperties1_INTERFACE_DEFINED__ */
-
-
-/* interface __MIDL_itf_d3d12_0000_0041 */
+/* interface __MIDL_itf_d3d12_0000_0040 */
 /* [local] */ 
 
 typedef 
@@ -15739,7 +15410,6 @@ enum D3D12_STATE_SUBOBJECT_TYPE
         D3D12_STATE_SUBOBJECT_TYPE_GLOBAL_SERIALIZED_ROOT_SIGNATURE	= 31,
         D3D12_STATE_SUBOBJECT_TYPE_LOCAL_SERIALIZED_ROOT_SIGNATURE	= 32,
         D3D12_STATE_SUBOBJECT_TYPE_COMPILER_EXISTING_COLLECTION	= 33,
-        D3D12_STATE_SUBOBJECT_TYPE_API_EXTENSION	= 35,
         D3D12_STATE_SUBOBJECT_TYPE_EXISTING_COLLECTION_BY_KEY	= 36,
         D3D12_STATE_SUBOBJECT_TYPE_PARTIAL_GRAPHICS_PROGRAM	= 37,
         D3D12_STATE_SUBOBJECT_TYPE_OUTPUT_LINKAGE_SIGNATURE	= 38,
@@ -15763,14 +15433,12 @@ enum D3D12_STATE_OBJECT_FLAGS
         D3D12_STATE_OBJECT_FLAG_ALLOW_LOCAL_DEPENDENCIES_ON_EXTERNAL_DEFINITIONS	= 0x1,
         D3D12_STATE_OBJECT_FLAG_ALLOW_EXTERNAL_DEPENDENCIES_ON_LOCAL_DEFINITIONS	= 0x2,
         D3D12_STATE_OBJECT_FLAG_ALLOW_STATE_OBJECT_ADDITIONS	= 0x4,
-        D3D12_STATE_OBJECT_FLAG_WORK_GRAPHS_USE_GRAPHICS_STATE_FOR_GLOBAL_ROOT_SIGNATURE	= 0x40,
         D3D12_STATE_OBJECT_FLAG_FULL_SPECIALIZATION	= 0x8,
         D3D12_STATE_OBJECT_FLAG_DEBUG_BREAK_ALWAYS_BREAK	= 0x80,
         D3D12_STATE_OBJECT_FLAG_DEBUG_BREAK_FORCE_NOP	= 0x100,
         D3D12_STATE_OBJECT_FLAG_PREFER_MINIMAL_LINK	= 0x200,
         D3D12_STATE_OBJECT_FLAG_PREFER_MINIMAL_LINK_BACKGROUND_SPECIALIZE	= 0x400,
-        D3D12_STATE_OBJECT_FLAG_RAYQUERY_ALLOW_OPACITY_MICROMAPS_ON_PRE_SM69_SHADERS	= 0x800,
-        D3D12_STATE_OBJECT_FLAG_RAYQUERY_ALLOW_CLUSTERED_GEOMETRY_ON_PRE_SM69_SHADERS	= 0x1000
+        D3D12_STATE_OBJECT_FLAG_RAYQUERY_ALLOW_OPACITY_MICROMAPS_ON_PRE_SM69_SHADERS	= 0x800
     } 	D3D12_STATE_OBJECT_FLAGS;
 
 DEFINE_ENUM_FLAG_OPERATORS( D3D12_STATE_OBJECT_FLAGS )
@@ -15889,8 +15557,7 @@ enum D3D12_RAYTRACING_PIPELINE_FLAGS
         D3D12_RAYTRACING_PIPELINE_FLAG_NONE	= 0,
         D3D12_RAYTRACING_PIPELINE_FLAG_SKIP_TRIANGLES	= 0x100,
         D3D12_RAYTRACING_PIPELINE_FLAG_SKIP_PROCEDURAL_PRIMITIVES	= 0x200,
-        D3D12_RAYTRACING_PIPELINE_FLAG_ALLOW_OPACITY_MICROMAPS	= 0x400,
-        D3D12_RAYTRACING_PIPELINE_FLAG_ALLOW_CLUSTERED_GEOMETRY	= 0x800
+        D3D12_RAYTRACING_PIPELINE_FLAG_ALLOW_OPACITY_MICROMAPS	= 0x400
     } 	D3D12_RAYTRACING_PIPELINE_FLAGS;
 
 DEFINE_ENUM_FLAG_OPERATORS( D3D12_RAYTRACING_PIPELINE_FLAGS )
@@ -15974,55 +15641,10 @@ typedef struct D3D12_SHADER_NODE
         } 	;
     } 	D3D12_SHADER_NODE;
 
-typedef struct D3D12_MAX_NODE_INPUT_RECORDS_PER_GRAPH_ENTRY_RECORD
-    {
-    UINT RecordCount;
-    BOOL bCountSharedAcrossNodeArray;
-    } 	D3D12_MAX_NODE_INPUT_RECORDS_PER_GRAPH_ENTRY_RECORD;
-
-typedef struct D3D12_MESH_LAUNCH_OVERRIDES
-    {
-    _In_opt_  const UINT *pLocalRootArgumentsTableIndex;
-    _In_opt_  const BOOL *pProgramEntry;
-    _In_opt_  const D3D12_NODE_ID *pNewName;
-    _In_opt_  const D3D12_NODE_ID *pShareInputOf;
-    _In_reads_opt_(3)  const UINT *pDispatchGrid;
-    _In_reads_opt_(3)  const UINT *pMaxDispatchGrid;
-    _In_opt_  const D3D12_MAX_NODE_INPUT_RECORDS_PER_GRAPH_ENTRY_RECORD *pMaxInputRecordsPerGraphEntryRecord;
-    } 	D3D12_MESH_LAUNCH_OVERRIDES;
-
-typedef struct D3D12_COMMON_PROGRAM_NODE_OVERRIDES
-    {
-    _In_opt_  const UINT *pLocalRootArgumentsTableIndex;
-    _In_opt_  const BOOL *pProgramEntry;
-    _In_opt_  const D3D12_NODE_ID *pNewName;
-    _In_opt_   const D3D12_NODE_ID *pShareInputOf;
-    } 	D3D12_COMMON_PROGRAM_NODE_OVERRIDES;
-
-typedef 
-enum D3D12_PROGRAM_NODE_OVERRIDES_TYPE
-    {
-        D3D12_PROGRAM_NODE_OVERRIDES_TYPE_NONE	= 0,
-        D3D12_PROGRAM_NODE_OVERRIDES_TYPE_MESH_LAUNCH	= 3,
-        D3D12_PROGRAM_NODE_OVERRIDES_TYPE_COMMON_PROGRAM	= 4
-    } 	D3D12_PROGRAM_NODE_OVERRIDES_TYPE;
-
-typedef struct D3D12_PROGRAM_NODE
-    {
-    LPCWSTR Program;
-    D3D12_PROGRAM_NODE_OVERRIDES_TYPE OverridesType;
-    union 
-        {
-        const D3D12_MESH_LAUNCH_OVERRIDES *pMeshLaunchOverrides;
-        const D3D12_COMMON_PROGRAM_NODE_OVERRIDES *pCommonProgramNodeOverrides;
-        } 	;
-    } 	D3D12_PROGRAM_NODE;
-
 typedef 
 enum D3D12_NODE_TYPE
     {
-        D3D12_NODE_TYPE_SHADER	= 0,
-        D3D12_NODE_TYPE_PROGRAM	= 0x1
+        D3D12_NODE_TYPE_SHADER	= 0
     } 	D3D12_NODE_TYPE;
 
 typedef struct D3D12_NODE
@@ -16031,7 +15653,6 @@ typedef struct D3D12_NODE
     union 
         {
         D3D12_SHADER_NODE Shader;
-        D3D12_PROGRAM_NODE Program;
         } 	;
     } 	D3D12_NODE;
 
@@ -16039,8 +15660,7 @@ typedef
 enum D3D12_WORK_GRAPH_FLAGS
     {
         D3D12_WORK_GRAPH_FLAG_NONE	= 0,
-        D3D12_WORK_GRAPH_FLAG_INCLUDE_ALL_AVAILABLE_NODES	= 0x1,
-        D3D12_WORK_GRAPH_FLAG_ENTRYPOINT_GRAPHICS_NODES_RASTERIZE_IN_ORDER	= 0x2
+        D3D12_WORK_GRAPH_FLAG_INCLUDE_ALL_AVAILABLE_NODES	= 0x1
     } 	D3D12_WORK_GRAPH_FLAGS;
 
 DEFINE_ENUM_FLAG_OPERATORS( D3D12_WORK_GRAPH_FLAGS )
@@ -16141,8 +15761,7 @@ enum D3D12_RAYTRACING_OPACITY_MICROMAP_SPECIAL_INDEX
         D3D12_RAYTRACING_OPACITY_MICROMAP_SPECIAL_INDEX_FULLY_TRANSPARENT	= -1,
         D3D12_RAYTRACING_OPACITY_MICROMAP_SPECIAL_INDEX_FULLY_OPAQUE	= -2,
         D3D12_RAYTRACING_OPACITY_MICROMAP_SPECIAL_INDEX_FULLY_UNKNOWN_TRANSPARENT	= -3,
-        D3D12_RAYTRACING_OPACITY_MICROMAP_SPECIAL_INDEX_FULLY_UNKNOWN_OPAQUE	= -4,
-        D3D12_RAYTRACING_OPACITY_MICROMAP_SPECIAL_INDEX_CLUSTER_SKIP_OMM	= -5
+        D3D12_RAYTRACING_OPACITY_MICROMAP_SPECIAL_INDEX_FULLY_UNKNOWN_OPAQUE	= -4
     } 	D3D12_RAYTRACING_OPACITY_MICROMAP_SPECIAL_INDEX;
 
 typedef 
@@ -16192,8 +15811,7 @@ enum D3D12_RAYTRACING_ACCELERATION_STRUCTURE_BUILD_FLAGS
         D3D12_RAYTRACING_ACCELERATION_STRUCTURE_BUILD_FLAG_MINIMIZE_MEMORY	= 0x10,
         D3D12_RAYTRACING_ACCELERATION_STRUCTURE_BUILD_FLAG_PERFORM_UPDATE	= 0x20,
         D3D12_RAYTRACING_ACCELERATION_STRUCTURE_BUILD_FLAG_ALLOW_OMM_UPDATE	= 0x40,
-        D3D12_RAYTRACING_ACCELERATION_STRUCTURE_BUILD_FLAG_ALLOW_DISABLE_OMMS	= 0x80,
-        D3D12_RAYTRACING_ACCELERATION_STRUCTURE_BUILD_FLAG_ALLOW_DATA_ACCESS	= 0x100
+        D3D12_RAYTRACING_ACCELERATION_STRUCTURE_BUILD_FLAG_ALLOW_DISABLE_OMMS	= 0x80
     } 	D3D12_RAYTRACING_ACCELERATION_STRUCTURE_BUILD_FLAGS;
 
 DEFINE_ENUM_FLAG_OPERATORS( D3D12_RAYTRACING_ACCELERATION_STRUCTURE_BUILD_FLAGS )
@@ -16212,11 +15830,7 @@ enum D3D12_RAYTRACING_ACCELERATION_STRUCTURE_TYPE
     {
         D3D12_RAYTRACING_ACCELERATION_STRUCTURE_TYPE_TOP_LEVEL	= 0,
         D3D12_RAYTRACING_ACCELERATION_STRUCTURE_TYPE_BOTTOM_LEVEL	= 0x1,
-        D3D12_RAYTRACING_ACCELERATION_STRUCTURE_TYPE_OPACITY_MICROMAP_ARRAY	= 0x2,
-        D3D12_RAYTRACING_ACCELERATION_STRUCTURE_TYPE_CLUSTER_LEVEL	= 0x3,
-        D3D12_RAYTRACING_ACCELERATION_STRUCTURE_TYPE_CLUSTER_TEMPLATE	= 0x4,
-        D3D12_RAYTRACING_ACCELERATION_STRUCTURE_TYPE_CLUSTERED_BOTTOM_LEVEL	= 0x5,
-        D3D12_RAYTRACING_ACCELERATION_STRUCTURE_TYPE_PARTITIONED_TOP_LEVEL	= 0x6
+        D3D12_RAYTRACING_ACCELERATION_STRUCTURE_TYPE_OPACITY_MICROMAP_ARRAY	= 0x2
     } 	D3D12_RAYTRACING_ACCELERATION_STRUCTURE_TYPE;
 
 typedef 
@@ -16257,14 +15871,6 @@ typedef struct D3D12_BUILD_RAYTRACING_ACCELERATION_STRUCTURE_TOOLS_VISUALIZATION
     UINT NumDescs;
     } 	D3D12_BUILD_RAYTRACING_ACCELERATION_STRUCTURE_TOOLS_VISUALIZATION_HEADER;
 
-// Depending on Type field, NumDescs above is followed by either:
-// D3D12_RAYTRACING_INSTANCE_DESC InstanceDescs[NumDescs]
-// or D3D12_RAYTRACING_GEOMETRY_DESC GeometryDescs[NumDescs]
-// or D3D12_RAYTRACING_OPACITY_MICROMAP_ARRAY_DESC (NumDescs == 1 in this case)
-// or Raytracing2 tools visualization data, beginning with D3D12_RTAS_TOOLS_VISUALIZATION_BUILD_INPUTS_HEADER
-// For D3D12_RAYTRACING_OPACITY_MICROMAP_ARRAY_DESC, the pOmmHistogram pointer becomes a GPUVA instead of CPU pointer
-//  OLD comment below (to be removed when the above ships)
-//  
 // Regarding D3D12_BUILD_RAY_TRACING_ACCELERATION_STRUCTURE_TOOLS_VISUALIZATION_HEADER above,
 // depending on Type field, NumDescs above is followed by either:
 //       D3D12_RAY_TRACING_INSTANCE_DESC InstanceDescs[NumDescs]
@@ -16340,9 +15946,7 @@ typedef struct D3D12_SERIALIZED_RAYTRACING_ACCELERATION_STRUCTURE_HEADER1
 typedef 
 enum D3D12_SERIALIZED_BLOCK_TYPE
     {
-        D3D12_RAYTRACING_SERIALIZED_BLOCK_TYPE_OPACITY_MICROMAPS	= 0,
-        D3D12_RAYTRACING_SERIALIZED_BLOCK_TYPE_BOTTOM_LEVEL_ACCELERATION_STRUCTURE	= 0x1,
-        D3D12_RAYTRACING_SERIALIZED_BLOCK_TYPE_CLUSTER_LEVEL_ACCELERATION_STRUCTURE	= 0x2
+        D3D12_RAYTRACING_SERIALIZED_BLOCK_TYPE_OPACITY_MICROMAPS	= 0
     } 	D3D12_RAYTRACING_SERIALIZED_BLOCK_TYPE;
 
 typedef struct D3D12_RAYTRACING_SERIALIZED_BLOCK
@@ -16473,8 +16077,8 @@ enum D3D12_HIT_KIND
 
 
 
-extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0041_v0_0_c_ifspec;
-extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0041_v0_0_s_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0040_v0_0_c_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0040_v0_0_s_ifspec;
 
 #ifndef __ID3D12Device5_INTERFACE_DEFINED__
 #define __ID3D12Device5_INTERFACE_DEFINED__
@@ -17304,7 +16908,7 @@ EXTERN_C const IID IID_ID3D12Device5;
 #endif 	/* __ID3D12Device5_INTERFACE_DEFINED__ */
 
 
-/* interface __MIDL_itf_d3d12_0000_0042 */
+/* interface __MIDL_itf_d3d12_0000_0041 */
 /* [local] */ 
 
 typedef 
@@ -17656,8 +17260,8 @@ typedef struct D3D12_VERSIONED_DEVICE_REMOVED_EXTENDED_DATA
 
 
 
-extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0042_v0_0_c_ifspec;
-extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0042_v0_0_s_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0041_v0_0_c_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0041_v0_0_s_ifspec;
 
 #ifndef __ID3D12DeviceRemovedExtendedDataSettings_INTERFACE_DEFINED__
 #define __ID3D12DeviceRemovedExtendedDataSettings_INTERFACE_DEFINED__
@@ -18320,7 +17924,7 @@ EXTERN_C const IID IID_ID3D12DeviceRemovedExtendedData2;
 #endif 	/* __ID3D12DeviceRemovedExtendedData2_INTERFACE_DEFINED__ */
 
 
-/* interface __MIDL_itf_d3d12_0000_0048 */
+/* interface __MIDL_itf_d3d12_0000_0047 */
 /* [local] */ 
 
 typedef 
@@ -18343,8 +17947,8 @@ enum D3D12_MEASUREMENTS_ACTION
 
 
 
-extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0048_v0_0_c_ifspec;
-extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0048_v0_0_s_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0047_v0_0_c_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0047_v0_0_s_ifspec;
 
 #ifndef __ID3D12Device6_INTERFACE_DEFINED__
 #define __ID3D12Device6_INTERFACE_DEFINED__
@@ -19153,7 +18757,7 @@ EXTERN_C const IID IID_ID3D12Device6;
 #endif 	/* __ID3D12Device6_INTERFACE_DEFINED__ */
 
 
-/* interface __MIDL_itf_d3d12_0000_0049 */
+/* interface __MIDL_itf_d3d12_0000_0048 */
 /* [local] */ 
 
 DEFINE_GUID(D3D12_PROTECTED_RESOURCES_SESSION_HARDWARE_PROTECTED,                           0x62B0084E, 0xC70E, 0x4DAA, 0xA1, 0x09, 0x30, 0xFF, 0x8D, 0x5A, 0x04, 0x82); 
@@ -19179,8 +18783,8 @@ typedef struct D3D12_PROTECTED_RESOURCE_SESSION_DESC1
 
 
 
-extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0049_v0_0_c_ifspec;
-extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0049_v0_0_s_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0048_v0_0_c_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0048_v0_0_s_ifspec;
 
 #ifndef __ID3D12ProtectedResourceSession1_INTERFACE_DEFINED__
 #define __ID3D12ProtectedResourceSession1_INTERFACE_DEFINED__
@@ -22768,7 +22372,7 @@ EXTERN_C const IID IID_ID3D12GraphicsCommandList3;
 #endif 	/* __ID3D12GraphicsCommandList3_INTERFACE_DEFINED__ */
 
 
-/* interface __MIDL_itf_d3d12_0000_0057 */
+/* interface __MIDL_itf_d3d12_0000_0056 */
 /* [local] */ 
 
 typedef 
@@ -22882,8 +22486,8 @@ enum D3D12_RENDER_PASS_FLAGS
 DEFINE_ENUM_FLAG_OPERATORS( D3D12_RENDER_PASS_FLAGS )
 
 
-extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0057_v0_0_c_ifspec;
-extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0057_v0_0_s_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0056_v0_0_c_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0056_v0_0_s_ifspec;
 
 #ifndef __ID3D12MetaCommand_INTERFACE_DEFINED__
 #define __ID3D12MetaCommand_INTERFACE_DEFINED__
@@ -23019,7 +22623,7 @@ EXTERN_C const IID IID_ID3D12MetaCommand;
 #endif 	/* __ID3D12MetaCommand_INTERFACE_DEFINED__ */
 
 
-/* interface __MIDL_itf_d3d12_0000_0058 */
+/* interface __MIDL_itf_d3d12_0000_0057 */
 /* [local] */ 
 
 typedef struct D3D12_DISPATCH_RAYS_DESC
@@ -23081,6 +22685,7 @@ enum D3D12_SET_MLIR_PROGRAM_FLAGS
         D3D12_SET_MLIR_PROGRAM_FLAG_NONE	= 0
     } 	D3D12_SET_MLIR_PROGRAM_FLAGS;
 
+DEFINE_ENUM_FLAG_OPERATORS( D3D12_SET_MLIR_PROGRAM_FLAGS )
 typedef struct D3D12_SET_MLIR_PROGRAM_DESC
     {
     D3D12_PROGRAM_IDENTIFIER ProgramIdentifier;
@@ -23193,8 +22798,8 @@ typedef struct D3D12_DISPATCH_GRAPH_DESC
 
 
 
-extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0058_v0_0_c_ifspec;
-extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0058_v0_0_s_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0057_v0_0_c_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0057_v0_0_s_ifspec;
 
 #ifndef __ID3D12GraphicsCommandList4_INTERFACE_DEFINED__
 #define __ID3D12GraphicsCommandList4_INTERFACE_DEFINED__
@@ -24043,7 +23648,7 @@ EXTERN_C const IID IID_ID3D12GraphicsCommandList4;
 #endif 	/* __ID3D12GraphicsCommandList4_INTERFACE_DEFINED__ */
 
 
-/* interface __MIDL_itf_d3d12_0000_0059 */
+/* interface __MIDL_itf_d3d12_0000_0058 */
 /* [local] */ 
 
 typedef 
@@ -24193,8 +23798,7 @@ enum D3D12_BARRIER_TYPE
     {
         D3D12_BARRIER_TYPE_GLOBAL	= 0,
         D3D12_BARRIER_TYPE_TEXTURE	= ( D3D12_BARRIER_TYPE_GLOBAL + 1 ) ,
-        D3D12_BARRIER_TYPE_BUFFER	= ( D3D12_BARRIER_TYPE_TEXTURE + 1 ) ,
-        D3D12_BARRIER_TYPE_DESCRIPTOR_HEAP	= 3
+        D3D12_BARRIER_TYPE_BUFFER	= ( D3D12_BARRIER_TYPE_TEXTURE + 1 ) 
     } 	D3D12_BARRIER_TYPE;
 
 typedef 
@@ -24247,16 +23851,6 @@ typedef struct D3D12_BUFFER_BARRIER
     UINT64 Size;
     } 	D3D12_BUFFER_BARRIER;
 
-typedef struct D3D12_DESCRIPTOR_HEAP_BARRIER
-    {
-    D3D12_BARRIER_SYNC SyncBefore;
-    D3D12_BARRIER_SYNC SyncAfter;
-    D3D12_BARRIER_ACCESS AccessBefore;
-    D3D12_BARRIER_ACCESS AccessAfter;
-    D3D12_GPU_DESCRIPTOR_HANDLE BaseDescriptor;
-    UINT NumDescriptors;
-    } 	D3D12_DESCRIPTOR_HEAP_BARRIER;
-
 typedef struct D3D12_BARRIER_GROUP
     {
     D3D12_BARRIER_TYPE Type;
@@ -24266,14 +23860,13 @@ typedef struct D3D12_BARRIER_GROUP
         _In_reads_(NumBarriers)  const D3D12_GLOBAL_BARRIER *pGlobalBarriers;
         _In_reads_(NumBarriers)  const D3D12_TEXTURE_BARRIER *pTextureBarriers;
         _In_reads_(NumBarriers)  const D3D12_BUFFER_BARRIER *pBufferBarriers;
-        _In_reads_(NumBarriers)  const D3D12_DESCRIPTOR_HEAP_BARRIER *pDescriptorHeapBarriers;
         } 	;
     } 	D3D12_BARRIER_GROUP;
 
 
 
-extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0059_v0_0_c_ifspec;
-extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0059_v0_0_s_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0058_v0_0_c_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0058_v0_0_s_ifspec;
 
 #ifndef __ID3D12ShaderCacheSession_INTERFACE_DEFINED__
 #define __ID3D12ShaderCacheSession_INTERFACE_DEFINED__
@@ -24473,7 +24066,7 @@ EXTERN_C const IID IID_ID3D12ShaderCacheSession;
 #endif 	/* __ID3D12ShaderCacheSession_INTERFACE_DEFINED__ */
 
 
-/* interface __MIDL_itf_d3d12_0000_0060 */
+/* interface __MIDL_itf_d3d12_0000_0059 */
 /* [local] */ 
 
 typedef 
@@ -24498,8 +24091,8 @@ enum D3D12_SHADER_CACHE_CONTROL_FLAGS
 DEFINE_ENUM_FLAG_OPERATORS( D3D12_SHADER_CACHE_CONTROL_FLAGS )
 
 
-extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0060_v0_0_c_ifspec;
-extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0060_v0_0_s_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0059_v0_0_c_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0059_v0_0_s_ifspec;
 
 #ifndef __ID3D12Device9_INTERFACE_DEFINED__
 #define __ID3D12Device9_INTERFACE_DEFINED__
@@ -30630,7 +30223,7 @@ EXTERN_C const IID IID_ID3D12Device14;
 #endif 	/* __ID3D12Device14_INTERFACE_DEFINED__ */
 
 
-/* interface __MIDL_itf_d3d12_0000_0066 */
+/* interface __MIDL_itf_d3d12_0000_0065 */
 /* [local] */ 
 
 typedef 
@@ -30651,7 +30244,7 @@ typedef struct D3D12_TRIM_NOTIFICATION
     } 	D3D12_TRIM_NOTIFICATION;
 
 typedef void ( __stdcall *D3D12_PFN_TRIM_NOTIFICATION_CALLBACK )( 
-    _In_  const D3D12_TRIM_NOTIFICATION *__MIDL____MIDL_itf_d3d12_0000_00660000);
+    _In_  const D3D12_TRIM_NOTIFICATION *__MIDL____MIDL_itf_d3d12_0000_00650000);
 
 typedef struct D3D12_REGISTER_TRIM_NOTIFICATION
     {
@@ -30669,8 +30262,8 @@ enum D3D12_QUERY_HEAP_FLAGS
 
 
 
-extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0066_v0_0_c_ifspec;
-extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0066_v0_0_s_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0065_v0_0_c_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0065_v0_0_s_ifspec;
 
 #ifndef __ID3D12Device15_INTERFACE_DEFINED__
 #define __ID3D12Device15_INTERFACE_DEFINED__
@@ -31889,7 +31482,7 @@ EXTERN_C const IID IID_ID3D12Device15;
 #endif 	/* __ID3D12Device15_INTERFACE_DEFINED__ */
 
 
-/* interface __MIDL_itf_d3d12_0000_0067 */
+/* interface __MIDL_itf_d3d12_0000_0066 */
 /* [local] */ 
 
 typedef 
@@ -32166,8 +31759,8 @@ typedef struct D3D12_EXISTING_COLLECTION_BY_KEY_DESC
 
 
 
-extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0067_v0_0_c_ifspec;
-extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0067_v0_0_s_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0066_v0_0_c_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0066_v0_0_s_ifspec;
 
 #ifndef __ID3D12StateObjectDatabase_INTERFACE_DEFINED__
 #define __ID3D12StateObjectDatabase_INTERFACE_DEFINED__
@@ -32352,7 +31945,7 @@ EXTERN_C const IID IID_ID3D12StateObjectDatabase;
 #endif 	/* __ID3D12StateObjectDatabase_INTERFACE_DEFINED__ */
 
 
-/* interface __MIDL_itf_d3d12_0000_0068 */
+/* interface __MIDL_itf_d3d12_0000_0067 */
 /* [local] */ 
 
 typedef struct D3D12_ROW_MAJOR_TEXTURE_LAYOUT_INFO
@@ -32365,8 +31958,8 @@ typedef struct D3D12_ROW_MAJOR_TEXTURE_LAYOUT_INFO
 
 
 
-extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0068_v0_0_c_ifspec;
-extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0068_v0_0_s_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0067_v0_0_c_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0067_v0_0_s_ifspec;
 
 #ifndef __ID3D12Device16_INTERFACE_DEFINED__
 #define __ID3D12Device16_INTERFACE_DEFINED__
@@ -33753,7 +33346,7 @@ EXTERN_C const IID IID_ID3D12Device16;
 #endif 	/* __ID3D12Device16_INTERFACE_DEFINED__ */
 
 
-/* interface __MIDL_itf_d3d12_0000_0069 */
+/* interface __MIDL_itf_d3d12_0000_0068 */
 /* [local] */ 
 
 typedef struct D3D12_OPAQUE_TEXTURE_ROW_MAJOR_LAYOUT_INFO
@@ -33767,8 +33360,8 @@ typedef struct D3D12_OPAQUE_TEXTURE_ROW_MAJOR_LAYOUT_INFO
 
 
 
-extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0069_v0_0_c_ifspec;
-extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0069_v0_0_s_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0068_v0_0_c_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0068_v0_0_s_ifspec;
 
 #ifndef __ID3D12ResourceOpaqueTextureLayout_INTERFACE_DEFINED__
 #define __ID3D12ResourceOpaqueTextureLayout_INTERFACE_DEFINED__
@@ -33857,7 +33450,7 @@ EXTERN_C const IID IID_ID3D12ResourceOpaqueTextureLayout;
 #endif 	/* __ID3D12ResourceOpaqueTextureLayout_INTERFACE_DEFINED__ */
 
 
-/* interface __MIDL_itf_d3d12_0000_0070 */
+/* interface __MIDL_itf_d3d12_0000_0069 */
 /* [local] */ 
 
 typedef 
@@ -33888,8 +33481,8 @@ typedef struct D3D12_SHADER_CACHE_SESSION_INFO
 
 
 
-extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0070_v0_0_c_ifspec;
-extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0070_v0_0_s_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0069_v0_0_c_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0069_v0_0_s_ifspec;
 
 #ifndef __ID3D12ShaderCacheSession1_INTERFACE_DEFINED__
 #define __ID3D12ShaderCacheSession1_INTERFACE_DEFINED__
@@ -34225,7 +33818,7 @@ EXTERN_C const IID IID_ID3D12VirtualizationGuestDevice;
 #endif 	/* __ID3D12VirtualizationGuestDevice_INTERFACE_DEFINED__ */
 
 
-/* interface __MIDL_itf_d3d12_0000_0072 */
+/* interface __MIDL_itf_d3d12_0000_0071 */
 /* [local] */ 
 
 typedef struct D3D12_FEATURE_DATA_USER_DEFINED_ANNOTATION
@@ -34242,8 +33835,8 @@ enum D3D12_USER_DEFINED_ANNOTATION_MODE
 
 
 
-extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0072_v0_0_c_ifspec;
-extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0072_v0_0_s_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0071_v0_0_c_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0071_v0_0_s_ifspec;
 
 #ifndef __ID3D12Tools_INTERFACE_DEFINED__
 #define __ID3D12Tools_INTERFACE_DEFINED__
@@ -34823,7 +34416,7 @@ EXTERN_C const IID IID_ID3D12DeviceTools;
 #endif 	/* __ID3D12DeviceTools_INTERFACE_DEFINED__ */
 
 
-/* interface __MIDL_itf_d3d12_0000_0078 */
+/* interface __MIDL_itf_d3d12_0000_0077 */
 /* [local] */ 
 
 typedef 
@@ -34837,8 +34430,8 @@ enum D3D12_APPLICATION_SPECIFIC_DRIVER_BLOB_STATUS
 
 
 
-extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0078_v0_0_c_ifspec;
-extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0078_v0_0_s_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0077_v0_0_c_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0077_v0_0_s_ifspec;
 
 #ifndef __ID3D12DeviceTools1_INTERFACE_DEFINED__
 #define __ID3D12DeviceTools1_INTERFACE_DEFINED__
@@ -35058,7 +34651,7 @@ EXTERN_C const IID IID_ID3D12DeviceTools2;
 #endif 	/* __ID3D12DeviceTools2_INTERFACE_DEFINED__ */
 
 
-/* interface __MIDL_itf_d3d12_0000_0080 */
+/* interface __MIDL_itf_d3d12_0000_0079 */
 /* [local] */ 
 
 typedef struct D3D12_SUBRESOURCE_DATA
@@ -35176,34 +34769,6 @@ static const UUID D3D12GPUUploadHeapsOnUnsupportedOS = { /* 45dc51f3-767f-4588-b
     { 0xb2, 0x06, 0x0b, 0xaa, 0x2b, 0x16, 0xfb, 0xae }
 };
 // --------------------------------------------------------------------------------------------------------------------------------
-// Experimental Feature: D3D12StateObjectsExperiment
-//
-// Use with D3D12EnableExperimentalFeatures to enable preview features related to state objects.
-//
-// Enabling D3D12StateObjectsExperiment needs no configuration struct, pass NULL in the pConfigurationStructs array.
-//
-// --------------------------------------------------------------------------------------------------------------------------------
-static const UUID D3D12StateObjectsExperiment = { /* 398a7fd6-a15a-42c1-9605-4bd9999a61af */
-    0x398a7fd6,
-    0xa15a,
-    0x42c1,
-    {0x96, 0x05, 0x4b, 0xd9, 0x99, 0x9a, 0x61, 0xaf}
-};
-// --------------------------------------------------------------------------------------------------------------------------------
-// Preview Feature: D3D12RaytracingPreview
-//
-// Use with D3D12EnableExperimentalFeatures to enable preview Raytracing2 features.
-//
-// Enabling D3D12RaytracingPreview needs no configuration struct, pass NULL in the pConfigurationStructs array.
-//
-// --------------------------------------------------------------------------------------------------------------------------------
-static const UUID D3D12RaytracingPreview = { /* b56e238b-e886-46d8-9be1-341030314509 */
-    0xb56e238b,
-    0xe886,
-    0x46d8,
-    {0x9b, 0xe1, 0x34, 0x10, 0x30, 0x31, 0x45, 0x09}
-};
-// --------------------------------------------------------------------------------------------------------------------------------
 // D3D12GetInterface
 //
 // Retrieve Global D3D12 Interface.
@@ -35228,8 +34793,8 @@ HRESULT WINAPI D3D12GetInterface( _In_ REFCLSID rclsid, _In_ REFIID riid, _COM_O
 
 
 
-extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0080_v0_0_c_ifspec;
-extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0080_v0_0_s_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0079_v0_0_c_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0079_v0_0_s_ifspec;
 
 #ifndef __ID3D12SDKConfiguration_INTERFACE_DEFINED__
 #define __ID3D12SDKConfiguration_INTERFACE_DEFINED__
@@ -35424,7 +34989,7 @@ EXTERN_C const IID IID_ID3D12SDKConfiguration1;
 #endif 	/* __ID3D12SDKConfiguration1_INTERFACE_DEFINED__ */
 
 
-/* interface __MIDL_itf_d3d12_0000_0082 */
+/* interface __MIDL_itf_d3d12_0000_0081 */
 /* [local] */ 
 
 typedef 
@@ -35439,8 +35004,8 @@ enum D3D12_DEVICE_FACTORY_FLAGS
 DEFINE_ENUM_FLAG_OPERATORS( D3D12_DEVICE_FACTORY_FLAGS )
 
 
-extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0082_v0_0_c_ifspec;
-extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0082_v0_0_s_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0081_v0_0_c_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0081_v0_0_s_ifspec;
 
 #ifndef __ID3D12DeviceFactory_INTERFACE_DEFINED__
 #define __ID3D12DeviceFactory_INTERFACE_DEFINED__
@@ -35601,7 +35166,7 @@ EXTERN_C const IID IID_ID3D12DeviceFactory;
 #endif 	/* __ID3D12DeviceFactory_INTERFACE_DEFINED__ */
 
 
-/* interface __MIDL_itf_d3d12_0000_0083 */
+/* interface __MIDL_itf_d3d12_0000_0082 */
 /* [local] */ 
 
 typedef 
@@ -35634,8 +35199,8 @@ typedef struct D3D12_DEVICE_CONFIGURATION_DESC
 
 
 
-extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0083_v0_0_c_ifspec;
-extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0083_v0_0_s_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0082_v0_0_c_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0082_v0_0_s_ifspec;
 
 #ifndef __ID3D12DeviceConfiguration_INTERFACE_DEFINED__
 #define __ID3D12DeviceConfiguration_INTERFACE_DEFINED__
@@ -35923,7 +35488,7 @@ EXTERN_C const IID IID_ID3D12DeviceConfiguration1;
 #endif 	/* __ID3D12DeviceConfiguration1_INTERFACE_DEFINED__ */
 
 
-/* interface __MIDL_itf_d3d12_0000_0085 */
+/* interface __MIDL_itf_d3d12_0000_0084 */
 /* [local] */ 
 
 typedef 
@@ -35936,8 +35501,8 @@ enum D3D12_STATE_OBJECT_DATABASE_FLAGS
 DEFINE_ENUM_FLAG_OPERATORS( D3D12_STATE_OBJECT_DATABASE_FLAGS )
 
 
-extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0085_v0_0_c_ifspec;
-extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0085_v0_0_s_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0084_v0_0_c_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0084_v0_0_s_ifspec;
 
 #ifndef __ID3D12StateObjectDatabaseFactory_INTERFACE_DEFINED__
 #define __ID3D12StateObjectDatabaseFactory_INTERFACE_DEFINED__
@@ -36028,7 +35593,7 @@ EXTERN_C const IID IID_ID3D12StateObjectDatabaseFactory;
 #endif 	/* __ID3D12StateObjectDatabaseFactory_INTERFACE_DEFINED__ */
 
 
-/* interface __MIDL_itf_d3d12_0000_0086 */
+/* interface __MIDL_itf_d3d12_0000_0085 */
 /* [local] */ 
 
 typedef 
@@ -36169,8 +35734,8 @@ typedef void ( __stdcall *D3D12ApplicationDescFunc1 )(
 
 
 
-extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0086_v0_0_c_ifspec;
-extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0086_v0_0_s_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0085_v0_0_c_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0085_v0_0_s_ifspec;
 
 #ifndef __ID3D12StateObjectDatabase1_INTERFACE_DEFINED__
 #define __ID3D12StateObjectDatabase1_INTERFACE_DEFINED__
@@ -36550,7 +36115,7 @@ EXTERN_C const IID IID_ID3D12StateObjectDatabase1;
 #endif 	/* __ID3D12StateObjectDatabase1_INTERFACE_DEFINED__ */
 
 
-/* interface __MIDL_itf_d3d12_0000_0087 */
+/* interface __MIDL_itf_d3d12_0000_0086 */
 /* [local] */ 
 
 
@@ -36560,8 +36125,8 @@ typedef interface ID3D12InfoQueue ID3D12InfoQueue;
 #endif
 
 
-extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0087_v0_0_c_ifspec;
-extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0087_v0_0_s_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0086_v0_0_c_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0086_v0_0_s_ifspec;
 
 #ifndef __ID3D12StateObjectDatabaseFactory1_INTERFACE_DEFINED__
 #define __ID3D12StateObjectDatabaseFactory1_INTERFACE_DEFINED__
@@ -36928,7 +36493,7 @@ EXTERN_C const IID IID_ID3D12StateObjectDatabaseCapture;
 #endif 	/* __ID3D12StateObjectDatabaseCapture_INTERFACE_DEFINED__ */
 
 
-/* interface __MIDL_itf_d3d12_0000_0091 */
+/* interface __MIDL_itf_d3d12_0000_0090 */
 /* [local] */ 
 
 typedef 
@@ -36968,8 +36533,8 @@ enum D3D12_SHADING_RATE_COMBINER
 
 
 
-extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0091_v0_0_c_ifspec;
-extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0091_v0_0_s_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0090_v0_0_c_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0090_v0_0_s_ifspec;
 
 #ifndef __ID3D12GraphicsCommandList5_INTERFACE_DEFINED__
 #define __ID3D12GraphicsCommandList5_INTERFACE_DEFINED__
@@ -37804,7 +37369,7 @@ EXTERN_C const IID IID_ID3D12GraphicsCommandList5;
 #endif 	/* __ID3D12GraphicsCommandList5_INTERFACE_DEFINED__ */
 
 
-/* interface __MIDL_itf_d3d12_0000_0092 */
+/* interface __MIDL_itf_d3d12_0000_0091 */
 /* [local] */ 
 
 typedef struct D3D12_DISPATCH_MESH_ARGUMENTS
@@ -37816,8 +37381,8 @@ typedef struct D3D12_DISPATCH_MESH_ARGUMENTS
 
 
 
-extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0092_v0_0_c_ifspec;
-extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0092_v0_0_s_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0091_v0_0_c_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0091_v0_0_s_ifspec;
 
 #ifndef __ID3D12GraphicsCommandList6_INTERFACE_DEFINED__
 #define __ID3D12GraphicsCommandList6_INTERFACE_DEFINED__
@@ -43086,7 +42651,7 @@ EXTERN_C const IID IID_ID3D12GraphicsCommandList11;
 #endif 	/* __ID3D12GraphicsCommandList11_INTERFACE_DEFINED__ */
 
 
-/* interface __MIDL_itf_d3d12_0000_0098 */
+/* interface __MIDL_itf_d3d12_0000_0097 */
 /* [local] */ 
 
 typedef 
@@ -43114,7 +42679,8 @@ enum D3D12_LINEAR_ALGEBRA_DATATYPE
         D3D12_LINEAR_ALGEBRA_DATATYPE_SINT8	= 18,
         D3D12_LINEAR_ALGEBRA_DATATYPE_UINT8	= 19,
         D3D12_LINEAR_ALGEBRA_DATATYPE_FLOAT8_E4M3FN	= 20,
-        D3D12_LINEAR_ALGEBRA_DATATYPE_FLOAT8_E5M2	= 21
+        D3D12_LINEAR_ALGEBRA_DATATYPE_FLOAT8_E5M2	= 21,
+        D3D12_LINEAR_ALGEBRA_DATATYPE_BFLOAT16	= 22
     } 	D3D12_LINEAR_ALGEBRA_DATATYPE;
 
 typedef 
@@ -43147,11 +42713,36 @@ typedef struct D3D12_LINEAR_ALGEBRA_MATRIX_SHAPE
     } 	D3D12_LINEAR_ALGEBRA_MATRIX_SHAPE;
 
 typedef D3D12_LINEAR_ALGEBRA_MATRIX_SHAPE D3D12_LINEAR_ALGEBRA_MATRIX_MULTIPLY_SHAPE;
+typedef 
+enum D3D12_LINEAR_ALGEBRA_MATRIX_USE
+    {
+        D3D12_LINEAR_ALGEBRA_MATRIX_USE_A	= 0,
+        D3D12_LINEAR_ALGEBRA_MATRIX_USE_B	= 1,
+        D3D12_LINEAR_ALGEBRA_MATRIX_USE_ACCUMULATOR	= 2
+    } 	D3D12_LINEAR_ALGEBRA_MATRIX_USE;
+
+typedef 
+enum D3D12_LINEAR_ALGEBRA_MATRIX_SCOPE
+    {
+        D3D12_LINEAR_ALGEBRA_MATRIX_SCOPE_THREAD	= 0,
+        D3D12_LINEAR_ALGEBRA_MATRIX_SCOPE_WAVE	= 1,
+        D3D12_LINEAR_ALGEBRA_MATRIX_SCOPE_THREADGROUP	= 2
+    } 	D3D12_LINEAR_ALGEBRA_MATRIX_SCOPE;
+
+typedef struct D3D12_LINEAR_ALGEBRA_MATRIX_CONSTRUCTION_SHAPE
+    {
+    UINT M;
+    UINT N;
+    } 	D3D12_LINEAR_ALGEBRA_MATRIX_CONSTRUCTION_SHAPE;
+
 typedef struct D3D12_LINEAR_ALGEBRA_MATRIX_CONSTRUCTION_SUPPORT
     {
     D3D12_LINEAR_ALGEBRA_DATATYPE ComponentType;
+    D3D12_LINEAR_ALGEBRA_MATRIX_USE Use;
+    D3D12_LINEAR_ALGEBRA_MATRIX_SCOPE Scope;
     UINT WaveSize;
-    D3D12_LINEAR_ALGEBRA_MATRIX_SHAPE Shape;
+    UINT ThreadGroupSize;
+    D3D12_LINEAR_ALGEBRA_MATRIX_CONSTRUCTION_SHAPE Shape;
     BOOL Supported;
     } 	D3D12_LINEAR_ALGEBRA_MATRIX_CONSTRUCTION_SUPPORT;
 
@@ -43174,10 +42765,8 @@ typedef struct D3D12_LINEAR_ALGEBRA_THREADGROUP_MATRIX_MULTIPLY_SUPPORT
     {
     D3D12_LINEAR_ALGEBRA_WAVE_MATRIX_MULTIPLY_INPUTS WaveInputs;
     D3D12_LINEAR_ALGEBRA_MATRIX_SHAPE Shape;
+    UINT ThreadGroupSize;
     D3D12_LINEAR_ALGEBRA_MULTIPLICATION_SUPPORT_FLAGS SupportFlags;
-    UINT MinThreadGroupSize;
-    UINT MaxThreadGroupSize;
-    UINT PreferredThreadGroupSize;
     } 	D3D12_LINEAR_ALGEBRA_THREADGROUP_MATRIX_MULTIPLY_SUPPORT;
 
 typedef struct D3D12_LINEAR_ALGEBRA_THREAD_VECTOR_MATRIX_MULTIPLY_SUPPORT
@@ -43220,9 +42809,13 @@ typedef struct D3D12_FEATURE_DATA_LINEAR_ALGEBRA_MATRIX_OPERATION_SUPPORT
 typedef struct D3D12_LINEAR_ALGEBRA_MATRIX_CONSTRUCTION_ENUMERATION_ENTRY
     {
     D3D12_LINEAR_ALGEBRA_DATATYPE ComponentType;
+    D3D12_LINEAR_ALGEBRA_MATRIX_USE Use;
+    D3D12_LINEAR_ALGEBRA_MATRIX_SCOPE Scope;
     UINT MinWaveSize;
     UINT MaxWaveSize;
-    D3D12_LINEAR_ALGEBRA_MATRIX_SHAPE Shape;
+    UINT MinThreadGroupSize;
+    UINT MaxThreadGroupSize;
+    D3D12_LINEAR_ALGEBRA_MATRIX_CONSTRUCTION_SHAPE Shape;
     } 	D3D12_LINEAR_ALGEBRA_MATRIX_CONSTRUCTION_ENUMERATION_ENTRY;
 
 typedef struct D3D12_LINEAR_ALGEBRA_WAVE_MATRIX_MULTIPLY_ENUMERATION_ENTRY
@@ -43327,429 +42920,18 @@ typedef struct D3D12_LINEAR_ALGEBRA_MATRIX_CONVERSION_INFO
     D3D12_LINEAR_ALGEBRA_MATRIX_CONVERSION_DATA DataDesc;
     } 	D3D12_LINEAR_ALGEBRA_MATRIX_CONVERSION_INFO;
 
-typedef struct D3D12_FEATURE_DATA_D3D12_OPTIONS_RAYTRACING2
-    {
-    _Out_  BOOL ClustersAndPTLASSupported;
-    _Out_  BOOL TemplateInstancePrefersCOMPRESSED1;
-    } 	D3D12_FEATURE_DATA_D3D12_OPTIONS_RAYTRACING2;
-
-typedef struct D3D12_FEATURE_DATA_D3D12_OPTIONS_PREVIEW
+typedef struct D3D12_FEATURE_DATA_VARIABLE_GROUPSHARED_LIMITS
     {
     _Out_  UINT MaxGroupSharedMemoryPerGroupCS;
     _Out_  UINT MaxGroupSharedMemoryPerGroupAS;
     _Out_  UINT MaxGroupSharedMemoryPerGroupMS;
+    } 	D3D12_FEATURE_DATA_VARIABLE_GROUPSHARED_LIMITS;
+
+typedef struct D3D12_FEATURE_DATA_UAV_OF_DEPTH_STENCIL
+    {
     _Out_  BOOL UAVOfDepthStencilSupported;
     _Out_  BOOL D32S8Interleaved;
-    } 	D3D12_FEATURE_DATA_D3D12_OPTIONS_PREVIEW;
-
-typedef struct D3D12_EXTENSION_ARGUMENTS
-    {
-    ID3D12DeviceChild **ppD3DObjects;
-    UINT NumD3DObjects;
-    void *pPrivateArgs;
-    SIZE_T PrivateArgSize;
-    void *pOutputBuffer;
-    SIZE_T OutputBufferSize;
-    } 	D3D12_EXTENSION_ARGUMENTS;
-
-
-
-extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0098_v0_0_c_ifspec;
-extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0098_v0_0_s_ifspec;
-
-#ifndef __ID3D12Extension_INTERFACE_DEFINED__
-#define __ID3D12Extension_INTERFACE_DEFINED__
-
-/* interface ID3D12Extension */
-/* [unique][local][object][uuid] */ 
-
-
-EXTERN_C const IID IID_ID3D12Extension;
-
-#if defined(__cplusplus) && !defined(CINTERFACE)
-    
-    MIDL_INTERFACE("b5db626a-4411-41ec-9168-385a358ba2d6")
-    ID3D12Extension : public ID3D12DeviceChild
-    {
-    public:
-        virtual HRESULT STDMETHODCALLTYPE Execute( 
-            _In_  UINT32 ordinal,
-            _In_  const D3D12_EXTENSION_ARGUMENTS *pArguments) = 0;
-        
-    };
-    
-    
-#else 	/* C style interface */
-
-    typedef struct ID3D12ExtensionVtbl
-    {
-        BEGIN_INTERFACE
-        
-        DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
-        HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            ID3D12Extension * This,
-            REFIID riid,
-            _COM_Outptr_  void **ppvObject);
-        
-        DECLSPEC_XFGVIRT(IUnknown, AddRef)
-        ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            ID3D12Extension * This);
-        
-        DECLSPEC_XFGVIRT(IUnknown, Release)
-        ULONG ( STDMETHODCALLTYPE *Release )( 
-            ID3D12Extension * This);
-        
-        DECLSPEC_XFGVIRT(ID3D12Object, GetPrivateData)
-        HRESULT ( STDMETHODCALLTYPE *GetPrivateData )( 
-            ID3D12Extension * This,
-            _In_  REFGUID guid,
-            _Inout_  UINT *pDataSize,
-            _Out_writes_bytes_opt_( *pDataSize )  void *pData);
-        
-        DECLSPEC_XFGVIRT(ID3D12Object, SetPrivateData)
-        HRESULT ( STDMETHODCALLTYPE *SetPrivateData )( 
-            ID3D12Extension * This,
-            _In_  REFGUID guid,
-            _In_  UINT DataSize,
-            _In_reads_bytes_opt_( DataSize )  const void *pData);
-        
-        DECLSPEC_XFGVIRT(ID3D12Object, SetPrivateDataInterface)
-        HRESULT ( STDMETHODCALLTYPE *SetPrivateDataInterface )( 
-            ID3D12Extension * This,
-            _In_  REFGUID guid,
-            _In_opt_  const IUnknown *pData);
-        
-        DECLSPEC_XFGVIRT(ID3D12Object, SetName)
-        HRESULT ( STDMETHODCALLTYPE *SetName )( 
-            ID3D12Extension * This,
-            _In_z_  LPCWSTR Name);
-        
-        DECLSPEC_XFGVIRT(ID3D12DeviceChild, GetDevice)
-        HRESULT ( STDMETHODCALLTYPE *GetDevice )( 
-            ID3D12Extension * This,
-            REFIID riid,
-            _COM_Outptr_opt_  void **ppvDevice);
-        
-        DECLSPEC_XFGVIRT(ID3D12Extension, Execute)
-        HRESULT ( STDMETHODCALLTYPE *Execute )( 
-            ID3D12Extension * This,
-            _In_  UINT32 ordinal,
-            _In_  const D3D12_EXTENSION_ARGUMENTS *pArguments);
-        
-        END_INTERFACE
-    } ID3D12ExtensionVtbl;
-
-    interface ID3D12Extension
-    {
-        CONST_VTBL struct ID3D12ExtensionVtbl *lpVtbl;
-    };
-
-    
-
-#ifdef COBJMACROS
-
-
-#define ID3D12Extension_QueryInterface(This,riid,ppvObject)	\
-    ( (This)->lpVtbl -> QueryInterface(This,riid,ppvObject) ) 
-
-#define ID3D12Extension_AddRef(This)	\
-    ( (This)->lpVtbl -> AddRef(This) ) 
-
-#define ID3D12Extension_Release(This)	\
-    ( (This)->lpVtbl -> Release(This) ) 
-
-
-#define ID3D12Extension_GetPrivateData(This,guid,pDataSize,pData)	\
-    ( (This)->lpVtbl -> GetPrivateData(This,guid,pDataSize,pData) ) 
-
-#define ID3D12Extension_SetPrivateData(This,guid,DataSize,pData)	\
-    ( (This)->lpVtbl -> SetPrivateData(This,guid,DataSize,pData) ) 
-
-#define ID3D12Extension_SetPrivateDataInterface(This,guid,pData)	\
-    ( (This)->lpVtbl -> SetPrivateDataInterface(This,guid,pData) ) 
-
-#define ID3D12Extension_SetName(This,Name)	\
-    ( (This)->lpVtbl -> SetName(This,Name) ) 
-
-
-#define ID3D12Extension_GetDevice(This,riid,ppvDevice)	\
-    ( (This)->lpVtbl -> GetDevice(This,riid,ppvDevice) ) 
-
-
-#define ID3D12Extension_Execute(This,ordinal,pArguments)	\
-    ( (This)->lpVtbl -> Execute(This,ordinal,pArguments) ) 
-
-#endif /* COBJMACROS */
-
-
-#endif 	/* C style interface */
-
-
-
-
-#endif 	/* __ID3D12Extension_INTERFACE_DEFINED__ */
-
-
-/* interface __MIDL_itf_d3d12_0000_0099 */
-/* [local] */ 
-
-typedef struct D3D12_API_EXTENSION_DESC
-    {
-    ID3D12Extension *pExtension;
-    } 	D3D12_API_EXTENSION_DESC;
-
-typedef 
-enum D3D12_EXTENDED_OPERATION_TYPE
-    {
-        D3D12_EXTENDED_OPERATION_TYPE_CREATE_COMMITTED_RESOURCE2	= 0,
-        D3D12_EXTENDED_OPERATION_TYPE_CREATE_COMMITTED_RESOURCE3	= 1,
-        D3D12_EXTENDED_OPERATION_TYPE_CREATE_COMMITTED_RESOURCE4	= 2,
-        D3D12_EXTENDED_OPERATION_TYPE_CREATE_PLACED_RESOURCE1	= 3,
-        D3D12_EXTENDED_OPERATION_TYPE_CREATE_PLACED_RESOURCE2	= 4,
-        D3D12_EXTENDED_OPERATION_TYPE_CREATE_PLACED_RESOURCE3	= 5,
-        D3D12_EXTENDED_OPERATION_TYPE_CREATE_RESERVED_RESOURCE1	= 6,
-        D3D12_EXTENDED_OPERATION_TYPE_CREATE_RESERVED_RESOURCE2	= 7
-    } 	D3D12_EXTENDED_OPERATION_TYPE;
-
-typedef struct D3D12_EXTENDED_OPERATION_CREATE_COMMITTED_RESOURCE2
-    {
-    const D3D12_HEAP_PROPERTIES *pHeapProperties;
-    D3D12_HEAP_FLAGS HeapFlags;
-    const D3D12_RESOURCE_DESC1 *pDesc;
-    D3D12_RESOURCE_STATES InitialResourceState;
-    const D3D12_CLEAR_VALUE *pOptimizedClearValue;
-    ID3D12ProtectedResourceSession *pProtectedSession;
-    IID iidResource;
-    void **ppvResource;
-    } 	D3D12_EXTENDED_OPERATION_CREATE_COMMITTED_RESOURCE2;
-
-typedef struct D3D12_EXTENDED_OPERATION_CREATE_COMMITTED_RESOURCE3
-    {
-    const D3D12_HEAP_PROPERTIES *pHeapProperties;
-    D3D12_HEAP_FLAGS HeapFlags;
-    const D3D12_RESOURCE_DESC1 *pDesc;
-    D3D12_BARRIER_LAYOUT InitialResourceLayout;
-    const D3D12_CLEAR_VALUE *pOptimizedClearValue;
-    ID3D12ProtectedResourceSession *pProtectedSession;
-    UINT32 NumCastableFormats;
-    const DXGI_FORMAT *pCastableFormats;
-    IID iidResource;
-    void **ppvResource;
-    } 	D3D12_EXTENDED_OPERATION_CREATE_COMMITTED_RESOURCE3;
-
-typedef struct D3D12_EXTENDED_OPERATION_CREATE_COMMITTED_RESOURCE4
-    {
-    const D3D12_HEAP_PROPERTIES *pHeapProperties;
-    D3D12_HEAP_FLAGS HeapFlags;
-    const D3D12_RESOURCE_DESC2 *pDesc;
-    D3D12_BARRIER_LAYOUT InitialResourceLayout;
-    const D3D12_CLEAR_VALUE *pOptimizedClearValue;
-    ID3D12ProtectedResourceSession *pProtectedSession;
-    UINT32 NumCastableFormats;
-    const DXGI_FORMAT *pCastableFormats;
-    IID iidResource;
-    void **ppvResource;
-    } 	D3D12_EXTENDED_OPERATION_CREATE_COMMITTED_RESOURCE4;
-
-typedef struct D3D12_EXTENDED_OPERATION_CREATE_PLACED_RESOURCE1
-    {
-    ID3D12Heap *pHeap;
-    UINT64 HeapOffset;
-    const D3D12_RESOURCE_DESC1 *pDesc;
-    D3D12_RESOURCE_STATES InitialResourceState;
-    const D3D12_CLEAR_VALUE *pOptimizedClearValue;
-    IID iidResource;
-    void **ppvResource;
-    } 	D3D12_EXTENDED_OPERATION_CREATE_PLACED_RESOURCE1;
-
-typedef struct D3D12_EXTENDED_OPERATION_CREATE_PLACED_RESOURCE2
-    {
-    ID3D12Heap *pHeap;
-    UINT64 HeapOffset;
-    const D3D12_RESOURCE_DESC1 *pDesc;
-    D3D12_BARRIER_LAYOUT InitialResourceLayout;
-    const D3D12_CLEAR_VALUE *pOptimizedClearValue;
-    UINT32 NumCastableFormats;
-    const DXGI_FORMAT *pCastableFormats;
-    IID iidResource;
-    void **ppvResource;
-    } 	D3D12_EXTENDED_OPERATION_CREATE_PLACED_RESOURCE2;
-
-typedef struct D3D12_EXTENDED_OPERATION_CREATE_PLACED_RESOURCE3
-    {
-    ID3D12Heap *pHeap;
-    UINT64 HeapOffset;
-    const D3D12_RESOURCE_DESC2 *pDesc;
-    D3D12_BARRIER_LAYOUT InitialResourceLayout;
-    const D3D12_CLEAR_VALUE *pOptimizedClearValue;
-    UINT32 NumCastableFormats;
-    const DXGI_FORMAT *pCastableFormats;
-    IID iidResource;
-    void **ppvResource;
-    } 	D3D12_EXTENDED_OPERATION_CREATE_PLACED_RESOURCE3;
-
-typedef struct D3D12_EXTENDED_OPERATION_CREATE_RESERVED_RESOURCE1
-    {
-    const D3D12_RESOURCE_DESC *pDesc;
-    D3D12_RESOURCE_STATES InitialResourceState;
-    const D3D12_CLEAR_VALUE *pOptimizedClearValue;
-    ID3D12ProtectedResourceSession *pProtectedSession;
-    IID iidResource;
-    void **ppvResource;
-    } 	D3D12_EXTENDED_OPERATION_CREATE_RESERVED_RESOURCE1;
-
-typedef struct D3D12_EXTENDED_OPERATION_CREATE_RESERVED_RESOURCE2
-    {
-    const D3D12_RESOURCE_DESC *pDesc;
-    D3D12_BARRIER_LAYOUT InitialResourceLayout;
-    const D3D12_CLEAR_VALUE *pOptimizedClearValue;
-    ID3D12ProtectedResourceSession *pProtectedSession;
-    UINT32 NumCastableFormats;
-    const DXGI_FORMAT *pCastableFormats;
-    IID iidResource;
-    void **ppvResource;
-    } 	D3D12_EXTENDED_OPERATION_CREATE_RESERVED_RESOURCE2;
-
-typedef struct D3D12_EXTENDED_OPERATION_DATA
-    {
-    ID3D12Extension **ppExtensions;
-    UINT NumExtensions;
-    D3D12_EXTENDED_OPERATION_TYPE OperationType;
-    union 
-        {
-        D3D12_EXTENDED_OPERATION_CREATE_COMMITTED_RESOURCE2 CreateCommittedResource2;
-        D3D12_EXTENDED_OPERATION_CREATE_COMMITTED_RESOURCE3 CreateCommittedResource3;
-        D3D12_EXTENDED_OPERATION_CREATE_COMMITTED_RESOURCE4 CreateCommittedResource4;
-        D3D12_EXTENDED_OPERATION_CREATE_PLACED_RESOURCE1 CreatePlacedResource1;
-        D3D12_EXTENDED_OPERATION_CREATE_PLACED_RESOURCE2 CreatePlacedResource2;
-        D3D12_EXTENDED_OPERATION_CREATE_PLACED_RESOURCE3 CreatePlacedResource3;
-        D3D12_EXTENDED_OPERATION_CREATE_RESERVED_RESOURCE1 CreateReservedResource1;
-        D3D12_EXTENDED_OPERATION_CREATE_RESERVED_RESOURCE2 CreateReservedResource2;
-        } 	;
-    } 	D3D12_EXTENDED_OPERATION_DATA;
-
-
-
-extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0099_v0_0_c_ifspec;
-extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0099_v0_0_s_ifspec;
-
-#ifndef __ID3D12DeviceApiExtensions_INTERFACE_DEFINED__
-#define __ID3D12DeviceApiExtensions_INTERFACE_DEFINED__
-
-/* interface ID3D12DeviceApiExtensions */
-/* [unique][local][object][uuid] */ 
-
-
-EXTERN_C const IID IID_ID3D12DeviceApiExtensions;
-
-#if defined(__cplusplus) && !defined(CINTERFACE)
-    
-    MIDL_INTERFACE("de178544-1537-41b9-b12e-48608896d469")
-    ID3D12DeviceApiExtensions : public IUnknown
-    {
-    public:
-        virtual HRESULT STDMETHODCALLTYPE GetExtensionSchema( 
-            _In_  REFIID ExtensionID,
-            _Inout_  LPSTR *ppSchema,
-            _Inout_  UINT *pSchemaLength) = 0;
-        
-        virtual HRESULT STDMETHODCALLTYPE CreateExtension( 
-            _In_  REFIID ExtensionID,
-            _In_  const D3D12_EXTENSION_ARGUMENTS *pCreationArguments,
-            _In_  REFIID riid,
-            _COM_Outptr_  void **ppvExtension) = 0;
-        
-        virtual HRESULT STDMETHODCALLTYPE ExecuteExtendedObjectCreation( 
-            _In_  const D3D12_EXTENDED_OPERATION_DATA *pOperationData) = 0;
-        
-    };
-    
-    
-#else 	/* C style interface */
-
-    typedef struct ID3D12DeviceApiExtensionsVtbl
-    {
-        BEGIN_INTERFACE
-        
-        DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
-        HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            ID3D12DeviceApiExtensions * This,
-            REFIID riid,
-            _COM_Outptr_  void **ppvObject);
-        
-        DECLSPEC_XFGVIRT(IUnknown, AddRef)
-        ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            ID3D12DeviceApiExtensions * This);
-        
-        DECLSPEC_XFGVIRT(IUnknown, Release)
-        ULONG ( STDMETHODCALLTYPE *Release )( 
-            ID3D12DeviceApiExtensions * This);
-        
-        DECLSPEC_XFGVIRT(ID3D12DeviceApiExtensions, GetExtensionSchema)
-        HRESULT ( STDMETHODCALLTYPE *GetExtensionSchema )( 
-            ID3D12DeviceApiExtensions * This,
-            _In_  REFIID ExtensionID,
-            _Inout_  LPSTR *ppSchema,
-            _Inout_  UINT *pSchemaLength);
-        
-        DECLSPEC_XFGVIRT(ID3D12DeviceApiExtensions, CreateExtension)
-        HRESULT ( STDMETHODCALLTYPE *CreateExtension )( 
-            ID3D12DeviceApiExtensions * This,
-            _In_  REFIID ExtensionID,
-            _In_  const D3D12_EXTENSION_ARGUMENTS *pCreationArguments,
-            _In_  REFIID riid,
-            _COM_Outptr_  void **ppvExtension);
-        
-        DECLSPEC_XFGVIRT(ID3D12DeviceApiExtensions, ExecuteExtendedObjectCreation)
-        HRESULT ( STDMETHODCALLTYPE *ExecuteExtendedObjectCreation )( 
-            ID3D12DeviceApiExtensions * This,
-            _In_  const D3D12_EXTENDED_OPERATION_DATA *pOperationData);
-        
-        END_INTERFACE
-    } ID3D12DeviceApiExtensionsVtbl;
-
-    interface ID3D12DeviceApiExtensions
-    {
-        CONST_VTBL struct ID3D12DeviceApiExtensionsVtbl *lpVtbl;
-    };
-
-    
-
-#ifdef COBJMACROS
-
-
-#define ID3D12DeviceApiExtensions_QueryInterface(This,riid,ppvObject)	\
-    ( (This)->lpVtbl -> QueryInterface(This,riid,ppvObject) ) 
-
-#define ID3D12DeviceApiExtensions_AddRef(This)	\
-    ( (This)->lpVtbl -> AddRef(This) ) 
-
-#define ID3D12DeviceApiExtensions_Release(This)	\
-    ( (This)->lpVtbl -> Release(This) ) 
-
-
-#define ID3D12DeviceApiExtensions_GetExtensionSchema(This,ExtensionID,ppSchema,pSchemaLength)	\
-    ( (This)->lpVtbl -> GetExtensionSchema(This,ExtensionID,ppSchema,pSchemaLength) ) 
-
-#define ID3D12DeviceApiExtensions_CreateExtension(This,ExtensionID,pCreationArguments,riid,ppvExtension)	\
-    ( (This)->lpVtbl -> CreateExtension(This,ExtensionID,pCreationArguments,riid,ppvExtension) ) 
-
-#define ID3D12DeviceApiExtensions_ExecuteExtendedObjectCreation(This,pOperationData)	\
-    ( (This)->lpVtbl -> ExecuteExtendedObjectCreation(This,pOperationData) ) 
-
-#endif /* COBJMACROS */
-
-
-#endif 	/* C style interface */
-
-
-
-
-#endif 	/* __ID3D12DeviceApiExtensions_INTERFACE_DEFINED__ */
-
-
-/* interface __MIDL_itf_d3d12_0000_0100 */
-/* [local] */ 
+    } 	D3D12_FEATURE_DATA_UAV_OF_DEPTH_STENCIL;
 
 typedef UINT ( *D3D12_DUMPFILEBEGINCALLBACK )( 
     UINT64 flags);
@@ -43796,8 +42978,1337 @@ enum D3D12_DEVICE_ERROR_CODE
 
 
 
-extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0100_v0_0_c_ifspec;
-extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0100_v0_0_s_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0097_v0_0_c_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0097_v0_0_s_ifspec;
+
+#ifndef __ID3D12Device17_INTERFACE_DEFINED__
+#define __ID3D12Device17_INTERFACE_DEFINED__
+
+/* interface ID3D12Device17 */
+/* [unique][local][object][uuid] */ 
+
+
+EXTERN_C const IID IID_ID3D12Device17;
+
+#if defined(__cplusplus) && !defined(CINTERFACE)
+    
+    MIDL_INTERFACE("42f64b44-6264-4a04-b644-34ff8d280c1a")
+    ID3D12Device17 : public ID3D12Device16
+    {
+    public:
+        virtual void STDMETHODCALLTYPE GetLinearAlgebraMatrixConversionDestinationInfo( 
+            _Inout_  D3D12_LINEAR_ALGEBRA_MATRIX_CONVERSION_DEST_INFO *pDesc) = 0;
+        
+        virtual HRESULT STDMETHODCALLTYPE SetDefaultPrecompiledShaderCacheSession( 
+            _In_opt_  ID3D12ShaderCacheSession1 *pSession,
+            D3D12_SHADER_CACHE_SESSION_SUBOBJECT_FLAGS Flags) = 0;
+        
+    };
+    
+    
+#else 	/* C style interface */
+
+    typedef struct ID3D12Device17Vtbl
+    {
+        BEGIN_INTERFACE
+        
+        DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
+        HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
+            ID3D12Device17 * This,
+            REFIID riid,
+            _COM_Outptr_  void **ppvObject);
+        
+        DECLSPEC_XFGVIRT(IUnknown, AddRef)
+        ULONG ( STDMETHODCALLTYPE *AddRef )( 
+            ID3D12Device17 * This);
+        
+        DECLSPEC_XFGVIRT(IUnknown, Release)
+        ULONG ( STDMETHODCALLTYPE *Release )( 
+            ID3D12Device17 * This);
+        
+        DECLSPEC_XFGVIRT(ID3D12Object, GetPrivateData)
+        HRESULT ( STDMETHODCALLTYPE *GetPrivateData )( 
+            ID3D12Device17 * This,
+            _In_  REFGUID guid,
+            _Inout_  UINT *pDataSize,
+            _Out_writes_bytes_opt_( *pDataSize )  void *pData);
+        
+        DECLSPEC_XFGVIRT(ID3D12Object, SetPrivateData)
+        HRESULT ( STDMETHODCALLTYPE *SetPrivateData )( 
+            ID3D12Device17 * This,
+            _In_  REFGUID guid,
+            _In_  UINT DataSize,
+            _In_reads_bytes_opt_( DataSize )  const void *pData);
+        
+        DECLSPEC_XFGVIRT(ID3D12Object, SetPrivateDataInterface)
+        HRESULT ( STDMETHODCALLTYPE *SetPrivateDataInterface )( 
+            ID3D12Device17 * This,
+            _In_  REFGUID guid,
+            _In_opt_  const IUnknown *pData);
+        
+        DECLSPEC_XFGVIRT(ID3D12Object, SetName)
+        HRESULT ( STDMETHODCALLTYPE *SetName )( 
+            ID3D12Device17 * This,
+            _In_z_  LPCWSTR Name);
+        
+        DECLSPEC_XFGVIRT(ID3D12Device, GetNodeCount)
+        UINT ( STDMETHODCALLTYPE *GetNodeCount )( 
+            ID3D12Device17 * This);
+        
+        DECLSPEC_XFGVIRT(ID3D12Device, CreateCommandQueue)
+        HRESULT ( STDMETHODCALLTYPE *CreateCommandQueue )( 
+            ID3D12Device17 * This,
+            _In_  const D3D12_COMMAND_QUEUE_DESC *pDesc,
+            REFIID riid,
+            _COM_Outptr_  void **ppCommandQueue);
+        
+        DECLSPEC_XFGVIRT(ID3D12Device, CreateCommandAllocator)
+        HRESULT ( STDMETHODCALLTYPE *CreateCommandAllocator )( 
+            ID3D12Device17 * This,
+            _In_  D3D12_COMMAND_LIST_TYPE type,
+            REFIID riid,
+            _COM_Outptr_  void **ppCommandAllocator);
+        
+        DECLSPEC_XFGVIRT(ID3D12Device, CreateGraphicsPipelineState)
+        HRESULT ( STDMETHODCALLTYPE *CreateGraphicsPipelineState )( 
+            ID3D12Device17 * This,
+            _In_  const D3D12_GRAPHICS_PIPELINE_STATE_DESC *pDesc,
+            REFIID riid,
+            _COM_Outptr_  void **ppPipelineState);
+        
+        DECLSPEC_XFGVIRT(ID3D12Device, CreateComputePipelineState)
+        HRESULT ( STDMETHODCALLTYPE *CreateComputePipelineState )( 
+            ID3D12Device17 * This,
+            _In_  const D3D12_COMPUTE_PIPELINE_STATE_DESC *pDesc,
+            REFIID riid,
+            _COM_Outptr_  void **ppPipelineState);
+        
+        DECLSPEC_XFGVIRT(ID3D12Device, CreateCommandList)
+        HRESULT ( STDMETHODCALLTYPE *CreateCommandList )( 
+            ID3D12Device17 * This,
+            _In_  UINT nodeMask,
+            _In_  D3D12_COMMAND_LIST_TYPE type,
+            _In_  ID3D12CommandAllocator *pCommandAllocator,
+            _In_opt_  ID3D12PipelineState *pInitialState,
+            REFIID riid,
+            _COM_Outptr_  void **ppCommandList);
+        
+        DECLSPEC_XFGVIRT(ID3D12Device, CheckFeatureSupport)
+        HRESULT ( STDMETHODCALLTYPE *CheckFeatureSupport )( 
+            ID3D12Device17 * This,
+            D3D12_FEATURE Feature,
+            _Inout_updates_bytes_(FeatureSupportDataSize)  void *pFeatureSupportData,
+            UINT FeatureSupportDataSize);
+        
+        DECLSPEC_XFGVIRT(ID3D12Device, CreateDescriptorHeap)
+        HRESULT ( STDMETHODCALLTYPE *CreateDescriptorHeap )( 
+            ID3D12Device17 * This,
+            _In_  const D3D12_DESCRIPTOR_HEAP_DESC *pDescriptorHeapDesc,
+            REFIID riid,
+            _COM_Outptr_  void **ppvHeap);
+        
+        DECLSPEC_XFGVIRT(ID3D12Device, GetDescriptorHandleIncrementSize)
+        UINT ( STDMETHODCALLTYPE *GetDescriptorHandleIncrementSize )( 
+            ID3D12Device17 * This,
+            _In_  D3D12_DESCRIPTOR_HEAP_TYPE DescriptorHeapType);
+        
+        DECLSPEC_XFGVIRT(ID3D12Device, CreateRootSignature)
+        HRESULT ( STDMETHODCALLTYPE *CreateRootSignature )( 
+            ID3D12Device17 * This,
+            _In_  UINT nodeMask,
+            _In_reads_(blobLengthInBytes)  const void *pBlobWithRootSignature,
+            _In_  SIZE_T blobLengthInBytes,
+            REFIID riid,
+            _COM_Outptr_  void **ppvRootSignature);
+        
+        DECLSPEC_XFGVIRT(ID3D12Device, CreateConstantBufferView)
+        void ( STDMETHODCALLTYPE *CreateConstantBufferView )( 
+            ID3D12Device17 * This,
+            _In_opt_  const D3D12_CONSTANT_BUFFER_VIEW_DESC *pDesc,
+            _In_  D3D12_CPU_DESCRIPTOR_HANDLE DestDescriptor);
+        
+        DECLSPEC_XFGVIRT(ID3D12Device, CreateShaderResourceView)
+        void ( STDMETHODCALLTYPE *CreateShaderResourceView )( 
+            ID3D12Device17 * This,
+            _In_opt_  ID3D12Resource *pResource,
+            _In_opt_  const D3D12_SHADER_RESOURCE_VIEW_DESC *pDesc,
+            _In_  D3D12_CPU_DESCRIPTOR_HANDLE DestDescriptor);
+        
+        DECLSPEC_XFGVIRT(ID3D12Device, CreateUnorderedAccessView)
+        void ( STDMETHODCALLTYPE *CreateUnorderedAccessView )( 
+            ID3D12Device17 * This,
+            _In_opt_  ID3D12Resource *pResource,
+            _In_opt_  ID3D12Resource *pCounterResource,
+            _In_opt_  const D3D12_UNORDERED_ACCESS_VIEW_DESC *pDesc,
+            _In_  D3D12_CPU_DESCRIPTOR_HANDLE DestDescriptor);
+        
+        DECLSPEC_XFGVIRT(ID3D12Device, CreateRenderTargetView)
+        void ( STDMETHODCALLTYPE *CreateRenderTargetView )( 
+            ID3D12Device17 * This,
+            _In_opt_  ID3D12Resource *pResource,
+            _In_opt_  const D3D12_RENDER_TARGET_VIEW_DESC *pDesc,
+            _In_  D3D12_CPU_DESCRIPTOR_HANDLE DestDescriptor);
+        
+        DECLSPEC_XFGVIRT(ID3D12Device, CreateDepthStencilView)
+        void ( STDMETHODCALLTYPE *CreateDepthStencilView )( 
+            ID3D12Device17 * This,
+            _In_opt_  ID3D12Resource *pResource,
+            _In_opt_  const D3D12_DEPTH_STENCIL_VIEW_DESC *pDesc,
+            _In_  D3D12_CPU_DESCRIPTOR_HANDLE DestDescriptor);
+        
+        DECLSPEC_XFGVIRT(ID3D12Device, CreateSampler)
+        void ( STDMETHODCALLTYPE *CreateSampler )( 
+            ID3D12Device17 * This,
+            _In_  const D3D12_SAMPLER_DESC *pDesc,
+            _In_  D3D12_CPU_DESCRIPTOR_HANDLE DestDescriptor);
+        
+        DECLSPEC_XFGVIRT(ID3D12Device, CopyDescriptors)
+        void ( STDMETHODCALLTYPE *CopyDescriptors )( 
+            ID3D12Device17 * This,
+            _In_  UINT NumDestDescriptorRanges,
+            _In_reads_(NumDestDescriptorRanges)  const D3D12_CPU_DESCRIPTOR_HANDLE *pDestDescriptorRangeStarts,
+            _In_reads_opt_(NumDestDescriptorRanges)  const UINT *pDestDescriptorRangeSizes,
+            _In_  UINT NumSrcDescriptorRanges,
+            _In_reads_(NumSrcDescriptorRanges)  const D3D12_CPU_DESCRIPTOR_HANDLE *pSrcDescriptorRangeStarts,
+            _In_reads_opt_(NumSrcDescriptorRanges)  const UINT *pSrcDescriptorRangeSizes,
+            _In_  D3D12_DESCRIPTOR_HEAP_TYPE DescriptorHeapsType);
+        
+        DECLSPEC_XFGVIRT(ID3D12Device, CopyDescriptorsSimple)
+        void ( STDMETHODCALLTYPE *CopyDescriptorsSimple )( 
+            ID3D12Device17 * This,
+            _In_  UINT NumDescriptors,
+            _In_  D3D12_CPU_DESCRIPTOR_HANDLE DestDescriptorRangeStart,
+            _In_  D3D12_CPU_DESCRIPTOR_HANDLE SrcDescriptorRangeStart,
+            _In_  D3D12_DESCRIPTOR_HEAP_TYPE DescriptorHeapsType);
+        
+        DECLSPEC_XFGVIRT(ID3D12Device, GetResourceAllocationInfo)
+#if !defined(_WIN32)
+        D3D12_RESOURCE_ALLOCATION_INFO ( STDMETHODCALLTYPE *GetResourceAllocationInfo )( 
+            ID3D12Device17 * This,
+            _In_  UINT visibleMask,
+            _In_  UINT numResourceDescs,
+            _In_reads_(numResourceDescs)  const D3D12_RESOURCE_DESC *pResourceDescs);
+        
+#else
+        D3D12_RESOURCE_ALLOCATION_INFO *( STDMETHODCALLTYPE *GetResourceAllocationInfo )( 
+            ID3D12Device17 * This,
+            D3D12_RESOURCE_ALLOCATION_INFO * RetVal,
+            _In_  UINT visibleMask,
+            _In_  UINT numResourceDescs,
+            _In_reads_(numResourceDescs)  const D3D12_RESOURCE_DESC *pResourceDescs);
+        
+#endif
+        
+        DECLSPEC_XFGVIRT(ID3D12Device, GetCustomHeapProperties)
+#if !defined(_WIN32)
+        D3D12_HEAP_PROPERTIES ( STDMETHODCALLTYPE *GetCustomHeapProperties )( 
+            ID3D12Device17 * This,
+            _In_  UINT nodeMask,
+            D3D12_HEAP_TYPE heapType);
+        
+#else
+        D3D12_HEAP_PROPERTIES *( STDMETHODCALLTYPE *GetCustomHeapProperties )( 
+            ID3D12Device17 * This,
+            D3D12_HEAP_PROPERTIES * RetVal,
+            _In_  UINT nodeMask,
+            D3D12_HEAP_TYPE heapType);
+        
+#endif
+        
+        DECLSPEC_XFGVIRT(ID3D12Device, CreateCommittedResource)
+        HRESULT ( STDMETHODCALLTYPE *CreateCommittedResource )( 
+            ID3D12Device17 * This,
+            _In_  const D3D12_HEAP_PROPERTIES *pHeapProperties,
+            D3D12_HEAP_FLAGS HeapFlags,
+            _In_  const D3D12_RESOURCE_DESC *pDesc,
+            D3D12_RESOURCE_STATES InitialResourceState,
+            _In_opt_  const D3D12_CLEAR_VALUE *pOptimizedClearValue,
+            REFIID riidResource,
+            _COM_Outptr_opt_  void **ppvResource);
+        
+        DECLSPEC_XFGVIRT(ID3D12Device, CreateHeap)
+        HRESULT ( STDMETHODCALLTYPE *CreateHeap )( 
+            ID3D12Device17 * This,
+            _In_  const D3D12_HEAP_DESC *pDesc,
+            REFIID riid,
+            _COM_Outptr_opt_  void **ppvHeap);
+        
+        DECLSPEC_XFGVIRT(ID3D12Device, CreatePlacedResource)
+        HRESULT ( STDMETHODCALLTYPE *CreatePlacedResource )( 
+            ID3D12Device17 * This,
+            _In_  ID3D12Heap *pHeap,
+            UINT64 HeapOffset,
+            _In_  const D3D12_RESOURCE_DESC *pDesc,
+            D3D12_RESOURCE_STATES InitialState,
+            _In_opt_  const D3D12_CLEAR_VALUE *pOptimizedClearValue,
+            REFIID riid,
+            _COM_Outptr_opt_  void **ppvResource);
+        
+        DECLSPEC_XFGVIRT(ID3D12Device, CreateReservedResource)
+        HRESULT ( STDMETHODCALLTYPE *CreateReservedResource )( 
+            ID3D12Device17 * This,
+            _In_  const D3D12_RESOURCE_DESC *pDesc,
+            D3D12_RESOURCE_STATES InitialState,
+            _In_opt_  const D3D12_CLEAR_VALUE *pOptimizedClearValue,
+            REFIID riid,
+            _COM_Outptr_opt_  void **ppvResource);
+        
+        DECLSPEC_XFGVIRT(ID3D12Device, CreateSharedHandle)
+        HRESULT ( STDMETHODCALLTYPE *CreateSharedHandle )( 
+            ID3D12Device17 * This,
+            _In_  ID3D12DeviceChild *pObject,
+            _In_opt_  const SECURITY_ATTRIBUTES *pAttributes,
+            DWORD Access,
+            _In_opt_  LPCWSTR Name,
+            _Out_  HANDLE *pHandle);
+        
+        DECLSPEC_XFGVIRT(ID3D12Device, OpenSharedHandle)
+        HRESULT ( STDMETHODCALLTYPE *OpenSharedHandle )( 
+            ID3D12Device17 * This,
+            _In_  HANDLE NTHandle,
+            REFIID riid,
+            _COM_Outptr_opt_  void **ppvObj);
+        
+        DECLSPEC_XFGVIRT(ID3D12Device, OpenSharedHandleByName)
+        HRESULT ( STDMETHODCALLTYPE *OpenSharedHandleByName )( 
+            ID3D12Device17 * This,
+            _In_  LPCWSTR Name,
+            DWORD Access,
+            /* [annotation][out] */ 
+            _Out_  HANDLE *pNTHandle);
+        
+        DECLSPEC_XFGVIRT(ID3D12Device, MakeResident)
+        HRESULT ( STDMETHODCALLTYPE *MakeResident )( 
+            ID3D12Device17 * This,
+            UINT NumObjects,
+            _In_reads_(NumObjects)  ID3D12Pageable *const *ppObjects);
+        
+        DECLSPEC_XFGVIRT(ID3D12Device, Evict)
+        HRESULT ( STDMETHODCALLTYPE *Evict )( 
+            ID3D12Device17 * This,
+            UINT NumObjects,
+            _In_reads_(NumObjects)  ID3D12Pageable *const *ppObjects);
+        
+        DECLSPEC_XFGVIRT(ID3D12Device, CreateFence)
+        HRESULT ( STDMETHODCALLTYPE *CreateFence )( 
+            ID3D12Device17 * This,
+            UINT64 InitialValue,
+            D3D12_FENCE_FLAGS Flags,
+            REFIID riid,
+            _COM_Outptr_  void **ppFence);
+        
+        DECLSPEC_XFGVIRT(ID3D12Device, GetDeviceRemovedReason)
+        HRESULT ( STDMETHODCALLTYPE *GetDeviceRemovedReason )( 
+            ID3D12Device17 * This);
+        
+        DECLSPEC_XFGVIRT(ID3D12Device, GetCopyableFootprints)
+        void ( STDMETHODCALLTYPE *GetCopyableFootprints )( 
+            ID3D12Device17 * This,
+            _In_  const D3D12_RESOURCE_DESC *pResourceDesc,
+            _In_range_(0,D3D12_REQ_SUBRESOURCES)  UINT FirstSubresource,
+            _In_range_(0,D3D12_REQ_SUBRESOURCES-FirstSubresource)  UINT NumSubresources,
+            UINT64 BaseOffset,
+            _Out_writes_opt_(NumSubresources)  D3D12_PLACED_SUBRESOURCE_FOOTPRINT *pLayouts,
+            _Out_writes_opt_(NumSubresources)  UINT *pNumRows,
+            _Out_writes_opt_(NumSubresources)  UINT64 *pRowSizeInBytes,
+            _Out_opt_  UINT64 *pTotalBytes);
+        
+        DECLSPEC_XFGVIRT(ID3D12Device, CreateQueryHeap)
+        HRESULT ( STDMETHODCALLTYPE *CreateQueryHeap )( 
+            ID3D12Device17 * This,
+            _In_  const D3D12_QUERY_HEAP_DESC *pDesc,
+            REFIID riid,
+            _COM_Outptr_opt_  void **ppvHeap);
+        
+        DECLSPEC_XFGVIRT(ID3D12Device, SetStablePowerState)
+        HRESULT ( STDMETHODCALLTYPE *SetStablePowerState )( 
+            ID3D12Device17 * This,
+            BOOL Enable);
+        
+        DECLSPEC_XFGVIRT(ID3D12Device, CreateCommandSignature)
+        HRESULT ( STDMETHODCALLTYPE *CreateCommandSignature )( 
+            ID3D12Device17 * This,
+            _In_  const D3D12_COMMAND_SIGNATURE_DESC *pDesc,
+            _In_opt_  ID3D12RootSignature *pRootSignature,
+            REFIID riid,
+            _COM_Outptr_opt_  void **ppvCommandSignature);
+        
+        DECLSPEC_XFGVIRT(ID3D12Device, GetResourceTiling)
+        void ( STDMETHODCALLTYPE *GetResourceTiling )( 
+            ID3D12Device17 * This,
+            _In_  ID3D12Resource *pTiledResource,
+            _Out_opt_  UINT *pNumTilesForEntireResource,
+            _Out_opt_  D3D12_PACKED_MIP_INFO *pPackedMipDesc,
+            _Out_opt_  D3D12_TILE_SHAPE *pStandardTileShapeForNonPackedMips,
+            _Inout_opt_  UINT *pNumSubresourceTilings,
+            _In_  UINT FirstSubresourceTilingToGet,
+            _Out_writes_(*pNumSubresourceTilings)  D3D12_SUBRESOURCE_TILING *pSubresourceTilingsForNonPackedMips);
+        
+        DECLSPEC_XFGVIRT(ID3D12Device, GetAdapterLuid)
+#if !defined(_WIN32)
+        LUID ( STDMETHODCALLTYPE *GetAdapterLuid )( 
+            ID3D12Device17 * This);
+        
+#else
+        LUID *( STDMETHODCALLTYPE *GetAdapterLuid )( 
+            ID3D12Device17 * This,
+            LUID * RetVal);
+        
+#endif
+        
+        DECLSPEC_XFGVIRT(ID3D12Device1, CreatePipelineLibrary)
+        HRESULT ( STDMETHODCALLTYPE *CreatePipelineLibrary )( 
+            ID3D12Device17 * This,
+            _In_reads_(BlobLength)  const void *pLibraryBlob,
+            SIZE_T BlobLength,
+            REFIID riid,
+            _COM_Outptr_  void **ppPipelineLibrary);
+        
+        DECLSPEC_XFGVIRT(ID3D12Device1, SetEventOnMultipleFenceCompletion)
+        HRESULT ( STDMETHODCALLTYPE *SetEventOnMultipleFenceCompletion )( 
+            ID3D12Device17 * This,
+            _In_reads_(NumFences)  ID3D12Fence *const *ppFences,
+            _In_reads_(NumFences)  const UINT64 *pFenceValues,
+            UINT NumFences,
+            D3D12_MULTIPLE_FENCE_WAIT_FLAGS Flags,
+            HANDLE hEvent);
+        
+        DECLSPEC_XFGVIRT(ID3D12Device1, SetResidencyPriority)
+        HRESULT ( STDMETHODCALLTYPE *SetResidencyPriority )( 
+            ID3D12Device17 * This,
+            UINT NumObjects,
+            _In_reads_(NumObjects)  ID3D12Pageable *const *ppObjects,
+            _In_reads_(NumObjects)  const D3D12_RESIDENCY_PRIORITY *pPriorities);
+        
+        DECLSPEC_XFGVIRT(ID3D12Device2, CreatePipelineState)
+        HRESULT ( STDMETHODCALLTYPE *CreatePipelineState )( 
+            ID3D12Device17 * This,
+            const D3D12_PIPELINE_STATE_STREAM_DESC *pDesc,
+            REFIID riid,
+            _COM_Outptr_  void **ppPipelineState);
+        
+        DECLSPEC_XFGVIRT(ID3D12Device3, OpenExistingHeapFromAddress)
+        HRESULT ( STDMETHODCALLTYPE *OpenExistingHeapFromAddress )( 
+            ID3D12Device17 * This,
+            _In_  const void *pAddress,
+            REFIID riid,
+            _COM_Outptr_  void **ppvHeap);
+        
+        DECLSPEC_XFGVIRT(ID3D12Device3, OpenExistingHeapFromFileMapping)
+        HRESULT ( STDMETHODCALLTYPE *OpenExistingHeapFromFileMapping )( 
+            ID3D12Device17 * This,
+            _In_  HANDLE hFileMapping,
+            REFIID riid,
+            _COM_Outptr_  void **ppvHeap);
+        
+        DECLSPEC_XFGVIRT(ID3D12Device3, EnqueueMakeResident)
+        HRESULT ( STDMETHODCALLTYPE *EnqueueMakeResident )( 
+            ID3D12Device17 * This,
+            D3D12_RESIDENCY_FLAGS Flags,
+            UINT NumObjects,
+            _In_reads_(NumObjects)  ID3D12Pageable *const *ppObjects,
+            _In_  ID3D12Fence *pFenceToSignal,
+            UINT64 FenceValueToSignal);
+        
+        DECLSPEC_XFGVIRT(ID3D12Device4, CreateCommandList1)
+        HRESULT ( STDMETHODCALLTYPE *CreateCommandList1 )( 
+            ID3D12Device17 * This,
+            _In_  UINT nodeMask,
+            _In_  D3D12_COMMAND_LIST_TYPE type,
+            _In_  D3D12_COMMAND_LIST_FLAGS flags,
+            REFIID riid,
+            _COM_Outptr_  void **ppCommandList);
+        
+        DECLSPEC_XFGVIRT(ID3D12Device4, CreateProtectedResourceSession)
+        HRESULT ( STDMETHODCALLTYPE *CreateProtectedResourceSession )( 
+            ID3D12Device17 * This,
+            _In_  const D3D12_PROTECTED_RESOURCE_SESSION_DESC *pDesc,
+            _In_  REFIID riid,
+            _COM_Outptr_  void **ppSession);
+        
+        DECLSPEC_XFGVIRT(ID3D12Device4, CreateCommittedResource1)
+        HRESULT ( STDMETHODCALLTYPE *CreateCommittedResource1 )( 
+            ID3D12Device17 * This,
+            _In_  const D3D12_HEAP_PROPERTIES *pHeapProperties,
+            D3D12_HEAP_FLAGS HeapFlags,
+            _In_  const D3D12_RESOURCE_DESC *pDesc,
+            D3D12_RESOURCE_STATES InitialResourceState,
+            _In_opt_  const D3D12_CLEAR_VALUE *pOptimizedClearValue,
+            _In_opt_  ID3D12ProtectedResourceSession *pProtectedSession,
+            REFIID riidResource,
+            _COM_Outptr_opt_  void **ppvResource);
+        
+        DECLSPEC_XFGVIRT(ID3D12Device4, CreateHeap1)
+        HRESULT ( STDMETHODCALLTYPE *CreateHeap1 )( 
+            ID3D12Device17 * This,
+            _In_  const D3D12_HEAP_DESC *pDesc,
+            _In_opt_  ID3D12ProtectedResourceSession *pProtectedSession,
+            REFIID riid,
+            _COM_Outptr_opt_  void **ppvHeap);
+        
+        DECLSPEC_XFGVIRT(ID3D12Device4, CreateReservedResource1)
+        HRESULT ( STDMETHODCALLTYPE *CreateReservedResource1 )( 
+            ID3D12Device17 * This,
+            _In_  const D3D12_RESOURCE_DESC *pDesc,
+            D3D12_RESOURCE_STATES InitialState,
+            _In_opt_  const D3D12_CLEAR_VALUE *pOptimizedClearValue,
+            _In_opt_  ID3D12ProtectedResourceSession *pProtectedSession,
+            REFIID riid,
+            _COM_Outptr_opt_  void **ppvResource);
+        
+        DECLSPEC_XFGVIRT(ID3D12Device4, GetResourceAllocationInfo1)
+#if !defined(_WIN32)
+        D3D12_RESOURCE_ALLOCATION_INFO ( STDMETHODCALLTYPE *GetResourceAllocationInfo1 )( 
+            ID3D12Device17 * This,
+            UINT visibleMask,
+            UINT numResourceDescs,
+            _In_reads_(numResourceDescs)  const D3D12_RESOURCE_DESC *pResourceDescs,
+            _Out_writes_opt_(numResourceDescs)  D3D12_RESOURCE_ALLOCATION_INFO1 *pResourceAllocationInfo1);
+        
+#else
+        D3D12_RESOURCE_ALLOCATION_INFO *( STDMETHODCALLTYPE *GetResourceAllocationInfo1 )( 
+            ID3D12Device17 * This,
+            D3D12_RESOURCE_ALLOCATION_INFO * RetVal,
+            UINT visibleMask,
+            UINT numResourceDescs,
+            _In_reads_(numResourceDescs)  const D3D12_RESOURCE_DESC *pResourceDescs,
+            _Out_writes_opt_(numResourceDescs)  D3D12_RESOURCE_ALLOCATION_INFO1 *pResourceAllocationInfo1);
+        
+#endif
+        
+        DECLSPEC_XFGVIRT(ID3D12Device5, CreateLifetimeTracker)
+        HRESULT ( STDMETHODCALLTYPE *CreateLifetimeTracker )( 
+            ID3D12Device17 * This,
+            _In_  ID3D12LifetimeOwner *pOwner,
+            REFIID riid,
+            _COM_Outptr_  void **ppvTracker);
+        
+        DECLSPEC_XFGVIRT(ID3D12Device5, RemoveDevice)
+        void ( STDMETHODCALLTYPE *RemoveDevice )( 
+            ID3D12Device17 * This);
+        
+        DECLSPEC_XFGVIRT(ID3D12Device5, EnumerateMetaCommands)
+        HRESULT ( STDMETHODCALLTYPE *EnumerateMetaCommands )( 
+            ID3D12Device17 * This,
+            _Inout_  UINT *pNumMetaCommands,
+            _Out_writes_opt_(*pNumMetaCommands)  D3D12_META_COMMAND_DESC *pDescs);
+        
+        DECLSPEC_XFGVIRT(ID3D12Device5, EnumerateMetaCommandParameters)
+        HRESULT ( STDMETHODCALLTYPE *EnumerateMetaCommandParameters )( 
+            ID3D12Device17 * This,
+            _In_  REFGUID CommandId,
+            _In_  D3D12_META_COMMAND_PARAMETER_STAGE Stage,
+            _Out_opt_  UINT *pTotalStructureSizeInBytes,
+            _Inout_  UINT *pParameterCount,
+            _Out_writes_opt_(*pParameterCount)  D3D12_META_COMMAND_PARAMETER_DESC *pParameterDescs);
+        
+        DECLSPEC_XFGVIRT(ID3D12Device5, CreateMetaCommand)
+        HRESULT ( STDMETHODCALLTYPE *CreateMetaCommand )( 
+            ID3D12Device17 * This,
+            _In_  REFGUID CommandId,
+            _In_  UINT NodeMask,
+            _In_reads_bytes_opt_(CreationParametersDataSizeInBytes)  const void *pCreationParametersData,
+            _In_  SIZE_T CreationParametersDataSizeInBytes,
+            REFIID riid,
+            _COM_Outptr_  void **ppMetaCommand);
+        
+        DECLSPEC_XFGVIRT(ID3D12Device5, CreateStateObject)
+        HRESULT ( STDMETHODCALLTYPE *CreateStateObject )( 
+            ID3D12Device17 * This,
+            const D3D12_STATE_OBJECT_DESC *pDesc,
+            REFIID riid,
+            _COM_Outptr_  void **ppStateObject);
+        
+        DECLSPEC_XFGVIRT(ID3D12Device5, GetRaytracingAccelerationStructurePrebuildInfo)
+        void ( STDMETHODCALLTYPE *GetRaytracingAccelerationStructurePrebuildInfo )( 
+            ID3D12Device17 * This,
+            _In_  const D3D12_BUILD_RAYTRACING_ACCELERATION_STRUCTURE_INPUTS *pDesc,
+            _Out_  D3D12_RAYTRACING_ACCELERATION_STRUCTURE_PREBUILD_INFO *pInfo);
+        
+        DECLSPEC_XFGVIRT(ID3D12Device5, CheckDriverMatchingIdentifier)
+        D3D12_DRIVER_MATCHING_IDENTIFIER_STATUS ( STDMETHODCALLTYPE *CheckDriverMatchingIdentifier )( 
+            ID3D12Device17 * This,
+            _In_  D3D12_SERIALIZED_DATA_TYPE SerializedDataType,
+            _In_  const D3D12_SERIALIZED_DATA_DRIVER_MATCHING_IDENTIFIER *pIdentifierToCheck);
+        
+        DECLSPEC_XFGVIRT(ID3D12Device6, SetBackgroundProcessingMode)
+        HRESULT ( STDMETHODCALLTYPE *SetBackgroundProcessingMode )( 
+            ID3D12Device17 * This,
+            D3D12_BACKGROUND_PROCESSING_MODE Mode,
+            D3D12_MEASUREMENTS_ACTION MeasurementsAction,
+            _In_opt_  HANDLE hEventToSignalUponCompletion,
+            _Out_opt_  BOOL *pbFurtherMeasurementsDesired);
+        
+        DECLSPEC_XFGVIRT(ID3D12Device7, AddToStateObject)
+        HRESULT ( STDMETHODCALLTYPE *AddToStateObject )( 
+            ID3D12Device17 * This,
+            const D3D12_STATE_OBJECT_DESC *pAddition,
+            ID3D12StateObject *pStateObjectToGrowFrom,
+            REFIID riid,
+            _COM_Outptr_  void **ppNewStateObject);
+        
+        DECLSPEC_XFGVIRT(ID3D12Device7, CreateProtectedResourceSession1)
+        HRESULT ( STDMETHODCALLTYPE *CreateProtectedResourceSession1 )( 
+            ID3D12Device17 * This,
+            _In_  const D3D12_PROTECTED_RESOURCE_SESSION_DESC1 *pDesc,
+            _In_  REFIID riid,
+            _COM_Outptr_  void **ppSession);
+        
+        DECLSPEC_XFGVIRT(ID3D12Device8, GetResourceAllocationInfo2)
+#if !defined(_WIN32)
+        D3D12_RESOURCE_ALLOCATION_INFO ( STDMETHODCALLTYPE *GetResourceAllocationInfo2 )( 
+            ID3D12Device17 * This,
+            UINT visibleMask,
+            UINT numResourceDescs,
+            _In_reads_(numResourceDescs)  const D3D12_RESOURCE_DESC1 *pResourceDescs,
+            _Out_writes_opt_(numResourceDescs)  D3D12_RESOURCE_ALLOCATION_INFO1 *pResourceAllocationInfo1);
+        
+#else
+        D3D12_RESOURCE_ALLOCATION_INFO *( STDMETHODCALLTYPE *GetResourceAllocationInfo2 )( 
+            ID3D12Device17 * This,
+            D3D12_RESOURCE_ALLOCATION_INFO * RetVal,
+            UINT visibleMask,
+            UINT numResourceDescs,
+            _In_reads_(numResourceDescs)  const D3D12_RESOURCE_DESC1 *pResourceDescs,
+            _Out_writes_opt_(numResourceDescs)  D3D12_RESOURCE_ALLOCATION_INFO1 *pResourceAllocationInfo1);
+        
+#endif
+        
+        DECLSPEC_XFGVIRT(ID3D12Device8, CreateCommittedResource2)
+        HRESULT ( STDMETHODCALLTYPE *CreateCommittedResource2 )( 
+            ID3D12Device17 * This,
+            _In_  const D3D12_HEAP_PROPERTIES *pHeapProperties,
+            D3D12_HEAP_FLAGS HeapFlags,
+            _In_  const D3D12_RESOURCE_DESC1 *pDesc,
+            D3D12_RESOURCE_STATES InitialResourceState,
+            _In_opt_  const D3D12_CLEAR_VALUE *pOptimizedClearValue,
+            _In_opt_  ID3D12ProtectedResourceSession *pProtectedSession,
+            REFIID riidResource,
+            _COM_Outptr_opt_  void **ppvResource);
+        
+        DECLSPEC_XFGVIRT(ID3D12Device8, CreatePlacedResource1)
+        HRESULT ( STDMETHODCALLTYPE *CreatePlacedResource1 )( 
+            ID3D12Device17 * This,
+            _In_  ID3D12Heap *pHeap,
+            UINT64 HeapOffset,
+            _In_  const D3D12_RESOURCE_DESC1 *pDesc,
+            D3D12_RESOURCE_STATES InitialState,
+            _In_opt_  const D3D12_CLEAR_VALUE *pOptimizedClearValue,
+            REFIID riid,
+            _COM_Outptr_opt_  void **ppvResource);
+        
+        DECLSPEC_XFGVIRT(ID3D12Device8, CreateSamplerFeedbackUnorderedAccessView)
+        void ( STDMETHODCALLTYPE *CreateSamplerFeedbackUnorderedAccessView )( 
+            ID3D12Device17 * This,
+            _In_opt_  ID3D12Resource *pTargetedResource,
+            _In_opt_  ID3D12Resource *pFeedbackResource,
+            _In_  D3D12_CPU_DESCRIPTOR_HANDLE DestDescriptor);
+        
+        DECLSPEC_XFGVIRT(ID3D12Device8, GetCopyableFootprints1)
+        void ( STDMETHODCALLTYPE *GetCopyableFootprints1 )( 
+            ID3D12Device17 * This,
+            _In_  const D3D12_RESOURCE_DESC1 *pResourceDesc,
+            _In_range_(0,D3D12_REQ_SUBRESOURCES)  UINT FirstSubresource,
+            _In_range_(0,D3D12_REQ_SUBRESOURCES-FirstSubresource)  UINT NumSubresources,
+            UINT64 BaseOffset,
+            _Out_writes_opt_(NumSubresources)  D3D12_PLACED_SUBRESOURCE_FOOTPRINT *pLayouts,
+            _Out_writes_opt_(NumSubresources)  UINT *pNumRows,
+            _Out_writes_opt_(NumSubresources)  UINT64 *pRowSizeInBytes,
+            _Out_opt_  UINT64 *pTotalBytes);
+        
+        DECLSPEC_XFGVIRT(ID3D12Device9, CreateShaderCacheSession)
+        HRESULT ( STDMETHODCALLTYPE *CreateShaderCacheSession )( 
+            ID3D12Device17 * This,
+            _In_  const D3D12_SHADER_CACHE_SESSION_DESC *pDesc,
+            REFIID riid,
+            _COM_Outptr_opt_  void **ppvSession);
+        
+        DECLSPEC_XFGVIRT(ID3D12Device9, ShaderCacheControl)
+        HRESULT ( STDMETHODCALLTYPE *ShaderCacheControl )( 
+            ID3D12Device17 * This,
+            D3D12_SHADER_CACHE_KIND_FLAGS Kinds,
+            D3D12_SHADER_CACHE_CONTROL_FLAGS Control);
+        
+        DECLSPEC_XFGVIRT(ID3D12Device9, CreateCommandQueue1)
+        HRESULT ( STDMETHODCALLTYPE *CreateCommandQueue1 )( 
+            ID3D12Device17 * This,
+            _In_  const D3D12_COMMAND_QUEUE_DESC *pDesc,
+            REFIID CreatorID,
+            REFIID riid,
+            _COM_Outptr_  void **ppCommandQueue);
+        
+        DECLSPEC_XFGVIRT(ID3D12Device10, CreateCommittedResource3)
+        HRESULT ( STDMETHODCALLTYPE *CreateCommittedResource3 )( 
+            ID3D12Device17 * This,
+            _In_  const D3D12_HEAP_PROPERTIES *pHeapProperties,
+            D3D12_HEAP_FLAGS HeapFlags,
+            _In_  const D3D12_RESOURCE_DESC1 *pDesc,
+            D3D12_BARRIER_LAYOUT InitialLayout,
+            _In_opt_  const D3D12_CLEAR_VALUE *pOptimizedClearValue,
+            _In_opt_  ID3D12ProtectedResourceSession *pProtectedSession,
+            UINT32 NumCastableFormats,
+            _In_opt_count_(NumCastableFormats)  const DXGI_FORMAT *pCastableFormats,
+            REFIID riidResource,
+            _COM_Outptr_opt_  void **ppvResource);
+        
+        DECLSPEC_XFGVIRT(ID3D12Device10, CreatePlacedResource2)
+        HRESULT ( STDMETHODCALLTYPE *CreatePlacedResource2 )( 
+            ID3D12Device17 * This,
+            _In_  ID3D12Heap *pHeap,
+            UINT64 HeapOffset,
+            _In_  const D3D12_RESOURCE_DESC1 *pDesc,
+            D3D12_BARRIER_LAYOUT InitialLayout,
+            _In_opt_  const D3D12_CLEAR_VALUE *pOptimizedClearValue,
+            UINT32 NumCastableFormats,
+            _In_opt_count_(NumCastableFormats)  const DXGI_FORMAT *pCastableFormats,
+            REFIID riid,
+            _COM_Outptr_opt_  void **ppvResource);
+        
+        DECLSPEC_XFGVIRT(ID3D12Device10, CreateReservedResource2)
+        HRESULT ( STDMETHODCALLTYPE *CreateReservedResource2 )( 
+            ID3D12Device17 * This,
+            _In_  const D3D12_RESOURCE_DESC *pDesc,
+            D3D12_BARRIER_LAYOUT InitialLayout,
+            _In_opt_  const D3D12_CLEAR_VALUE *pOptimizedClearValue,
+            _In_opt_  ID3D12ProtectedResourceSession *pProtectedSession,
+            UINT32 NumCastableFormats,
+            _In_opt_count_(NumCastableFormats)  const DXGI_FORMAT *pCastableFormats,
+            REFIID riid,
+            _COM_Outptr_opt_  void **ppvResource);
+        
+        DECLSPEC_XFGVIRT(ID3D12Device11, CreateSampler2)
+        void ( STDMETHODCALLTYPE *CreateSampler2 )( 
+            ID3D12Device17 * This,
+            _In_  const D3D12_SAMPLER_DESC2 *pDesc,
+            _In_  D3D12_CPU_DESCRIPTOR_HANDLE DestDescriptor);
+        
+        DECLSPEC_XFGVIRT(ID3D12Device12, GetResourceAllocationInfo3)
+#if !defined(_WIN32)
+        D3D12_RESOURCE_ALLOCATION_INFO ( STDMETHODCALLTYPE *GetResourceAllocationInfo3 )( 
+            ID3D12Device17 * This,
+            UINT visibleMask,
+            UINT numResourceDescs,
+            _In_reads_(numResourceDescs)  const D3D12_RESOURCE_DESC1 *pResourceDescs,
+            _In_opt_count_(numResourceDescs)  const UINT32 *pNumCastableFormats,
+            _In_opt_count_(numResourceDescs)  const DXGI_FORMAT *const *ppCastableFormats,
+            _Out_writes_opt_(numResourceDescs)  D3D12_RESOURCE_ALLOCATION_INFO1 *pResourceAllocationInfo1);
+        
+#else
+        D3D12_RESOURCE_ALLOCATION_INFO *( STDMETHODCALLTYPE *GetResourceAllocationInfo3 )( 
+            ID3D12Device17 * This,
+            D3D12_RESOURCE_ALLOCATION_INFO * RetVal,
+            UINT visibleMask,
+            UINT numResourceDescs,
+            _In_reads_(numResourceDescs)  const D3D12_RESOURCE_DESC1 *pResourceDescs,
+            _In_opt_count_(numResourceDescs)  const UINT32 *pNumCastableFormats,
+            _In_opt_count_(numResourceDescs)  const DXGI_FORMAT *const *ppCastableFormats,
+            _Out_writes_opt_(numResourceDescs)  D3D12_RESOURCE_ALLOCATION_INFO1 *pResourceAllocationInfo1);
+        
+#endif
+        
+        DECLSPEC_XFGVIRT(ID3D12Device13, OpenExistingHeapFromAddress1)
+        HRESULT ( STDMETHODCALLTYPE *OpenExistingHeapFromAddress1 )( 
+            ID3D12Device17 * This,
+            _In_  const void *pAddress,
+            SIZE_T size,
+            REFIID riid,
+            _COM_Outptr_  void **ppvHeap);
+        
+        DECLSPEC_XFGVIRT(ID3D12Device14, CreateRootSignatureFromSubobjectInLibrary)
+        HRESULT ( STDMETHODCALLTYPE *CreateRootSignatureFromSubobjectInLibrary )( 
+            ID3D12Device17 * This,
+            _In_  UINT nodeMask,
+            _In_reads_(blobLengthInBytes)  const void *pLibraryBlob,
+            _In_  SIZE_T blobLengthInBytes,
+            _In_opt_  LPCWSTR subobjectName,
+            REFIID riid,
+            _COM_Outptr_  void **ppvRootSignature);
+        
+        DECLSPEC_XFGVIRT(ID3D12Device15, RegisterTrimNotificationCallback)
+        HRESULT ( STDMETHODCALLTYPE *RegisterTrimNotificationCallback )( 
+            ID3D12Device17 * This,
+            _Inout_  D3D12_REGISTER_TRIM_NOTIFICATION *pData);
+        
+        DECLSPEC_XFGVIRT(ID3D12Device15, UnregisterTrimNotificationCallback)
+        HRESULT ( STDMETHODCALLTYPE *UnregisterTrimNotificationCallback )( 
+            ID3D12Device17 * This,
+            DWORD CallbackCookie);
+        
+        DECLSPEC_XFGVIRT(ID3D12Device15, TryCreateShaderResourceView)
+        HRESULT ( STDMETHODCALLTYPE *TryCreateShaderResourceView )( 
+            ID3D12Device17 * This,
+            _In_opt_  ID3D12Resource *pResource,
+            _In_opt_  const D3D12_SHADER_RESOURCE_VIEW_DESC *pDesc,
+            _In_  D3D12_CPU_DESCRIPTOR_HANDLE DestDescriptor);
+        
+        DECLSPEC_XFGVIRT(ID3D12Device15, TryCreateUnorderedAccessView)
+        HRESULT ( STDMETHODCALLTYPE *TryCreateUnorderedAccessView )( 
+            ID3D12Device17 * This,
+            _In_opt_  ID3D12Resource *pResource,
+            _In_opt_  ID3D12Resource *pCounterResource,
+            _In_opt_  const D3D12_UNORDERED_ACCESS_VIEW_DESC *pDesc,
+            _In_  D3D12_CPU_DESCRIPTOR_HANDLE DestDescriptor);
+        
+        DECLSPEC_XFGVIRT(ID3D12Device15, TryCreateConstantBufferView)
+        HRESULT ( STDMETHODCALLTYPE *TryCreateConstantBufferView )( 
+            ID3D12Device17 * This,
+            _In_opt_  const D3D12_CONSTANT_BUFFER_VIEW_DESC *pDesc,
+            _In_  D3D12_CPU_DESCRIPTOR_HANDLE DestDescriptor);
+        
+        DECLSPEC_XFGVIRT(ID3D12Device15, TryCreateSampler2)
+        HRESULT ( STDMETHODCALLTYPE *TryCreateSampler2 )( 
+            ID3D12Device17 * This,
+            _In_  const D3D12_SAMPLER_DESC2 *pDesc,
+            _In_  D3D12_CPU_DESCRIPTOR_HANDLE DestDescriptor);
+        
+        DECLSPEC_XFGVIRT(ID3D12Device15, TryCreateRenderTargetView)
+        HRESULT ( STDMETHODCALLTYPE *TryCreateRenderTargetView )( 
+            ID3D12Device17 * This,
+            _In_opt_  ID3D12Resource *pResource,
+            _In_opt_  const D3D12_RENDER_TARGET_VIEW_DESC *pDesc,
+            _In_  D3D12_CPU_DESCRIPTOR_HANDLE DestDescriptor);
+        
+        DECLSPEC_XFGVIRT(ID3D12Device15, TryCreateDepthStencilView)
+        HRESULT ( STDMETHODCALLTYPE *TryCreateDepthStencilView )( 
+            ID3D12Device17 * This,
+            _In_opt_  ID3D12Resource *pResource,
+            _In_opt_  const D3D12_DEPTH_STENCIL_VIEW_DESC *pDesc,
+            _In_  D3D12_CPU_DESCRIPTOR_HANDLE DestDescriptor);
+        
+        DECLSPEC_XFGVIRT(ID3D12Device15, TryCreateSamplerFeedbackUnorderedAccessView)
+        HRESULT ( STDMETHODCALLTYPE *TryCreateSamplerFeedbackUnorderedAccessView )( 
+            ID3D12Device17 * This,
+            _In_opt_  ID3D12Resource *pTargetedResource,
+            _In_opt_  ID3D12Resource *pFeedbackResource,
+            _In_  D3D12_CPU_DESCRIPTOR_HANDLE DestDescriptor);
+        
+        DECLSPEC_XFGVIRT(ID3D12Device15, CreateQueryHeap1)
+        HRESULT ( STDMETHODCALLTYPE *CreateQueryHeap1 )( 
+            ID3D12Device17 * This,
+            _In_  const D3D12_QUERY_HEAP_DESC *pDesc,
+            _In_  D3D12_QUERY_HEAP_FLAGS Flags,
+            _In_  REFIID riid,
+            _COM_Outptr_  void **ppvHeap);
+        
+        DECLSPEC_XFGVIRT(ID3D12Device15, ResolveQueryData)
+        HRESULT ( STDMETHODCALLTYPE *ResolveQueryData )( 
+            ID3D12Device17 * This,
+            _In_  ID3D12QueryHeap *pQueryHeap,
+            _In_  D3D12_QUERY_TYPE Type,
+            _In_  UINT StartIndex,
+            _In_  UINT NumQueries,
+            _Inout_  void *pResolvedQueryData);
+        
+        DECLSPEC_XFGVIRT(ID3D12Device16, GetTextureLayoutCount)
+        HRESULT ( STDMETHODCALLTYPE *GetTextureLayoutCount )( 
+            ID3D12Device17 * This,
+            _In_  const D3D12_TEXTURE_LAYOUT_FILTER *pFilter,
+            _Out_  UINT *pNumGuids);
+        
+        DECLSPEC_XFGVIRT(ID3D12Device16, GetTextureLayouts)
+        HRESULT ( STDMETHODCALLTYPE *GetTextureLayouts )( 
+            ID3D12Device17 * This,
+            _In_  const D3D12_TEXTURE_LAYOUT_FILTER *pFilter,
+            _In_  UINT NumGuids,
+            _Out_writes_(NumGuids)  GUID *pGuids);
+        
+        DECLSPEC_XFGVIRT(ID3D12Device16, CreateCommittedResource4)
+        HRESULT ( STDMETHODCALLTYPE *CreateCommittedResource4 )( 
+            ID3D12Device17 * This,
+            _In_  const D3D12_HEAP_PROPERTIES *pHeapProperties,
+            D3D12_HEAP_FLAGS HeapFlags,
+            _In_  const D3D12_RESOURCE_DESC2 *pResourceDesc,
+            D3D12_BARRIER_LAYOUT InitialLayout,
+            _In_opt_  const D3D12_CLEAR_VALUE *pOptimizedClearValue,
+            _In_opt_  ID3D12ProtectedResourceSession *pProtectedSession,
+            UINT32 NumCastableFormats,
+            _In_opt_count_(NumCastableFormats)  const DXGI_FORMAT *pCastableFormats,
+            REFIID riidResource,
+            _COM_Outptr_opt_  void **ppvResource);
+        
+        DECLSPEC_XFGVIRT(ID3D12Device16, CreatePlacedResource3)
+        HRESULT ( STDMETHODCALLTYPE *CreatePlacedResource3 )( 
+            ID3D12Device17 * This,
+            _In_  ID3D12Heap *pHeap,
+            UINT64 HeapOffset,
+            _In_  const D3D12_RESOURCE_DESC2 *pResourceDesc,
+            D3D12_BARRIER_LAYOUT InitialLayout,
+            _In_opt_  const D3D12_CLEAR_VALUE *pOptimizedClearValue,
+            UINT32 NumCastableFormats,
+            _In_opt_count_(NumCastableFormats)  const DXGI_FORMAT *pCastableFormats,
+            REFIID riid,
+            _COM_Outptr_opt_  void **ppvResource);
+        
+        DECLSPEC_XFGVIRT(ID3D12Device16, GetResourceAllocationInfo4)
+#if !defined(_WIN32)
+        D3D12_RESOURCE_ALLOCATION_INFO ( STDMETHODCALLTYPE *GetResourceAllocationInfo4 )( 
+            ID3D12Device17 * This,
+            UINT visibleMask,
+            UINT numResourceDescs,
+            _In_reads_(numResourceDescs)  const D3D12_RESOURCE_DESC2 *pResourceDescs,
+            _In_opt_count_(numResourceDescs)  const UINT32 *pNumCastableFormats,
+            _In_opt_count_(numResourceDescs)  const DXGI_FORMAT *const *ppCastableFormats,
+            _Out_writes_opt_(numResourceDescs)  D3D12_RESOURCE_ALLOCATION_INFO1 *pResourceAllocationInfo1);
+        
+#else
+        D3D12_RESOURCE_ALLOCATION_INFO *( STDMETHODCALLTYPE *GetResourceAllocationInfo4 )( 
+            ID3D12Device17 * This,
+            D3D12_RESOURCE_ALLOCATION_INFO * RetVal,
+            UINT visibleMask,
+            UINT numResourceDescs,
+            _In_reads_(numResourceDescs)  const D3D12_RESOURCE_DESC2 *pResourceDescs,
+            _In_opt_count_(numResourceDescs)  const UINT32 *pNumCastableFormats,
+            _In_opt_count_(numResourceDescs)  const DXGI_FORMAT *const *ppCastableFormats,
+            _Out_writes_opt_(numResourceDescs)  D3D12_RESOURCE_ALLOCATION_INFO1 *pResourceAllocationInfo1);
+        
+#endif
+        
+        DECLSPEC_XFGVIRT(ID3D12Device16, GetCopyableFootprints2)
+        void ( STDMETHODCALLTYPE *GetCopyableFootprints2 )( 
+            ID3D12Device17 * This,
+            _In_  const D3D12_RESOURCE_DESC2 *__MIDL__ID3D12Device160000,
+            _In_range_(0, D3D12_REQ_SUBRESOURCES)  UINT FirstSubresource,
+            _In_range_(0, D3D12_REQ_SUBRESOURCES - FirstSubresource)  UINT NumSubresources,
+            UINT64 BaseOffset,
+            _Out_writes_opt_(NumSubresources)  D3D12_PLACED_SUBRESOURCE_FOOTPRINT *__MIDL__ID3D12Device160001,
+            _Out_writes_opt_(NumSubresources)  UINT *pNumRows,
+            _Out_writes_opt_(NumSubresources)  UINT64 *pRowSizeInBytes,
+            _Out_opt_  UINT64 *pTotalBytes);
+        
+        DECLSPEC_XFGVIRT(ID3D12Device16, GetRowMajorTextureLayoutInfo)
+        HRESULT ( STDMETHODCALLTYPE *GetRowMajorTextureLayoutInfo )( 
+            ID3D12Device17 * This,
+            _In_  const D3D12_RESOURCE_DESC2 *pResourceDesc,
+            _In_range_(0, D3D12_REQ_SUBRESOURCES)  UINT FirstSubresource,
+            _In_range_(0, D3D12_REQ_SUBRESOURCES - FirstSubresource)  UINT NumSubresources,
+            _Out_writes_opt_(NumSubresources)  D3D12_ROW_MAJOR_TEXTURE_LAYOUT_INFO *pLayoutInfo);
+        
+        DECLSPEC_XFGVIRT(ID3D12Device16, CreateShaderCacheSession1)
+        HRESULT ( STDMETHODCALLTYPE *CreateShaderCacheSession1 )( 
+            ID3D12Device17 * This,
+            _In_  const D3D12_SHADER_CACHE_SESSION_DESC1 *pDesc,
+            REFIID riid,
+            _COM_Outptr_opt_  void **ppvSession);
+        
+        DECLSPEC_XFGVIRT(ID3D12Device16, DeleteShaderCache)
+        HRESULT ( STDMETHODCALLTYPE *DeleteShaderCache )( 
+            ID3D12Device17 * This,
+            _In_  const D3D12_SHADER_CACHE_SESSION_DESC1 *pDesc);
+        
+        DECLSPEC_XFGVIRT(ID3D12Device16, CheckFeatureSupport1)
+        HRESULT ( STDMETHODCALLTYPE *CheckFeatureSupport1 )( 
+            ID3D12Device17 * This,
+            D3D12_FEATURE Feature,
+            _Inout_updates_bytes_(FeatureSupportDataSize)  void *pFeatureSupportData,
+            UINT FeatureSupportDataSize,
+            UINT SDKVersion);
+        
+        DECLSPEC_XFGVIRT(ID3D12Device17, GetLinearAlgebraMatrixConversionDestinationInfo)
+        void ( STDMETHODCALLTYPE *GetLinearAlgebraMatrixConversionDestinationInfo )( 
+            ID3D12Device17 * This,
+            _Inout_  D3D12_LINEAR_ALGEBRA_MATRIX_CONVERSION_DEST_INFO *pDesc);
+        
+        DECLSPEC_XFGVIRT(ID3D12Device17, SetDefaultPrecompiledShaderCacheSession)
+        HRESULT ( STDMETHODCALLTYPE *SetDefaultPrecompiledShaderCacheSession )( 
+            ID3D12Device17 * This,
+            _In_opt_  ID3D12ShaderCacheSession1 *pSession,
+            D3D12_SHADER_CACHE_SESSION_SUBOBJECT_FLAGS Flags);
+        
+        END_INTERFACE
+    } ID3D12Device17Vtbl;
+
+    interface ID3D12Device17
+    {
+        CONST_VTBL struct ID3D12Device17Vtbl *lpVtbl;
+    };
+
+    
+
+#ifdef COBJMACROS
+
+
+#define ID3D12Device17_QueryInterface(This,riid,ppvObject)	\
+    ( (This)->lpVtbl -> QueryInterface(This,riid,ppvObject) ) 
+
+#define ID3D12Device17_AddRef(This)	\
+    ( (This)->lpVtbl -> AddRef(This) ) 
+
+#define ID3D12Device17_Release(This)	\
+    ( (This)->lpVtbl -> Release(This) ) 
+
+
+#define ID3D12Device17_GetPrivateData(This,guid,pDataSize,pData)	\
+    ( (This)->lpVtbl -> GetPrivateData(This,guid,pDataSize,pData) ) 
+
+#define ID3D12Device17_SetPrivateData(This,guid,DataSize,pData)	\
+    ( (This)->lpVtbl -> SetPrivateData(This,guid,DataSize,pData) ) 
+
+#define ID3D12Device17_SetPrivateDataInterface(This,guid,pData)	\
+    ( (This)->lpVtbl -> SetPrivateDataInterface(This,guid,pData) ) 
+
+#define ID3D12Device17_SetName(This,Name)	\
+    ( (This)->lpVtbl -> SetName(This,Name) ) 
+
+
+#define ID3D12Device17_GetNodeCount(This)	\
+    ( (This)->lpVtbl -> GetNodeCount(This) ) 
+
+#define ID3D12Device17_CreateCommandQueue(This,pDesc,riid,ppCommandQueue)	\
+    ( (This)->lpVtbl -> CreateCommandQueue(This,pDesc,riid,ppCommandQueue) ) 
+
+#define ID3D12Device17_CreateCommandAllocator(This,type,riid,ppCommandAllocator)	\
+    ( (This)->lpVtbl -> CreateCommandAllocator(This,type,riid,ppCommandAllocator) ) 
+
+#define ID3D12Device17_CreateGraphicsPipelineState(This,pDesc,riid,ppPipelineState)	\
+    ( (This)->lpVtbl -> CreateGraphicsPipelineState(This,pDesc,riid,ppPipelineState) ) 
+
+#define ID3D12Device17_CreateComputePipelineState(This,pDesc,riid,ppPipelineState)	\
+    ( (This)->lpVtbl -> CreateComputePipelineState(This,pDesc,riid,ppPipelineState) ) 
+
+#define ID3D12Device17_CreateCommandList(This,nodeMask,type,pCommandAllocator,pInitialState,riid,ppCommandList)	\
+    ( (This)->lpVtbl -> CreateCommandList(This,nodeMask,type,pCommandAllocator,pInitialState,riid,ppCommandList) ) 
+
+#define ID3D12Device17_CheckFeatureSupport(This,Feature,pFeatureSupportData,FeatureSupportDataSize)	\
+    ( (This)->lpVtbl -> CheckFeatureSupport(This,Feature,pFeatureSupportData,FeatureSupportDataSize) ) 
+
+#define ID3D12Device17_CreateDescriptorHeap(This,pDescriptorHeapDesc,riid,ppvHeap)	\
+    ( (This)->lpVtbl -> CreateDescriptorHeap(This,pDescriptorHeapDesc,riid,ppvHeap) ) 
+
+#define ID3D12Device17_GetDescriptorHandleIncrementSize(This,DescriptorHeapType)	\
+    ( (This)->lpVtbl -> GetDescriptorHandleIncrementSize(This,DescriptorHeapType) ) 
+
+#define ID3D12Device17_CreateRootSignature(This,nodeMask,pBlobWithRootSignature,blobLengthInBytes,riid,ppvRootSignature)	\
+    ( (This)->lpVtbl -> CreateRootSignature(This,nodeMask,pBlobWithRootSignature,blobLengthInBytes,riid,ppvRootSignature) ) 
+
+#define ID3D12Device17_CreateConstantBufferView(This,pDesc,DestDescriptor)	\
+    ( (This)->lpVtbl -> CreateConstantBufferView(This,pDesc,DestDescriptor) ) 
+
+#define ID3D12Device17_CreateShaderResourceView(This,pResource,pDesc,DestDescriptor)	\
+    ( (This)->lpVtbl -> CreateShaderResourceView(This,pResource,pDesc,DestDescriptor) ) 
+
+#define ID3D12Device17_CreateUnorderedAccessView(This,pResource,pCounterResource,pDesc,DestDescriptor)	\
+    ( (This)->lpVtbl -> CreateUnorderedAccessView(This,pResource,pCounterResource,pDesc,DestDescriptor) ) 
+
+#define ID3D12Device17_CreateRenderTargetView(This,pResource,pDesc,DestDescriptor)	\
+    ( (This)->lpVtbl -> CreateRenderTargetView(This,pResource,pDesc,DestDescriptor) ) 
+
+#define ID3D12Device17_CreateDepthStencilView(This,pResource,pDesc,DestDescriptor)	\
+    ( (This)->lpVtbl -> CreateDepthStencilView(This,pResource,pDesc,DestDescriptor) ) 
+
+#define ID3D12Device17_CreateSampler(This,pDesc,DestDescriptor)	\
+    ( (This)->lpVtbl -> CreateSampler(This,pDesc,DestDescriptor) ) 
+
+#define ID3D12Device17_CopyDescriptors(This,NumDestDescriptorRanges,pDestDescriptorRangeStarts,pDestDescriptorRangeSizes,NumSrcDescriptorRanges,pSrcDescriptorRangeStarts,pSrcDescriptorRangeSizes,DescriptorHeapsType)	\
+    ( (This)->lpVtbl -> CopyDescriptors(This,NumDestDescriptorRanges,pDestDescriptorRangeStarts,pDestDescriptorRangeSizes,NumSrcDescriptorRanges,pSrcDescriptorRangeStarts,pSrcDescriptorRangeSizes,DescriptorHeapsType) ) 
+
+#define ID3D12Device17_CopyDescriptorsSimple(This,NumDescriptors,DestDescriptorRangeStart,SrcDescriptorRangeStart,DescriptorHeapsType)	\
+    ( (This)->lpVtbl -> CopyDescriptorsSimple(This,NumDescriptors,DestDescriptorRangeStart,SrcDescriptorRangeStart,DescriptorHeapsType) ) 
+#if !defined(_WIN32)
+
+#define ID3D12Device17_GetResourceAllocationInfo(This,visibleMask,numResourceDescs,pResourceDescs)	\
+    ( (This)->lpVtbl -> GetResourceAllocationInfo(This,visibleMask,numResourceDescs,pResourceDescs) ) 
+#else
+#define ID3D12Device17_GetResourceAllocationInfo(This,RetVal,visibleMask,numResourceDescs,pResourceDescs)	\
+    ( (This)->lpVtbl -> GetResourceAllocationInfo(This,RetVal,visibleMask,numResourceDescs,pResourceDescs) ) 
+#endif
+#if !defined(_WIN32)
+
+#define ID3D12Device17_GetCustomHeapProperties(This,nodeMask,heapType)	\
+    ( (This)->lpVtbl -> GetCustomHeapProperties(This,nodeMask,heapType) ) 
+#else
+#define ID3D12Device17_GetCustomHeapProperties(This,RetVal,nodeMask,heapType)	\
+    ( (This)->lpVtbl -> GetCustomHeapProperties(This,RetVal,nodeMask,heapType) ) 
+#endif
+
+#define ID3D12Device17_CreateCommittedResource(This,pHeapProperties,HeapFlags,pDesc,InitialResourceState,pOptimizedClearValue,riidResource,ppvResource)	\
+    ( (This)->lpVtbl -> CreateCommittedResource(This,pHeapProperties,HeapFlags,pDesc,InitialResourceState,pOptimizedClearValue,riidResource,ppvResource) ) 
+
+#define ID3D12Device17_CreateHeap(This,pDesc,riid,ppvHeap)	\
+    ( (This)->lpVtbl -> CreateHeap(This,pDesc,riid,ppvHeap) ) 
+
+#define ID3D12Device17_CreatePlacedResource(This,pHeap,HeapOffset,pDesc,InitialState,pOptimizedClearValue,riid,ppvResource)	\
+    ( (This)->lpVtbl -> CreatePlacedResource(This,pHeap,HeapOffset,pDesc,InitialState,pOptimizedClearValue,riid,ppvResource) ) 
+
+#define ID3D12Device17_CreateReservedResource(This,pDesc,InitialState,pOptimizedClearValue,riid,ppvResource)	\
+    ( (This)->lpVtbl -> CreateReservedResource(This,pDesc,InitialState,pOptimizedClearValue,riid,ppvResource) ) 
+
+#define ID3D12Device17_CreateSharedHandle(This,pObject,pAttributes,Access,Name,pHandle)	\
+    ( (This)->lpVtbl -> CreateSharedHandle(This,pObject,pAttributes,Access,Name,pHandle) ) 
+
+#define ID3D12Device17_OpenSharedHandle(This,NTHandle,riid,ppvObj)	\
+    ( (This)->lpVtbl -> OpenSharedHandle(This,NTHandle,riid,ppvObj) ) 
+
+#define ID3D12Device17_OpenSharedHandleByName(This,Name,Access,pNTHandle)	\
+    ( (This)->lpVtbl -> OpenSharedHandleByName(This,Name,Access,pNTHandle) ) 
+
+#define ID3D12Device17_MakeResident(This,NumObjects,ppObjects)	\
+    ( (This)->lpVtbl -> MakeResident(This,NumObjects,ppObjects) ) 
+
+#define ID3D12Device17_Evict(This,NumObjects,ppObjects)	\
+    ( (This)->lpVtbl -> Evict(This,NumObjects,ppObjects) ) 
+
+#define ID3D12Device17_CreateFence(This,InitialValue,Flags,riid,ppFence)	\
+    ( (This)->lpVtbl -> CreateFence(This,InitialValue,Flags,riid,ppFence) ) 
+
+#define ID3D12Device17_GetDeviceRemovedReason(This)	\
+    ( (This)->lpVtbl -> GetDeviceRemovedReason(This) ) 
+
+#define ID3D12Device17_GetCopyableFootprints(This,pResourceDesc,FirstSubresource,NumSubresources,BaseOffset,pLayouts,pNumRows,pRowSizeInBytes,pTotalBytes)	\
+    ( (This)->lpVtbl -> GetCopyableFootprints(This,pResourceDesc,FirstSubresource,NumSubresources,BaseOffset,pLayouts,pNumRows,pRowSizeInBytes,pTotalBytes) ) 
+
+#define ID3D12Device17_CreateQueryHeap(This,pDesc,riid,ppvHeap)	\
+    ( (This)->lpVtbl -> CreateQueryHeap(This,pDesc,riid,ppvHeap) ) 
+
+#define ID3D12Device17_SetStablePowerState(This,Enable)	\
+    ( (This)->lpVtbl -> SetStablePowerState(This,Enable) ) 
+
+#define ID3D12Device17_CreateCommandSignature(This,pDesc,pRootSignature,riid,ppvCommandSignature)	\
+    ( (This)->lpVtbl -> CreateCommandSignature(This,pDesc,pRootSignature,riid,ppvCommandSignature) ) 
+
+#define ID3D12Device17_GetResourceTiling(This,pTiledResource,pNumTilesForEntireResource,pPackedMipDesc,pStandardTileShapeForNonPackedMips,pNumSubresourceTilings,FirstSubresourceTilingToGet,pSubresourceTilingsForNonPackedMips)	\
+    ( (This)->lpVtbl -> GetResourceTiling(This,pTiledResource,pNumTilesForEntireResource,pPackedMipDesc,pStandardTileShapeForNonPackedMips,pNumSubresourceTilings,FirstSubresourceTilingToGet,pSubresourceTilingsForNonPackedMips) ) 
+#if !defined(_WIN32)
+
+#define ID3D12Device17_GetAdapterLuid(This)	\
+    ( (This)->lpVtbl -> GetAdapterLuid(This) ) 
+#else
+#define ID3D12Device17_GetAdapterLuid(This,RetVal)	\
+    ( (This)->lpVtbl -> GetAdapterLuid(This,RetVal) ) 
+#endif
+
+
+#define ID3D12Device17_CreatePipelineLibrary(This,pLibraryBlob,BlobLength,riid,ppPipelineLibrary)	\
+    ( (This)->lpVtbl -> CreatePipelineLibrary(This,pLibraryBlob,BlobLength,riid,ppPipelineLibrary) ) 
+
+#define ID3D12Device17_SetEventOnMultipleFenceCompletion(This,ppFences,pFenceValues,NumFences,Flags,hEvent)	\
+    ( (This)->lpVtbl -> SetEventOnMultipleFenceCompletion(This,ppFences,pFenceValues,NumFences,Flags,hEvent) ) 
+
+#define ID3D12Device17_SetResidencyPriority(This,NumObjects,ppObjects,pPriorities)	\
+    ( (This)->lpVtbl -> SetResidencyPriority(This,NumObjects,ppObjects,pPriorities) ) 
+
+
+#define ID3D12Device17_CreatePipelineState(This,pDesc,riid,ppPipelineState)	\
+    ( (This)->lpVtbl -> CreatePipelineState(This,pDesc,riid,ppPipelineState) ) 
+
+
+#define ID3D12Device17_OpenExistingHeapFromAddress(This,pAddress,riid,ppvHeap)	\
+    ( (This)->lpVtbl -> OpenExistingHeapFromAddress(This,pAddress,riid,ppvHeap) ) 
+
+#define ID3D12Device17_OpenExistingHeapFromFileMapping(This,hFileMapping,riid,ppvHeap)	\
+    ( (This)->lpVtbl -> OpenExistingHeapFromFileMapping(This,hFileMapping,riid,ppvHeap) ) 
+
+#define ID3D12Device17_EnqueueMakeResident(This,Flags,NumObjects,ppObjects,pFenceToSignal,FenceValueToSignal)	\
+    ( (This)->lpVtbl -> EnqueueMakeResident(This,Flags,NumObjects,ppObjects,pFenceToSignal,FenceValueToSignal) ) 
+
+
+#define ID3D12Device17_CreateCommandList1(This,nodeMask,type,flags,riid,ppCommandList)	\
+    ( (This)->lpVtbl -> CreateCommandList1(This,nodeMask,type,flags,riid,ppCommandList) ) 
+
+#define ID3D12Device17_CreateProtectedResourceSession(This,pDesc,riid,ppSession)	\
+    ( (This)->lpVtbl -> CreateProtectedResourceSession(This,pDesc,riid,ppSession) ) 
+
+#define ID3D12Device17_CreateCommittedResource1(This,pHeapProperties,HeapFlags,pDesc,InitialResourceState,pOptimizedClearValue,pProtectedSession,riidResource,ppvResource)	\
+    ( (This)->lpVtbl -> CreateCommittedResource1(This,pHeapProperties,HeapFlags,pDesc,InitialResourceState,pOptimizedClearValue,pProtectedSession,riidResource,ppvResource) ) 
+
+#define ID3D12Device17_CreateHeap1(This,pDesc,pProtectedSession,riid,ppvHeap)	\
+    ( (This)->lpVtbl -> CreateHeap1(This,pDesc,pProtectedSession,riid,ppvHeap) ) 
+
+#define ID3D12Device17_CreateReservedResource1(This,pDesc,InitialState,pOptimizedClearValue,pProtectedSession,riid,ppvResource)	\
+    ( (This)->lpVtbl -> CreateReservedResource1(This,pDesc,InitialState,pOptimizedClearValue,pProtectedSession,riid,ppvResource) ) 
+#if !defined(_WIN32)
+
+#define ID3D12Device17_GetResourceAllocationInfo1(This,visibleMask,numResourceDescs,pResourceDescs,pResourceAllocationInfo1)	\
+    ( (This)->lpVtbl -> GetResourceAllocationInfo1(This,visibleMask,numResourceDescs,pResourceDescs,pResourceAllocationInfo1) ) 
+#else
+#define ID3D12Device17_GetResourceAllocationInfo1(This,RetVal,visibleMask,numResourceDescs,pResourceDescs,pResourceAllocationInfo1)	\
+    ( (This)->lpVtbl -> GetResourceAllocationInfo1(This,RetVal,visibleMask,numResourceDescs,pResourceDescs,pResourceAllocationInfo1) ) 
+#endif
+
+
+#define ID3D12Device17_CreateLifetimeTracker(This,pOwner,riid,ppvTracker)	\
+    ( (This)->lpVtbl -> CreateLifetimeTracker(This,pOwner,riid,ppvTracker) ) 
+
+#define ID3D12Device17_RemoveDevice(This)	\
+    ( (This)->lpVtbl -> RemoveDevice(This) ) 
+
+#define ID3D12Device17_EnumerateMetaCommands(This,pNumMetaCommands,pDescs)	\
+    ( (This)->lpVtbl -> EnumerateMetaCommands(This,pNumMetaCommands,pDescs) ) 
+
+#define ID3D12Device17_EnumerateMetaCommandParameters(This,CommandId,Stage,pTotalStructureSizeInBytes,pParameterCount,pParameterDescs)	\
+    ( (This)->lpVtbl -> EnumerateMetaCommandParameters(This,CommandId,Stage,pTotalStructureSizeInBytes,pParameterCount,pParameterDescs) ) 
+
+#define ID3D12Device17_CreateMetaCommand(This,CommandId,NodeMask,pCreationParametersData,CreationParametersDataSizeInBytes,riid,ppMetaCommand)	\
+    ( (This)->lpVtbl -> CreateMetaCommand(This,CommandId,NodeMask,pCreationParametersData,CreationParametersDataSizeInBytes,riid,ppMetaCommand) ) 
+
+#define ID3D12Device17_CreateStateObject(This,pDesc,riid,ppStateObject)	\
+    ( (This)->lpVtbl -> CreateStateObject(This,pDesc,riid,ppStateObject) ) 
+
+#define ID3D12Device17_GetRaytracingAccelerationStructurePrebuildInfo(This,pDesc,pInfo)	\
+    ( (This)->lpVtbl -> GetRaytracingAccelerationStructurePrebuildInfo(This,pDesc,pInfo) ) 
+
+#define ID3D12Device17_CheckDriverMatchingIdentifier(This,SerializedDataType,pIdentifierToCheck)	\
+    ( (This)->lpVtbl -> CheckDriverMatchingIdentifier(This,SerializedDataType,pIdentifierToCheck) ) 
+
+
+#define ID3D12Device17_SetBackgroundProcessingMode(This,Mode,MeasurementsAction,hEventToSignalUponCompletion,pbFurtherMeasurementsDesired)	\
+    ( (This)->lpVtbl -> SetBackgroundProcessingMode(This,Mode,MeasurementsAction,hEventToSignalUponCompletion,pbFurtherMeasurementsDesired) ) 
+
+
+#define ID3D12Device17_AddToStateObject(This,pAddition,pStateObjectToGrowFrom,riid,ppNewStateObject)	\
+    ( (This)->lpVtbl -> AddToStateObject(This,pAddition,pStateObjectToGrowFrom,riid,ppNewStateObject) ) 
+
+#define ID3D12Device17_CreateProtectedResourceSession1(This,pDesc,riid,ppSession)	\
+    ( (This)->lpVtbl -> CreateProtectedResourceSession1(This,pDesc,riid,ppSession) ) 
+
+#if !defined(_WIN32)
+
+#define ID3D12Device17_GetResourceAllocationInfo2(This,visibleMask,numResourceDescs,pResourceDescs,pResourceAllocationInfo1)	\
+    ( (This)->lpVtbl -> GetResourceAllocationInfo2(This,visibleMask,numResourceDescs,pResourceDescs,pResourceAllocationInfo1) ) 
+#else
+#define ID3D12Device17_GetResourceAllocationInfo2(This,RetVal,visibleMask,numResourceDescs,pResourceDescs,pResourceAllocationInfo1)	\
+    ( (This)->lpVtbl -> GetResourceAllocationInfo2(This,RetVal,visibleMask,numResourceDescs,pResourceDescs,pResourceAllocationInfo1) ) 
+#endif
+
+#define ID3D12Device17_CreateCommittedResource2(This,pHeapProperties,HeapFlags,pDesc,InitialResourceState,pOptimizedClearValue,pProtectedSession,riidResource,ppvResource)	\
+    ( (This)->lpVtbl -> CreateCommittedResource2(This,pHeapProperties,HeapFlags,pDesc,InitialResourceState,pOptimizedClearValue,pProtectedSession,riidResource,ppvResource) ) 
+
+#define ID3D12Device17_CreatePlacedResource1(This,pHeap,HeapOffset,pDesc,InitialState,pOptimizedClearValue,riid,ppvResource)	\
+    ( (This)->lpVtbl -> CreatePlacedResource1(This,pHeap,HeapOffset,pDesc,InitialState,pOptimizedClearValue,riid,ppvResource) ) 
+
+#define ID3D12Device17_CreateSamplerFeedbackUnorderedAccessView(This,pTargetedResource,pFeedbackResource,DestDescriptor)	\
+    ( (This)->lpVtbl -> CreateSamplerFeedbackUnorderedAccessView(This,pTargetedResource,pFeedbackResource,DestDescriptor) ) 
+
+#define ID3D12Device17_GetCopyableFootprints1(This,pResourceDesc,FirstSubresource,NumSubresources,BaseOffset,pLayouts,pNumRows,pRowSizeInBytes,pTotalBytes)	\
+    ( (This)->lpVtbl -> GetCopyableFootprints1(This,pResourceDesc,FirstSubresource,NumSubresources,BaseOffset,pLayouts,pNumRows,pRowSizeInBytes,pTotalBytes) ) 
+
+
+#define ID3D12Device17_CreateShaderCacheSession(This,pDesc,riid,ppvSession)	\
+    ( (This)->lpVtbl -> CreateShaderCacheSession(This,pDesc,riid,ppvSession) ) 
+
+#define ID3D12Device17_ShaderCacheControl(This,Kinds,Control)	\
+    ( (This)->lpVtbl -> ShaderCacheControl(This,Kinds,Control) ) 
+
+#define ID3D12Device17_CreateCommandQueue1(This,pDesc,CreatorID,riid,ppCommandQueue)	\
+    ( (This)->lpVtbl -> CreateCommandQueue1(This,pDesc,CreatorID,riid,ppCommandQueue) ) 
+
+
+#define ID3D12Device17_CreateCommittedResource3(This,pHeapProperties,HeapFlags,pDesc,InitialLayout,pOptimizedClearValue,pProtectedSession,NumCastableFormats,pCastableFormats,riidResource,ppvResource)	\
+    ( (This)->lpVtbl -> CreateCommittedResource3(This,pHeapProperties,HeapFlags,pDesc,InitialLayout,pOptimizedClearValue,pProtectedSession,NumCastableFormats,pCastableFormats,riidResource,ppvResource) ) 
+
+#define ID3D12Device17_CreatePlacedResource2(This,pHeap,HeapOffset,pDesc,InitialLayout,pOptimizedClearValue,NumCastableFormats,pCastableFormats,riid,ppvResource)	\
+    ( (This)->lpVtbl -> CreatePlacedResource2(This,pHeap,HeapOffset,pDesc,InitialLayout,pOptimizedClearValue,NumCastableFormats,pCastableFormats,riid,ppvResource) ) 
+
+#define ID3D12Device17_CreateReservedResource2(This,pDesc,InitialLayout,pOptimizedClearValue,pProtectedSession,NumCastableFormats,pCastableFormats,riid,ppvResource)	\
+    ( (This)->lpVtbl -> CreateReservedResource2(This,pDesc,InitialLayout,pOptimizedClearValue,pProtectedSession,NumCastableFormats,pCastableFormats,riid,ppvResource) ) 
+
+
+#define ID3D12Device17_CreateSampler2(This,pDesc,DestDescriptor)	\
+    ( (This)->lpVtbl -> CreateSampler2(This,pDesc,DestDescriptor) ) 
+
+#if !defined(_WIN32)
+
+#define ID3D12Device17_GetResourceAllocationInfo3(This,visibleMask,numResourceDescs,pResourceDescs,pNumCastableFormats,ppCastableFormats,pResourceAllocationInfo1)	\
+    ( (This)->lpVtbl -> GetResourceAllocationInfo3(This,visibleMask,numResourceDescs,pResourceDescs,pNumCastableFormats,ppCastableFormats,pResourceAllocationInfo1) ) 
+#else
+#define ID3D12Device17_GetResourceAllocationInfo3(This,RetVal,visibleMask,numResourceDescs,pResourceDescs,pNumCastableFormats,ppCastableFormats,pResourceAllocationInfo1)	\
+    ( (This)->lpVtbl -> GetResourceAllocationInfo3(This,RetVal,visibleMask,numResourceDescs,pResourceDescs,pNumCastableFormats,ppCastableFormats,pResourceAllocationInfo1) ) 
+#endif
+
+
+#define ID3D12Device17_OpenExistingHeapFromAddress1(This,pAddress,size,riid,ppvHeap)	\
+    ( (This)->lpVtbl -> OpenExistingHeapFromAddress1(This,pAddress,size,riid,ppvHeap) ) 
+
+
+#define ID3D12Device17_CreateRootSignatureFromSubobjectInLibrary(This,nodeMask,pLibraryBlob,blobLengthInBytes,subobjectName,riid,ppvRootSignature)	\
+    ( (This)->lpVtbl -> CreateRootSignatureFromSubobjectInLibrary(This,nodeMask,pLibraryBlob,blobLengthInBytes,subobjectName,riid,ppvRootSignature) ) 
+
+
+#define ID3D12Device17_RegisterTrimNotificationCallback(This,pData)	\
+    ( (This)->lpVtbl -> RegisterTrimNotificationCallback(This,pData) ) 
+
+#define ID3D12Device17_UnregisterTrimNotificationCallback(This,CallbackCookie)	\
+    ( (This)->lpVtbl -> UnregisterTrimNotificationCallback(This,CallbackCookie) ) 
+
+#define ID3D12Device17_TryCreateShaderResourceView(This,pResource,pDesc,DestDescriptor)	\
+    ( (This)->lpVtbl -> TryCreateShaderResourceView(This,pResource,pDesc,DestDescriptor) ) 
+
+#define ID3D12Device17_TryCreateUnorderedAccessView(This,pResource,pCounterResource,pDesc,DestDescriptor)	\
+    ( (This)->lpVtbl -> TryCreateUnorderedAccessView(This,pResource,pCounterResource,pDesc,DestDescriptor) ) 
+
+#define ID3D12Device17_TryCreateConstantBufferView(This,pDesc,DestDescriptor)	\
+    ( (This)->lpVtbl -> TryCreateConstantBufferView(This,pDesc,DestDescriptor) ) 
+
+#define ID3D12Device17_TryCreateSampler2(This,pDesc,DestDescriptor)	\
+    ( (This)->lpVtbl -> TryCreateSampler2(This,pDesc,DestDescriptor) ) 
+
+#define ID3D12Device17_TryCreateRenderTargetView(This,pResource,pDesc,DestDescriptor)	\
+    ( (This)->lpVtbl -> TryCreateRenderTargetView(This,pResource,pDesc,DestDescriptor) ) 
+
+#define ID3D12Device17_TryCreateDepthStencilView(This,pResource,pDesc,DestDescriptor)	\
+    ( (This)->lpVtbl -> TryCreateDepthStencilView(This,pResource,pDesc,DestDescriptor) ) 
+
+#define ID3D12Device17_TryCreateSamplerFeedbackUnorderedAccessView(This,pTargetedResource,pFeedbackResource,DestDescriptor)	\
+    ( (This)->lpVtbl -> TryCreateSamplerFeedbackUnorderedAccessView(This,pTargetedResource,pFeedbackResource,DestDescriptor) ) 
+
+#define ID3D12Device17_CreateQueryHeap1(This,pDesc,Flags,riid,ppvHeap)	\
+    ( (This)->lpVtbl -> CreateQueryHeap1(This,pDesc,Flags,riid,ppvHeap) ) 
+
+#define ID3D12Device17_ResolveQueryData(This,pQueryHeap,Type,StartIndex,NumQueries,pResolvedQueryData)	\
+    ( (This)->lpVtbl -> ResolveQueryData(This,pQueryHeap,Type,StartIndex,NumQueries,pResolvedQueryData) ) 
+
+
+#define ID3D12Device17_GetTextureLayoutCount(This,pFilter,pNumGuids)	\
+    ( (This)->lpVtbl -> GetTextureLayoutCount(This,pFilter,pNumGuids) ) 
+
+#define ID3D12Device17_GetTextureLayouts(This,pFilter,NumGuids,pGuids)	\
+    ( (This)->lpVtbl -> GetTextureLayouts(This,pFilter,NumGuids,pGuids) ) 
+
+#define ID3D12Device17_CreateCommittedResource4(This,pHeapProperties,HeapFlags,pResourceDesc,InitialLayout,pOptimizedClearValue,pProtectedSession,NumCastableFormats,pCastableFormats,riidResource,ppvResource)	\
+    ( (This)->lpVtbl -> CreateCommittedResource4(This,pHeapProperties,HeapFlags,pResourceDesc,InitialLayout,pOptimizedClearValue,pProtectedSession,NumCastableFormats,pCastableFormats,riidResource,ppvResource) ) 
+
+#define ID3D12Device17_CreatePlacedResource3(This,pHeap,HeapOffset,pResourceDesc,InitialLayout,pOptimizedClearValue,NumCastableFormats,pCastableFormats,riid,ppvResource)	\
+    ( (This)->lpVtbl -> CreatePlacedResource3(This,pHeap,HeapOffset,pResourceDesc,InitialLayout,pOptimizedClearValue,NumCastableFormats,pCastableFormats,riid,ppvResource) ) 
+#if !defined(_WIN32)
+
+#define ID3D12Device17_GetResourceAllocationInfo4(This,visibleMask,numResourceDescs,pResourceDescs,pNumCastableFormats,ppCastableFormats,pResourceAllocationInfo1)	\
+    ( (This)->lpVtbl -> GetResourceAllocationInfo4(This,visibleMask,numResourceDescs,pResourceDescs,pNumCastableFormats,ppCastableFormats,pResourceAllocationInfo1) ) 
+#else
+#define ID3D12Device17_GetResourceAllocationInfo4(This,RetVal,visibleMask,numResourceDescs,pResourceDescs,pNumCastableFormats,ppCastableFormats,pResourceAllocationInfo1)	\
+    ( (This)->lpVtbl -> GetResourceAllocationInfo4(This,RetVal,visibleMask,numResourceDescs,pResourceDescs,pNumCastableFormats,ppCastableFormats,pResourceAllocationInfo1) ) 
+#endif
+
+#define ID3D12Device17_GetCopyableFootprints2(This,__MIDL__ID3D12Device160000,FirstSubresource,NumSubresources,BaseOffset,__MIDL__ID3D12Device160001,pNumRows,pRowSizeInBytes,pTotalBytes)	\
+    ( (This)->lpVtbl -> GetCopyableFootprints2(This,__MIDL__ID3D12Device160000,FirstSubresource,NumSubresources,BaseOffset,__MIDL__ID3D12Device160001,pNumRows,pRowSizeInBytes,pTotalBytes) ) 
+
+#define ID3D12Device17_GetRowMajorTextureLayoutInfo(This,pResourceDesc,FirstSubresource,NumSubresources,pLayoutInfo)	\
+    ( (This)->lpVtbl -> GetRowMajorTextureLayoutInfo(This,pResourceDesc,FirstSubresource,NumSubresources,pLayoutInfo) ) 
+
+#define ID3D12Device17_CreateShaderCacheSession1(This,pDesc,riid,ppvSession)	\
+    ( (This)->lpVtbl -> CreateShaderCacheSession1(This,pDesc,riid,ppvSession) ) 
+
+#define ID3D12Device17_DeleteShaderCache(This,pDesc)	\
+    ( (This)->lpVtbl -> DeleteShaderCache(This,pDesc) ) 
+
+#define ID3D12Device17_CheckFeatureSupport1(This,Feature,pFeatureSupportData,FeatureSupportDataSize,SDKVersion)	\
+    ( (This)->lpVtbl -> CheckFeatureSupport1(This,Feature,pFeatureSupportData,FeatureSupportDataSize,SDKVersion) ) 
+
+
+#define ID3D12Device17_GetLinearAlgebraMatrixConversionDestinationInfo(This,pDesc)	\
+    ( (This)->lpVtbl -> GetLinearAlgebraMatrixConversionDestinationInfo(This,pDesc) ) 
+
+#define ID3D12Device17_SetDefaultPrecompiledShaderCacheSession(This,pSession,Flags)	\
+    ( (This)->lpVtbl -> SetDefaultPrecompiledShaderCacheSession(This,pSession,Flags) ) 
+
+#endif /* COBJMACROS */
+
+
+#endif 	/* C style interface */
+
+
+
+
+#endif 	/* __ID3D12Device17_INTERFACE_DEFINED__ */
+
 
 #ifndef __ID3D12DeviceDumpFile_INTERFACE_DEFINED__
 #define __ID3D12DeviceDumpFile_INTERFACE_DEFINED__
@@ -43934,90 +44445,7 @@ EXTERN_C const IID IID_ID3D12DeviceDumpFile;
 #endif 	/* __ID3D12DeviceDumpFile_INTERFACE_DEFINED__ */
 
 
-#ifndef __ID3D12DevicePreview_INTERFACE_DEFINED__
-#define __ID3D12DevicePreview_INTERFACE_DEFINED__
-
-/* interface ID3D12DevicePreview */
-/* [unique][local][object][uuid] */ 
-
-
-EXTERN_C const IID IID_ID3D12DevicePreview;
-
-#if defined(__cplusplus) && !defined(CINTERFACE)
-    
-    MIDL_INTERFACE("8f0856ad-e37c-4d75-be18-fbb3d8c04ced")
-    ID3D12DevicePreview : public IUnknown
-    {
-    public:
-        virtual void STDMETHODCALLTYPE GetLinearAlgebraMatrixConversionDestinationInfo( 
-            _Inout_  D3D12_LINEAR_ALGEBRA_MATRIX_CONVERSION_DEST_INFO *pDesc) = 0;
-        
-    };
-    
-    
-#else 	/* C style interface */
-
-    typedef struct ID3D12DevicePreviewVtbl
-    {
-        BEGIN_INTERFACE
-        
-        DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
-        HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            ID3D12DevicePreview * This,
-            REFIID riid,
-            _COM_Outptr_  void **ppvObject);
-        
-        DECLSPEC_XFGVIRT(IUnknown, AddRef)
-        ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            ID3D12DevicePreview * This);
-        
-        DECLSPEC_XFGVIRT(IUnknown, Release)
-        ULONG ( STDMETHODCALLTYPE *Release )( 
-            ID3D12DevicePreview * This);
-        
-        DECLSPEC_XFGVIRT(ID3D12DevicePreview, GetLinearAlgebraMatrixConversionDestinationInfo)
-        void ( STDMETHODCALLTYPE *GetLinearAlgebraMatrixConversionDestinationInfo )( 
-            ID3D12DevicePreview * This,
-            _Inout_  D3D12_LINEAR_ALGEBRA_MATRIX_CONVERSION_DEST_INFO *pDesc);
-        
-        END_INTERFACE
-    } ID3D12DevicePreviewVtbl;
-
-    interface ID3D12DevicePreview
-    {
-        CONST_VTBL struct ID3D12DevicePreviewVtbl *lpVtbl;
-    };
-
-    
-
-#ifdef COBJMACROS
-
-
-#define ID3D12DevicePreview_QueryInterface(This,riid,ppvObject)	\
-    ( (This)->lpVtbl -> QueryInterface(This,riid,ppvObject) ) 
-
-#define ID3D12DevicePreview_AddRef(This)	\
-    ( (This)->lpVtbl -> AddRef(This) ) 
-
-#define ID3D12DevicePreview_Release(This)	\
-    ( (This)->lpVtbl -> Release(This) ) 
-
-
-#define ID3D12DevicePreview_GetLinearAlgebraMatrixConversionDestinationInfo(This,pDesc)	\
-    ( (This)->lpVtbl -> GetLinearAlgebraMatrixConversionDestinationInfo(This,pDesc) ) 
-
-#endif /* COBJMACROS */
-
-
-#endif 	/* C style interface */
-
-
-
-
-#endif 	/* __ID3D12DevicePreview_INTERFACE_DEFINED__ */
-
-
-/* interface __MIDL_itf_d3d12_0000_0102 */
+/* interface __MIDL_itf_d3d12_0000_0099 */
 /* [local] */ 
 
 typedef struct D3D12_CLEAR_DATA
@@ -44096,8 +44524,8 @@ typedef struct D3D12_FILL_BUFFER_DESC
 
 
 
-extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0102_v0_0_c_ifspec;
-extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0102_v0_0_s_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0099_v0_0_c_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0099_v0_0_s_ifspec;
 
 #ifndef __ID3D12GraphicsCommandList12_INTERFACE_DEFINED__
 #define __ID3D12GraphicsCommandList12_INTERFACE_DEFINED__
@@ -45197,25 +45625,21 @@ EXTERN_C const IID IID_ID3D12GraphicsCommandList12;
 #endif 	/* __ID3D12GraphicsCommandList12_INTERFACE_DEFINED__ */
 
 
-#ifndef __ID3D12GraphicsCommandListPreview_INTERFACE_DEFINED__
-#define __ID3D12GraphicsCommandListPreview_INTERFACE_DEFINED__
+#ifndef __ID3D12GraphicsCommandList13_INTERFACE_DEFINED__
+#define __ID3D12GraphicsCommandList13_INTERFACE_DEFINED__
 
-/* interface ID3D12GraphicsCommandListPreview */
+/* interface ID3D12GraphicsCommandList13 */
 /* [unique][local][object][uuid] */ 
 
 
-EXTERN_C const IID IID_ID3D12GraphicsCommandListPreview;
+EXTERN_C const IID IID_ID3D12GraphicsCommandList13;
 
 #if defined(__cplusplus) && !defined(CINTERFACE)
     
-    MIDL_INTERFACE("447e915c-c6f9-47e8-84d9-dc4f4495d230")
-    ID3D12GraphicsCommandListPreview : public ID3D12GraphicsCommandList12
+    MIDL_INTERFACE("6d12206e-d404-44f7-9d86-5495f87c6f3f")
+    ID3D12GraphicsCommandList13 : public ID3D12GraphicsCommandList12
     {
     public:
-        virtual void STDMETHODCALLTYPE SetWorkGraphMaximumGPUInputRecords( 
-            _In_  UINT MaxRecords,
-            _In_  UINT MaxNodeInputs) = 0;
-        
         virtual void STDMETHODCALLTYPE ConvertLinearAlgebraMatrix( 
             _In_  const D3D12_LINEAR_ALGEBRA_MATRIX_CONVERSION_INFO *pDesc,
             _In_  UINT DescCount) = 0;
@@ -45225,77 +45649,77 @@ EXTERN_C const IID IID_ID3D12GraphicsCommandListPreview;
     
 #else 	/* C style interface */
 
-    typedef struct ID3D12GraphicsCommandListPreviewVtbl
+    typedef struct ID3D12GraphicsCommandList13Vtbl
     {
         BEGIN_INTERFACE
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            ID3D12GraphicsCommandListPreview * This,
+            ID3D12GraphicsCommandList13 * This,
             REFIID riid,
             _COM_Outptr_  void **ppvObject);
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            ID3D12GraphicsCommandListPreview * This);
+            ID3D12GraphicsCommandList13 * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            ID3D12GraphicsCommandListPreview * This);
+            ID3D12GraphicsCommandList13 * This);
         
         DECLSPEC_XFGVIRT(ID3D12Object, GetPrivateData)
         HRESULT ( STDMETHODCALLTYPE *GetPrivateData )( 
-            ID3D12GraphicsCommandListPreview * This,
+            ID3D12GraphicsCommandList13 * This,
             _In_  REFGUID guid,
             _Inout_  UINT *pDataSize,
             _Out_writes_bytes_opt_( *pDataSize )  void *pData);
         
         DECLSPEC_XFGVIRT(ID3D12Object, SetPrivateData)
         HRESULT ( STDMETHODCALLTYPE *SetPrivateData )( 
-            ID3D12GraphicsCommandListPreview * This,
+            ID3D12GraphicsCommandList13 * This,
             _In_  REFGUID guid,
             _In_  UINT DataSize,
             _In_reads_bytes_opt_( DataSize )  const void *pData);
         
         DECLSPEC_XFGVIRT(ID3D12Object, SetPrivateDataInterface)
         HRESULT ( STDMETHODCALLTYPE *SetPrivateDataInterface )( 
-            ID3D12GraphicsCommandListPreview * This,
+            ID3D12GraphicsCommandList13 * This,
             _In_  REFGUID guid,
             _In_opt_  const IUnknown *pData);
         
         DECLSPEC_XFGVIRT(ID3D12Object, SetName)
         HRESULT ( STDMETHODCALLTYPE *SetName )( 
-            ID3D12GraphicsCommandListPreview * This,
+            ID3D12GraphicsCommandList13 * This,
             _In_z_  LPCWSTR Name);
         
         DECLSPEC_XFGVIRT(ID3D12DeviceChild, GetDevice)
         HRESULT ( STDMETHODCALLTYPE *GetDevice )( 
-            ID3D12GraphicsCommandListPreview * This,
+            ID3D12GraphicsCommandList13 * This,
             REFIID riid,
             _COM_Outptr_opt_  void **ppvDevice);
         
         DECLSPEC_XFGVIRT(ID3D12CommandList, GetType)
         D3D12_COMMAND_LIST_TYPE ( STDMETHODCALLTYPE *GetType )( 
-            ID3D12GraphicsCommandListPreview * This);
+            ID3D12GraphicsCommandList13 * This);
         
         DECLSPEC_XFGVIRT(ID3D12GraphicsCommandList, Close)
         HRESULT ( STDMETHODCALLTYPE *Close )( 
-            ID3D12GraphicsCommandListPreview * This);
+            ID3D12GraphicsCommandList13 * This);
         
         DECLSPEC_XFGVIRT(ID3D12GraphicsCommandList, Reset)
         HRESULT ( STDMETHODCALLTYPE *Reset )( 
-            ID3D12GraphicsCommandListPreview * This,
+            ID3D12GraphicsCommandList13 * This,
             _In_  ID3D12CommandAllocator *pAllocator,
             _In_opt_  ID3D12PipelineState *pInitialState);
         
         DECLSPEC_XFGVIRT(ID3D12GraphicsCommandList, ClearState)
         void ( STDMETHODCALLTYPE *ClearState )( 
-            ID3D12GraphicsCommandListPreview * This,
+            ID3D12GraphicsCommandList13 * This,
             _In_opt_  ID3D12PipelineState *pPipelineState);
         
         DECLSPEC_XFGVIRT(ID3D12GraphicsCommandList, DrawInstanced)
         void ( STDMETHODCALLTYPE *DrawInstanced )( 
-            ID3D12GraphicsCommandListPreview * This,
+            ID3D12GraphicsCommandList13 * This,
             _In_  UINT VertexCountPerInstance,
             _In_  UINT InstanceCount,
             _In_  UINT StartVertexLocation,
@@ -45303,7 +45727,7 @@ EXTERN_C const IID IID_ID3D12GraphicsCommandListPreview;
         
         DECLSPEC_XFGVIRT(ID3D12GraphicsCommandList, DrawIndexedInstanced)
         void ( STDMETHODCALLTYPE *DrawIndexedInstanced )( 
-            ID3D12GraphicsCommandListPreview * This,
+            ID3D12GraphicsCommandList13 * This,
             _In_  UINT IndexCountPerInstance,
             _In_  UINT InstanceCount,
             _In_  UINT StartIndexLocation,
@@ -45312,14 +45736,14 @@ EXTERN_C const IID IID_ID3D12GraphicsCommandListPreview;
         
         DECLSPEC_XFGVIRT(ID3D12GraphicsCommandList, Dispatch)
         void ( STDMETHODCALLTYPE *Dispatch )( 
-            ID3D12GraphicsCommandListPreview * This,
+            ID3D12GraphicsCommandList13 * This,
             _In_  UINT ThreadGroupCountX,
             _In_  UINT ThreadGroupCountY,
             _In_  UINT ThreadGroupCountZ);
         
         DECLSPEC_XFGVIRT(ID3D12GraphicsCommandList, CopyBufferRegion)
         void ( STDMETHODCALLTYPE *CopyBufferRegion )( 
-            ID3D12GraphicsCommandListPreview * This,
+            ID3D12GraphicsCommandList13 * This,
             _In_  ID3D12Resource *pDstBuffer,
             UINT64 DstOffset,
             _In_  ID3D12Resource *pSrcBuffer,
@@ -45328,7 +45752,7 @@ EXTERN_C const IID IID_ID3D12GraphicsCommandListPreview;
         
         DECLSPEC_XFGVIRT(ID3D12GraphicsCommandList, CopyTextureRegion)
         void ( STDMETHODCALLTYPE *CopyTextureRegion )( 
-            ID3D12GraphicsCommandListPreview * This,
+            ID3D12GraphicsCommandList13 * This,
             _In_  const D3D12_TEXTURE_COPY_LOCATION *pDst,
             UINT DstX,
             UINT DstY,
@@ -45338,13 +45762,13 @@ EXTERN_C const IID IID_ID3D12GraphicsCommandListPreview;
         
         DECLSPEC_XFGVIRT(ID3D12GraphicsCommandList, CopyResource)
         void ( STDMETHODCALLTYPE *CopyResource )( 
-            ID3D12GraphicsCommandListPreview * This,
+            ID3D12GraphicsCommandList13 * This,
             _In_  ID3D12Resource *pDstResource,
             _In_  ID3D12Resource *pSrcResource);
         
         DECLSPEC_XFGVIRT(ID3D12GraphicsCommandList, CopyTiles)
         void ( STDMETHODCALLTYPE *CopyTiles )( 
-            ID3D12GraphicsCommandListPreview * This,
+            ID3D12GraphicsCommandList13 * This,
             _In_  ID3D12Resource *pTiledResource,
             _In_  const D3D12_TILED_RESOURCE_COORDINATE *pTileRegionStartCoordinate,
             _In_  const D3D12_TILE_REGION_SIZE *pTileRegionSize,
@@ -45354,7 +45778,7 @@ EXTERN_C const IID IID_ID3D12GraphicsCommandListPreview;
         
         DECLSPEC_XFGVIRT(ID3D12GraphicsCommandList, ResolveSubresource)
         void ( STDMETHODCALLTYPE *ResolveSubresource )( 
-            ID3D12GraphicsCommandListPreview * This,
+            ID3D12GraphicsCommandList13 * This,
             _In_  ID3D12Resource *pDstResource,
             _In_  UINT DstSubresource,
             _In_  ID3D12Resource *pSrcResource,
@@ -45363,92 +45787,92 @@ EXTERN_C const IID IID_ID3D12GraphicsCommandListPreview;
         
         DECLSPEC_XFGVIRT(ID3D12GraphicsCommandList, IASetPrimitiveTopology)
         void ( STDMETHODCALLTYPE *IASetPrimitiveTopology )( 
-            ID3D12GraphicsCommandListPreview * This,
+            ID3D12GraphicsCommandList13 * This,
             _In_  D3D12_PRIMITIVE_TOPOLOGY PrimitiveTopology);
         
         DECLSPEC_XFGVIRT(ID3D12GraphicsCommandList, RSSetViewports)
         void ( STDMETHODCALLTYPE *RSSetViewports )( 
-            ID3D12GraphicsCommandListPreview * This,
+            ID3D12GraphicsCommandList13 * This,
             _In_range_(0, D3D12_VIEWPORT_AND_SCISSORRECT_OBJECT_COUNT_PER_PIPELINE)  UINT NumViewports,
             _In_reads_( NumViewports)  const D3D12_VIEWPORT *pViewports);
         
         DECLSPEC_XFGVIRT(ID3D12GraphicsCommandList, RSSetScissorRects)
         void ( STDMETHODCALLTYPE *RSSetScissorRects )( 
-            ID3D12GraphicsCommandListPreview * This,
+            ID3D12GraphicsCommandList13 * This,
             _In_range_(0, D3D12_VIEWPORT_AND_SCISSORRECT_OBJECT_COUNT_PER_PIPELINE)  UINT NumRects,
             _In_reads_( NumRects)  const D3D12_RECT *pRects);
         
         DECLSPEC_XFGVIRT(ID3D12GraphicsCommandList, OMSetBlendFactor)
         void ( STDMETHODCALLTYPE *OMSetBlendFactor )( 
-            ID3D12GraphicsCommandListPreview * This,
+            ID3D12GraphicsCommandList13 * This,
             _In_reads_opt_(4)  const FLOAT BlendFactor[ 4 ]);
         
         DECLSPEC_XFGVIRT(ID3D12GraphicsCommandList, OMSetStencilRef)
         void ( STDMETHODCALLTYPE *OMSetStencilRef )( 
-            ID3D12GraphicsCommandListPreview * This,
+            ID3D12GraphicsCommandList13 * This,
             _In_  UINT StencilRef);
         
         DECLSPEC_XFGVIRT(ID3D12GraphicsCommandList, SetPipelineState)
         void ( STDMETHODCALLTYPE *SetPipelineState )( 
-            ID3D12GraphicsCommandListPreview * This,
+            ID3D12GraphicsCommandList13 * This,
             _In_  ID3D12PipelineState *pPipelineState);
         
         DECLSPEC_XFGVIRT(ID3D12GraphicsCommandList, ResourceBarrier)
         void ( STDMETHODCALLTYPE *ResourceBarrier )( 
-            ID3D12GraphicsCommandListPreview * This,
+            ID3D12GraphicsCommandList13 * This,
             _In_  UINT NumBarriers,
             _In_reads_(NumBarriers)  const D3D12_RESOURCE_BARRIER *pBarriers);
         
         DECLSPEC_XFGVIRT(ID3D12GraphicsCommandList, ExecuteBundle)
         void ( STDMETHODCALLTYPE *ExecuteBundle )( 
-            ID3D12GraphicsCommandListPreview * This,
+            ID3D12GraphicsCommandList13 * This,
             _In_  ID3D12GraphicsCommandList *pCommandList);
         
         DECLSPEC_XFGVIRT(ID3D12GraphicsCommandList, SetDescriptorHeaps)
         void ( STDMETHODCALLTYPE *SetDescriptorHeaps )( 
-            ID3D12GraphicsCommandListPreview * This,
+            ID3D12GraphicsCommandList13 * This,
             _In_  UINT NumDescriptorHeaps,
             _In_reads_(NumDescriptorHeaps)  ID3D12DescriptorHeap *const *ppDescriptorHeaps);
         
         DECLSPEC_XFGVIRT(ID3D12GraphicsCommandList, SetComputeRootSignature)
         void ( STDMETHODCALLTYPE *SetComputeRootSignature )( 
-            ID3D12GraphicsCommandListPreview * This,
+            ID3D12GraphicsCommandList13 * This,
             _In_opt_  ID3D12RootSignature *pRootSignature);
         
         DECLSPEC_XFGVIRT(ID3D12GraphicsCommandList, SetGraphicsRootSignature)
         void ( STDMETHODCALLTYPE *SetGraphicsRootSignature )( 
-            ID3D12GraphicsCommandListPreview * This,
+            ID3D12GraphicsCommandList13 * This,
             _In_opt_  ID3D12RootSignature *pRootSignature);
         
         DECLSPEC_XFGVIRT(ID3D12GraphicsCommandList, SetComputeRootDescriptorTable)
         void ( STDMETHODCALLTYPE *SetComputeRootDescriptorTable )( 
-            ID3D12GraphicsCommandListPreview * This,
+            ID3D12GraphicsCommandList13 * This,
             _In_  UINT RootParameterIndex,
             _In_  D3D12_GPU_DESCRIPTOR_HANDLE BaseDescriptor);
         
         DECLSPEC_XFGVIRT(ID3D12GraphicsCommandList, SetGraphicsRootDescriptorTable)
         void ( STDMETHODCALLTYPE *SetGraphicsRootDescriptorTable )( 
-            ID3D12GraphicsCommandListPreview * This,
+            ID3D12GraphicsCommandList13 * This,
             _In_  UINT RootParameterIndex,
             _In_  D3D12_GPU_DESCRIPTOR_HANDLE BaseDescriptor);
         
         DECLSPEC_XFGVIRT(ID3D12GraphicsCommandList, SetComputeRoot32BitConstant)
         void ( STDMETHODCALLTYPE *SetComputeRoot32BitConstant )( 
-            ID3D12GraphicsCommandListPreview * This,
+            ID3D12GraphicsCommandList13 * This,
             _In_  UINT RootParameterIndex,
             _In_  UINT SrcData,
             _In_  UINT DestOffsetIn32BitValues);
         
         DECLSPEC_XFGVIRT(ID3D12GraphicsCommandList, SetGraphicsRoot32BitConstant)
         void ( STDMETHODCALLTYPE *SetGraphicsRoot32BitConstant )( 
-            ID3D12GraphicsCommandListPreview * This,
+            ID3D12GraphicsCommandList13 * This,
             _In_  UINT RootParameterIndex,
             _In_  UINT SrcData,
             _In_  UINT DestOffsetIn32BitValues);
         
         DECLSPEC_XFGVIRT(ID3D12GraphicsCommandList, SetComputeRoot32BitConstants)
         void ( STDMETHODCALLTYPE *SetComputeRoot32BitConstants )( 
-            ID3D12GraphicsCommandListPreview * This,
+            ID3D12GraphicsCommandList13 * This,
             _In_  UINT RootParameterIndex,
             _In_  UINT Num32BitValuesToSet,
             _In_reads_(Num32BitValuesToSet*sizeof(UINT))  const void *pSrcData,
@@ -45456,7 +45880,7 @@ EXTERN_C const IID IID_ID3D12GraphicsCommandListPreview;
         
         DECLSPEC_XFGVIRT(ID3D12GraphicsCommandList, SetGraphicsRoot32BitConstants)
         void ( STDMETHODCALLTYPE *SetGraphicsRoot32BitConstants )( 
-            ID3D12GraphicsCommandListPreview * This,
+            ID3D12GraphicsCommandList13 * This,
             _In_  UINT RootParameterIndex,
             _In_  UINT Num32BitValuesToSet,
             _In_reads_(Num32BitValuesToSet*sizeof(UINT))  const void *pSrcData,
@@ -45464,62 +45888,62 @@ EXTERN_C const IID IID_ID3D12GraphicsCommandListPreview;
         
         DECLSPEC_XFGVIRT(ID3D12GraphicsCommandList, SetComputeRootConstantBufferView)
         void ( STDMETHODCALLTYPE *SetComputeRootConstantBufferView )( 
-            ID3D12GraphicsCommandListPreview * This,
+            ID3D12GraphicsCommandList13 * This,
             _In_  UINT RootParameterIndex,
             _In_  D3D12_GPU_VIRTUAL_ADDRESS BufferLocation);
         
         DECLSPEC_XFGVIRT(ID3D12GraphicsCommandList, SetGraphicsRootConstantBufferView)
         void ( STDMETHODCALLTYPE *SetGraphicsRootConstantBufferView )( 
-            ID3D12GraphicsCommandListPreview * This,
+            ID3D12GraphicsCommandList13 * This,
             _In_  UINT RootParameterIndex,
             _In_  D3D12_GPU_VIRTUAL_ADDRESS BufferLocation);
         
         DECLSPEC_XFGVIRT(ID3D12GraphicsCommandList, SetComputeRootShaderResourceView)
         void ( STDMETHODCALLTYPE *SetComputeRootShaderResourceView )( 
-            ID3D12GraphicsCommandListPreview * This,
+            ID3D12GraphicsCommandList13 * This,
             _In_  UINT RootParameterIndex,
             _In_  D3D12_GPU_VIRTUAL_ADDRESS BufferLocation);
         
         DECLSPEC_XFGVIRT(ID3D12GraphicsCommandList, SetGraphicsRootShaderResourceView)
         void ( STDMETHODCALLTYPE *SetGraphicsRootShaderResourceView )( 
-            ID3D12GraphicsCommandListPreview * This,
+            ID3D12GraphicsCommandList13 * This,
             _In_  UINT RootParameterIndex,
             _In_  D3D12_GPU_VIRTUAL_ADDRESS BufferLocation);
         
         DECLSPEC_XFGVIRT(ID3D12GraphicsCommandList, SetComputeRootUnorderedAccessView)
         void ( STDMETHODCALLTYPE *SetComputeRootUnorderedAccessView )( 
-            ID3D12GraphicsCommandListPreview * This,
+            ID3D12GraphicsCommandList13 * This,
             _In_  UINT RootParameterIndex,
             _In_  D3D12_GPU_VIRTUAL_ADDRESS BufferLocation);
         
         DECLSPEC_XFGVIRT(ID3D12GraphicsCommandList, SetGraphicsRootUnorderedAccessView)
         void ( STDMETHODCALLTYPE *SetGraphicsRootUnorderedAccessView )( 
-            ID3D12GraphicsCommandListPreview * This,
+            ID3D12GraphicsCommandList13 * This,
             _In_  UINT RootParameterIndex,
             _In_  D3D12_GPU_VIRTUAL_ADDRESS BufferLocation);
         
         DECLSPEC_XFGVIRT(ID3D12GraphicsCommandList, IASetIndexBuffer)
         void ( STDMETHODCALLTYPE *IASetIndexBuffer )( 
-            ID3D12GraphicsCommandListPreview * This,
+            ID3D12GraphicsCommandList13 * This,
             _In_opt_  const D3D12_INDEX_BUFFER_VIEW *pView);
         
         DECLSPEC_XFGVIRT(ID3D12GraphicsCommandList, IASetVertexBuffers)
         void ( STDMETHODCALLTYPE *IASetVertexBuffers )( 
-            ID3D12GraphicsCommandListPreview * This,
+            ID3D12GraphicsCommandList13 * This,
             _In_  UINT StartSlot,
             _In_  UINT NumViews,
             _In_reads_opt_(NumViews)  const D3D12_VERTEX_BUFFER_VIEW *pViews);
         
         DECLSPEC_XFGVIRT(ID3D12GraphicsCommandList, SOSetTargets)
         void ( STDMETHODCALLTYPE *SOSetTargets )( 
-            ID3D12GraphicsCommandListPreview * This,
+            ID3D12GraphicsCommandList13 * This,
             _In_  UINT StartSlot,
             _In_  UINT NumViews,
             _In_reads_opt_(NumViews)  const D3D12_STREAM_OUTPUT_BUFFER_VIEW *pViews);
         
         DECLSPEC_XFGVIRT(ID3D12GraphicsCommandList, OMSetRenderTargets)
         void ( STDMETHODCALLTYPE *OMSetRenderTargets )( 
-            ID3D12GraphicsCommandListPreview * This,
+            ID3D12GraphicsCommandList13 * This,
             _In_  UINT NumRenderTargetDescriptors,
             _In_opt_  const D3D12_CPU_DESCRIPTOR_HANDLE *pRenderTargetDescriptors,
             _In_  BOOL RTsSingleHandleToDescriptorRange,
@@ -45527,7 +45951,7 @@ EXTERN_C const IID IID_ID3D12GraphicsCommandListPreview;
         
         DECLSPEC_XFGVIRT(ID3D12GraphicsCommandList, ClearDepthStencilView)
         void ( STDMETHODCALLTYPE *ClearDepthStencilView )( 
-            ID3D12GraphicsCommandListPreview * This,
+            ID3D12GraphicsCommandList13 * This,
             _In_  D3D12_CPU_DESCRIPTOR_HANDLE DepthStencilView,
             _In_  D3D12_CLEAR_FLAGS ClearFlags,
             _In_  FLOAT Depth,
@@ -45537,7 +45961,7 @@ EXTERN_C const IID IID_ID3D12GraphicsCommandListPreview;
         
         DECLSPEC_XFGVIRT(ID3D12GraphicsCommandList, ClearRenderTargetView)
         void ( STDMETHODCALLTYPE *ClearRenderTargetView )( 
-            ID3D12GraphicsCommandListPreview * This,
+            ID3D12GraphicsCommandList13 * This,
             _In_  D3D12_CPU_DESCRIPTOR_HANDLE RenderTargetView,
             _In_  const FLOAT ColorRGBA[ 4 ],
             _In_  UINT NumRects,
@@ -45545,7 +45969,7 @@ EXTERN_C const IID IID_ID3D12GraphicsCommandListPreview;
         
         DECLSPEC_XFGVIRT(ID3D12GraphicsCommandList, ClearUnorderedAccessViewUint)
         void ( STDMETHODCALLTYPE *ClearUnorderedAccessViewUint )( 
-            ID3D12GraphicsCommandListPreview * This,
+            ID3D12GraphicsCommandList13 * This,
             _In_  D3D12_GPU_DESCRIPTOR_HANDLE ViewGPUHandleInCurrentHeap,
             _In_  D3D12_CPU_DESCRIPTOR_HANDLE ViewCPUHandle,
             _In_  ID3D12Resource *pResource,
@@ -45555,7 +45979,7 @@ EXTERN_C const IID IID_ID3D12GraphicsCommandListPreview;
         
         DECLSPEC_XFGVIRT(ID3D12GraphicsCommandList, ClearUnorderedAccessViewFloat)
         void ( STDMETHODCALLTYPE *ClearUnorderedAccessViewFloat )( 
-            ID3D12GraphicsCommandListPreview * This,
+            ID3D12GraphicsCommandList13 * This,
             _In_  D3D12_GPU_DESCRIPTOR_HANDLE ViewGPUHandleInCurrentHeap,
             _In_  D3D12_CPU_DESCRIPTOR_HANDLE ViewCPUHandle,
             _In_  ID3D12Resource *pResource,
@@ -45565,27 +45989,27 @@ EXTERN_C const IID IID_ID3D12GraphicsCommandListPreview;
         
         DECLSPEC_XFGVIRT(ID3D12GraphicsCommandList, DiscardResource)
         void ( STDMETHODCALLTYPE *DiscardResource )( 
-            ID3D12GraphicsCommandListPreview * This,
+            ID3D12GraphicsCommandList13 * This,
             _In_  ID3D12Resource *pResource,
             _In_opt_  const D3D12_DISCARD_REGION *pRegion);
         
         DECLSPEC_XFGVIRT(ID3D12GraphicsCommandList, BeginQuery)
         void ( STDMETHODCALLTYPE *BeginQuery )( 
-            ID3D12GraphicsCommandListPreview * This,
+            ID3D12GraphicsCommandList13 * This,
             _In_  ID3D12QueryHeap *pQueryHeap,
             _In_  D3D12_QUERY_TYPE Type,
             _In_  UINT Index);
         
         DECLSPEC_XFGVIRT(ID3D12GraphicsCommandList, EndQuery)
         void ( STDMETHODCALLTYPE *EndQuery )( 
-            ID3D12GraphicsCommandListPreview * This,
+            ID3D12GraphicsCommandList13 * This,
             _In_  ID3D12QueryHeap *pQueryHeap,
             _In_  D3D12_QUERY_TYPE Type,
             _In_  UINT Index);
         
         DECLSPEC_XFGVIRT(ID3D12GraphicsCommandList, ResolveQueryData)
         void ( STDMETHODCALLTYPE *ResolveQueryData )( 
-            ID3D12GraphicsCommandListPreview * This,
+            ID3D12GraphicsCommandList13 * This,
             _In_  ID3D12QueryHeap *pQueryHeap,
             _In_  D3D12_QUERY_TYPE Type,
             _In_  UINT StartIndex,
@@ -45595,32 +46019,32 @@ EXTERN_C const IID IID_ID3D12GraphicsCommandListPreview;
         
         DECLSPEC_XFGVIRT(ID3D12GraphicsCommandList, SetPredication)
         void ( STDMETHODCALLTYPE *SetPredication )( 
-            ID3D12GraphicsCommandListPreview * This,
+            ID3D12GraphicsCommandList13 * This,
             _In_opt_  ID3D12Resource *pBuffer,
             _In_  UINT64 AlignedBufferOffset,
             _In_  D3D12_PREDICATION_OP Operation);
         
         DECLSPEC_XFGVIRT(ID3D12GraphicsCommandList, SetMarker)
         void ( STDMETHODCALLTYPE *SetMarker )( 
-            ID3D12GraphicsCommandListPreview * This,
+            ID3D12GraphicsCommandList13 * This,
             UINT Metadata,
             _In_reads_bytes_opt_(Size)  const void *pData,
             UINT Size);
         
         DECLSPEC_XFGVIRT(ID3D12GraphicsCommandList, BeginEvent)
         void ( STDMETHODCALLTYPE *BeginEvent )( 
-            ID3D12GraphicsCommandListPreview * This,
+            ID3D12GraphicsCommandList13 * This,
             UINT Metadata,
             _In_reads_bytes_opt_(Size)  const void *pData,
             UINT Size);
         
         DECLSPEC_XFGVIRT(ID3D12GraphicsCommandList, EndEvent)
         void ( STDMETHODCALLTYPE *EndEvent )( 
-            ID3D12GraphicsCommandListPreview * This);
+            ID3D12GraphicsCommandList13 * This);
         
         DECLSPEC_XFGVIRT(ID3D12GraphicsCommandList, ExecuteIndirect)
         void ( STDMETHODCALLTYPE *ExecuteIndirect )( 
-            ID3D12GraphicsCommandListPreview * This,
+            ID3D12GraphicsCommandList13 * This,
             _In_  ID3D12CommandSignature *pCommandSignature,
             _In_  UINT MaxCommandCount,
             _In_  ID3D12Resource *pArgumentBuffer,
@@ -45630,7 +46054,7 @@ EXTERN_C const IID IID_ID3D12GraphicsCommandListPreview;
         
         DECLSPEC_XFGVIRT(ID3D12GraphicsCommandList1, AtomicCopyBufferUINT)
         void ( STDMETHODCALLTYPE *AtomicCopyBufferUINT )( 
-            ID3D12GraphicsCommandListPreview * This,
+            ID3D12GraphicsCommandList13 * This,
             _In_  ID3D12Resource *pDstBuffer,
             UINT64 DstOffset,
             _In_  ID3D12Resource *pSrcBuffer,
@@ -45641,7 +46065,7 @@ EXTERN_C const IID IID_ID3D12GraphicsCommandListPreview;
         
         DECLSPEC_XFGVIRT(ID3D12GraphicsCommandList1, AtomicCopyBufferUINT64)
         void ( STDMETHODCALLTYPE *AtomicCopyBufferUINT64 )( 
-            ID3D12GraphicsCommandListPreview * This,
+            ID3D12GraphicsCommandList13 * This,
             _In_  ID3D12Resource *pDstBuffer,
             UINT64 DstOffset,
             _In_  ID3D12Resource *pSrcBuffer,
@@ -45652,20 +46076,20 @@ EXTERN_C const IID IID_ID3D12GraphicsCommandListPreview;
         
         DECLSPEC_XFGVIRT(ID3D12GraphicsCommandList1, OMSetDepthBounds)
         void ( STDMETHODCALLTYPE *OMSetDepthBounds )( 
-            ID3D12GraphicsCommandListPreview * This,
+            ID3D12GraphicsCommandList13 * This,
             _In_  FLOAT Min,
             _In_  FLOAT Max);
         
         DECLSPEC_XFGVIRT(ID3D12GraphicsCommandList1, SetSamplePositions)
         void ( STDMETHODCALLTYPE *SetSamplePositions )( 
-            ID3D12GraphicsCommandListPreview * This,
+            ID3D12GraphicsCommandList13 * This,
             _In_  UINT NumSamplesPerPixel,
             _In_  UINT NumPixels,
             _In_reads_(NumSamplesPerPixel*NumPixels)  D3D12_SAMPLE_POSITION *pSamplePositions);
         
         DECLSPEC_XFGVIRT(ID3D12GraphicsCommandList1, ResolveSubresourceRegion)
         void ( STDMETHODCALLTYPE *ResolveSubresourceRegion )( 
-            ID3D12GraphicsCommandListPreview * This,
+            ID3D12GraphicsCommandList13 * This,
             _In_  ID3D12Resource *pDstResource,
             _In_  UINT DstSubresource,
             _In_  UINT DstX,
@@ -45678,24 +46102,24 @@ EXTERN_C const IID IID_ID3D12GraphicsCommandListPreview;
         
         DECLSPEC_XFGVIRT(ID3D12GraphicsCommandList1, SetViewInstanceMask)
         void ( STDMETHODCALLTYPE *SetViewInstanceMask )( 
-            ID3D12GraphicsCommandListPreview * This,
+            ID3D12GraphicsCommandList13 * This,
             _In_  UINT Mask);
         
         DECLSPEC_XFGVIRT(ID3D12GraphicsCommandList2, WriteBufferImmediate)
         void ( STDMETHODCALLTYPE *WriteBufferImmediate )( 
-            ID3D12GraphicsCommandListPreview * This,
+            ID3D12GraphicsCommandList13 * This,
             UINT Count,
             _In_reads_(Count)  const D3D12_WRITEBUFFERIMMEDIATE_PARAMETER *pParams,
             _In_reads_opt_(Count)  const D3D12_WRITEBUFFERIMMEDIATE_MODE *pModes);
         
         DECLSPEC_XFGVIRT(ID3D12GraphicsCommandList3, SetProtectedResourceSession)
         void ( STDMETHODCALLTYPE *SetProtectedResourceSession )( 
-            ID3D12GraphicsCommandListPreview * This,
+            ID3D12GraphicsCommandList13 * This,
             _In_opt_  ID3D12ProtectedResourceSession *pProtectedResourceSession);
         
         DECLSPEC_XFGVIRT(ID3D12GraphicsCommandList4, BeginRenderPass)
         void ( STDMETHODCALLTYPE *BeginRenderPass )( 
-            ID3D12GraphicsCommandListPreview * This,
+            ID3D12GraphicsCommandList13 * This,
             _In_  UINT NumRenderTargets,
             _In_reads_opt_(NumRenderTargets)  const D3D12_RENDER_PASS_RENDER_TARGET_DESC *pRenderTargets,
             _In_opt_  const D3D12_RENDER_PASS_DEPTH_STENCIL_DESC *pDepthStencil,
@@ -45703,108 +46127,108 @@ EXTERN_C const IID IID_ID3D12GraphicsCommandListPreview;
         
         DECLSPEC_XFGVIRT(ID3D12GraphicsCommandList4, EndRenderPass)
         void ( STDMETHODCALLTYPE *EndRenderPass )( 
-            ID3D12GraphicsCommandListPreview * This);
+            ID3D12GraphicsCommandList13 * This);
         
         DECLSPEC_XFGVIRT(ID3D12GraphicsCommandList4, InitializeMetaCommand)
         void ( STDMETHODCALLTYPE *InitializeMetaCommand )( 
-            ID3D12GraphicsCommandListPreview * This,
+            ID3D12GraphicsCommandList13 * This,
             _In_  ID3D12MetaCommand *pMetaCommand,
             _In_reads_bytes_opt_(InitializationParametersDataSizeInBytes)  const void *pInitializationParametersData,
             _In_  SIZE_T InitializationParametersDataSizeInBytes);
         
         DECLSPEC_XFGVIRT(ID3D12GraphicsCommandList4, ExecuteMetaCommand)
         void ( STDMETHODCALLTYPE *ExecuteMetaCommand )( 
-            ID3D12GraphicsCommandListPreview * This,
+            ID3D12GraphicsCommandList13 * This,
             _In_  ID3D12MetaCommand *pMetaCommand,
             _In_reads_bytes_opt_(ExecutionParametersDataSizeInBytes)  const void *pExecutionParametersData,
             _In_  SIZE_T ExecutionParametersDataSizeInBytes);
         
         DECLSPEC_XFGVIRT(ID3D12GraphicsCommandList4, BuildRaytracingAccelerationStructure)
         void ( STDMETHODCALLTYPE *BuildRaytracingAccelerationStructure )( 
-            ID3D12GraphicsCommandListPreview * This,
+            ID3D12GraphicsCommandList13 * This,
             _In_  const D3D12_BUILD_RAYTRACING_ACCELERATION_STRUCTURE_DESC *pDesc,
             _In_  UINT NumPostbuildInfoDescs,
             _In_reads_opt_(NumPostbuildInfoDescs)  const D3D12_RAYTRACING_ACCELERATION_STRUCTURE_POSTBUILD_INFO_DESC *pPostbuildInfoDescs);
         
         DECLSPEC_XFGVIRT(ID3D12GraphicsCommandList4, EmitRaytracingAccelerationStructurePostbuildInfo)
         void ( STDMETHODCALLTYPE *EmitRaytracingAccelerationStructurePostbuildInfo )( 
-            ID3D12GraphicsCommandListPreview * This,
+            ID3D12GraphicsCommandList13 * This,
             _In_  const D3D12_RAYTRACING_ACCELERATION_STRUCTURE_POSTBUILD_INFO_DESC *pDesc,
             _In_  UINT NumSourceAccelerationStructures,
             _In_reads_( NumSourceAccelerationStructures )  const D3D12_GPU_VIRTUAL_ADDRESS *pSourceAccelerationStructureData);
         
         DECLSPEC_XFGVIRT(ID3D12GraphicsCommandList4, CopyRaytracingAccelerationStructure)
         void ( STDMETHODCALLTYPE *CopyRaytracingAccelerationStructure )( 
-            ID3D12GraphicsCommandListPreview * This,
+            ID3D12GraphicsCommandList13 * This,
             _In_  D3D12_GPU_VIRTUAL_ADDRESS DestAccelerationStructureData,
             _In_  D3D12_GPU_VIRTUAL_ADDRESS SourceAccelerationStructureData,
             _In_  D3D12_RAYTRACING_ACCELERATION_STRUCTURE_COPY_MODE Mode);
         
         DECLSPEC_XFGVIRT(ID3D12GraphicsCommandList4, SetPipelineState1)
         void ( STDMETHODCALLTYPE *SetPipelineState1 )( 
-            ID3D12GraphicsCommandListPreview * This,
+            ID3D12GraphicsCommandList13 * This,
             _In_  ID3D12StateObject *pStateObject);
         
         DECLSPEC_XFGVIRT(ID3D12GraphicsCommandList4, DispatchRays)
         void ( STDMETHODCALLTYPE *DispatchRays )( 
-            ID3D12GraphicsCommandListPreview * This,
+            ID3D12GraphicsCommandList13 * This,
             _In_  const D3D12_DISPATCH_RAYS_DESC *pDesc);
         
         DECLSPEC_XFGVIRT(ID3D12GraphicsCommandList5, RSSetShadingRate)
         void ( STDMETHODCALLTYPE *RSSetShadingRate )( 
-            ID3D12GraphicsCommandListPreview * This,
+            ID3D12GraphicsCommandList13 * This,
             _In_  D3D12_SHADING_RATE baseShadingRate,
             _In_reads_opt_(D3D12_RS_SET_SHADING_RATE_COMBINER_COUNT)  const D3D12_SHADING_RATE_COMBINER *combiners);
         
         DECLSPEC_XFGVIRT(ID3D12GraphicsCommandList5, RSSetShadingRateImage)
         void ( STDMETHODCALLTYPE *RSSetShadingRateImage )( 
-            ID3D12GraphicsCommandListPreview * This,
+            ID3D12GraphicsCommandList13 * This,
             _In_opt_  ID3D12Resource *shadingRateImage);
         
         DECLSPEC_XFGVIRT(ID3D12GraphicsCommandList6, DispatchMesh)
         void ( STDMETHODCALLTYPE *DispatchMesh )( 
-            ID3D12GraphicsCommandListPreview * This,
+            ID3D12GraphicsCommandList13 * This,
             _In_  UINT ThreadGroupCountX,
             _In_  UINT ThreadGroupCountY,
             _In_  UINT ThreadGroupCountZ);
         
         DECLSPEC_XFGVIRT(ID3D12GraphicsCommandList7, Barrier)
         void ( STDMETHODCALLTYPE *Barrier )( 
-            ID3D12GraphicsCommandListPreview * This,
+            ID3D12GraphicsCommandList13 * This,
             UINT32 NumBarrierGroups,
             _In_reads_(NumBarrierGroups)  const D3D12_BARRIER_GROUP *pBarrierGroups);
         
         DECLSPEC_XFGVIRT(ID3D12GraphicsCommandList8, OMSetFrontAndBackStencilRef)
         void ( STDMETHODCALLTYPE *OMSetFrontAndBackStencilRef )( 
-            ID3D12GraphicsCommandListPreview * This,
+            ID3D12GraphicsCommandList13 * This,
             _In_  UINT FrontStencilRef,
             _In_  UINT BackStencilRef);
         
         DECLSPEC_XFGVIRT(ID3D12GraphicsCommandList9, RSSetDepthBias)
         void ( STDMETHODCALLTYPE *RSSetDepthBias )( 
-            ID3D12GraphicsCommandListPreview * This,
+            ID3D12GraphicsCommandList13 * This,
             _In_  FLOAT DepthBias,
             _In_  FLOAT DepthBiasClamp,
             _In_  FLOAT SlopeScaledDepthBias);
         
         DECLSPEC_XFGVIRT(ID3D12GraphicsCommandList9, IASetIndexBufferStripCutValue)
         void ( STDMETHODCALLTYPE *IASetIndexBufferStripCutValue )( 
-            ID3D12GraphicsCommandListPreview * This,
+            ID3D12GraphicsCommandList13 * This,
             _In_  D3D12_INDEX_BUFFER_STRIP_CUT_VALUE IBStripCutValue);
         
         DECLSPEC_XFGVIRT(ID3D12GraphicsCommandList10, SetProgram)
         void ( STDMETHODCALLTYPE *SetProgram )( 
-            ID3D12GraphicsCommandListPreview * This,
+            ID3D12GraphicsCommandList13 * This,
             _In_  const D3D12_SET_PROGRAM_DESC *pDesc);
         
         DECLSPEC_XFGVIRT(ID3D12GraphicsCommandList10, DispatchGraph)
         void ( STDMETHODCALLTYPE *DispatchGraph )( 
-            ID3D12GraphicsCommandListPreview * This,
+            ID3D12GraphicsCommandList13 * This,
             _In_  const D3D12_DISPATCH_GRAPH_DESC *pDesc);
         
         DECLSPEC_XFGVIRT(ID3D12GraphicsCommandList11, WaitBarrier)
         void ( STDMETHODCALLTYPE *WaitBarrier )( 
-            ID3D12GraphicsCommandListPreview * This,
+            ID3D12GraphicsCommandList13 * This,
             _In_  UINT NumBarrierGroups,
             _In_reads_(NumBarrierGroups)  const D3D12_BARRIER_GROUP *pBarrierGroups,
             _In_  UINT NumFences,
@@ -45813,7 +46237,7 @@ EXTERN_C const IID IID_ID3D12GraphicsCommandListPreview;
         
         DECLSPEC_XFGVIRT(ID3D12GraphicsCommandList11, SignalBarrier)
         void ( STDMETHODCALLTYPE *SignalBarrier )( 
-            ID3D12GraphicsCommandListPreview * This,
+            ID3D12GraphicsCommandList13 * This,
             _In_  UINT NumBarrierGroups,
             _In_reads_(NumBarrierGroups)  const D3D12_BARRIER_GROUP *pBarrierGroups,
             _In_  ID3D12Fence *pFence,
@@ -45821,7 +46245,7 @@ EXTERN_C const IID IID_ID3D12GraphicsCommandListPreview;
         
         DECLSPEC_XFGVIRT(ID3D12GraphicsCommandList12, CopyBufferRegions)
         void ( STDMETHODCALLTYPE *CopyBufferRegions )( 
-            ID3D12GraphicsCommandListPreview * This,
+            ID3D12GraphicsCommandList13 * This,
             UINT NumRegions,
             _In_reads_(NumRegions)  ID3D12Resource *const *ppDestBuffers,
             _In_reads_(NumRegions)  const UINT64 *pDestOffsets,
@@ -45831,20 +46255,20 @@ EXTERN_C const IID IID_ID3D12GraphicsCommandListPreview;
         
         DECLSPEC_XFGVIRT(ID3D12GraphicsCommandList12, CopyTextureRegions)
         void ( STDMETHODCALLTYPE *CopyTextureRegions )( 
-            ID3D12GraphicsCommandListPreview * This,
+            ID3D12GraphicsCommandList13 * This,
             UINT NumCopyDescs,
             _In_reads_(NumCopyDescs)  const D3D12_TEXTURE_COPY_DESC *pCopyDescs);
         
         DECLSPEC_XFGVIRT(ID3D12GraphicsCommandList12, CopyResources)
         void ( STDMETHODCALLTYPE *CopyResources )( 
-            ID3D12GraphicsCommandListPreview * This,
+            ID3D12GraphicsCommandList13 * This,
             UINT NumSourceDestPairs,
             _In_reads_(NumSourceDestPairs)  ID3D12Resource *const *ppDestResources,
             _In_reads_(NumSourceDestPairs)  ID3D12Resource *const *ppSourceResources);
         
         DECLSPEC_XFGVIRT(ID3D12GraphicsCommandList12, CopyTilesAsync)
         void ( STDMETHODCALLTYPE *CopyTilesAsync )( 
-            ID3D12GraphicsCommandListPreview * This,
+            ID3D12GraphicsCommandList13 * This,
             _In_  ID3D12Resource *pTiledResource,
             _In_  const D3D12_TILED_RESOURCE_COORDINATE *pTileRegionStartCoordinate,
             _In_  const D3D12_TILE_REGION_SIZE *pTileRegionSize,
@@ -45854,7 +46278,7 @@ EXTERN_C const IID IID_ID3D12GraphicsCommandListPreview;
         
         DECLSPEC_XFGVIRT(ID3D12GraphicsCommandList12, ResolveSubresourceRegionAsync)
         void ( STDMETHODCALLTYPE *ResolveSubresourceRegionAsync )( 
-            ID3D12GraphicsCommandListPreview * This,
+            ID3D12GraphicsCommandList13 * This,
             _In_  ID3D12Resource *pDestResource,
             UINT DestSubresource,
             UINT DestX,
@@ -45867,7 +46291,7 @@ EXTERN_C const IID IID_ID3D12GraphicsCommandListPreview;
         
         DECLSPEC_XFGVIRT(ID3D12GraphicsCommandList12, ResolveQueryDataAsync)
         void ( STDMETHODCALLTYPE *ResolveQueryDataAsync )( 
-            ID3D12GraphicsCommandListPreview * This,
+            ID3D12GraphicsCommandList13 * This,
             _In_  ID3D12QueryHeap *pQueryHeap,
             D3D12_QUERY_TYPE Type,
             UINT StartIndex,
@@ -45877,7 +46301,7 @@ EXTERN_C const IID IID_ID3D12GraphicsCommandListPreview;
         
         DECLSPEC_XFGVIRT(ID3D12GraphicsCommandList12, ClearBoundDepthStencilView)
         void ( STDMETHODCALLTYPE *ClearBoundDepthStencilView )( 
-            ID3D12GraphicsCommandListPreview * This,
+            ID3D12GraphicsCommandList13 * This,
             D3D12_CLEAR_FLAGS ClearFlags,
             FLOAT Depth,
             UINT8 Stencil,
@@ -45886,7 +46310,7 @@ EXTERN_C const IID IID_ID3D12GraphicsCommandListPreview;
         
         DECLSPEC_XFGVIRT(ID3D12GraphicsCommandList12, ClearBoundRenderTargetViews)
         void ( STDMETHODCALLTYPE *ClearBoundRenderTargetViews )( 
-            ID3D12GraphicsCommandListPreview * This,
+            ID3D12GraphicsCommandList13 * This,
             UINT RenderTargetMask,
             _In_reads_(8)  const D3D12_CLEAR_DATA *pClearValues,
             _In_reads_opt_(8)  const UINT *pNumRegions,
@@ -45894,34 +46318,28 @@ EXTERN_C const IID IID_ID3D12GraphicsCommandListPreview;
         
         DECLSPEC_XFGVIRT(ID3D12GraphicsCommandList12, ClearTextureSubresources)
         void ( STDMETHODCALLTYPE *ClearTextureSubresources )( 
-            ID3D12GraphicsCommandListPreview * This,
+            ID3D12GraphicsCommandList13 * This,
             UINT NumClearDescs,
             _In_reads_(NumClearDescs)   const D3D12_CLEAR_TEXTURE_DESC *pClearDescs);
         
         DECLSPEC_XFGVIRT(ID3D12GraphicsCommandList12, FillBuffers)
         void ( STDMETHODCALLTYPE *FillBuffers )( 
-            ID3D12GraphicsCommandListPreview * This,
+            ID3D12GraphicsCommandList13 * This,
             UINT NumFillDescs,
             _In_reads_(NumFillDescs)  const D3D12_FILL_BUFFER_DESC *pFillDescs);
         
-        DECLSPEC_XFGVIRT(ID3D12GraphicsCommandListPreview, SetWorkGraphMaximumGPUInputRecords)
-        void ( STDMETHODCALLTYPE *SetWorkGraphMaximumGPUInputRecords )( 
-            ID3D12GraphicsCommandListPreview * This,
-            _In_  UINT MaxRecords,
-            _In_  UINT MaxNodeInputs);
-        
-        DECLSPEC_XFGVIRT(ID3D12GraphicsCommandListPreview, ConvertLinearAlgebraMatrix)
+        DECLSPEC_XFGVIRT(ID3D12GraphicsCommandList13, ConvertLinearAlgebraMatrix)
         void ( STDMETHODCALLTYPE *ConvertLinearAlgebraMatrix )( 
-            ID3D12GraphicsCommandListPreview * This,
+            ID3D12GraphicsCommandList13 * This,
             _In_  const D3D12_LINEAR_ALGEBRA_MATRIX_CONVERSION_INFO *pDesc,
             _In_  UINT DescCount);
         
         END_INTERFACE
-    } ID3D12GraphicsCommandListPreviewVtbl;
+    } ID3D12GraphicsCommandList13Vtbl;
 
-    interface ID3D12GraphicsCommandListPreview
+    interface ID3D12GraphicsCommandList13
     {
-        CONST_VTBL struct ID3D12GraphicsCommandListPreviewVtbl *lpVtbl;
+        CONST_VTBL struct ID3D12GraphicsCommandList13Vtbl *lpVtbl;
     };
 
     
@@ -45929,321 +46347,318 @@ EXTERN_C const IID IID_ID3D12GraphicsCommandListPreview;
 #ifdef COBJMACROS
 
 
-#define ID3D12GraphicsCommandListPreview_QueryInterface(This,riid,ppvObject)	\
+#define ID3D12GraphicsCommandList13_QueryInterface(This,riid,ppvObject)	\
     ( (This)->lpVtbl -> QueryInterface(This,riid,ppvObject) ) 
 
-#define ID3D12GraphicsCommandListPreview_AddRef(This)	\
+#define ID3D12GraphicsCommandList13_AddRef(This)	\
     ( (This)->lpVtbl -> AddRef(This) ) 
 
-#define ID3D12GraphicsCommandListPreview_Release(This)	\
+#define ID3D12GraphicsCommandList13_Release(This)	\
     ( (This)->lpVtbl -> Release(This) ) 
 
 
-#define ID3D12GraphicsCommandListPreview_GetPrivateData(This,guid,pDataSize,pData)	\
+#define ID3D12GraphicsCommandList13_GetPrivateData(This,guid,pDataSize,pData)	\
     ( (This)->lpVtbl -> GetPrivateData(This,guid,pDataSize,pData) ) 
 
-#define ID3D12GraphicsCommandListPreview_SetPrivateData(This,guid,DataSize,pData)	\
+#define ID3D12GraphicsCommandList13_SetPrivateData(This,guid,DataSize,pData)	\
     ( (This)->lpVtbl -> SetPrivateData(This,guid,DataSize,pData) ) 
 
-#define ID3D12GraphicsCommandListPreview_SetPrivateDataInterface(This,guid,pData)	\
+#define ID3D12GraphicsCommandList13_SetPrivateDataInterface(This,guid,pData)	\
     ( (This)->lpVtbl -> SetPrivateDataInterface(This,guid,pData) ) 
 
-#define ID3D12GraphicsCommandListPreview_SetName(This,Name)	\
+#define ID3D12GraphicsCommandList13_SetName(This,Name)	\
     ( (This)->lpVtbl -> SetName(This,Name) ) 
 
 
-#define ID3D12GraphicsCommandListPreview_GetDevice(This,riid,ppvDevice)	\
+#define ID3D12GraphicsCommandList13_GetDevice(This,riid,ppvDevice)	\
     ( (This)->lpVtbl -> GetDevice(This,riid,ppvDevice) ) 
 
 
-#define ID3D12GraphicsCommandListPreview_GetType(This)	\
+#define ID3D12GraphicsCommandList13_GetType(This)	\
     ( (This)->lpVtbl -> GetType(This) ) 
 
 
-#define ID3D12GraphicsCommandListPreview_Close(This)	\
+#define ID3D12GraphicsCommandList13_Close(This)	\
     ( (This)->lpVtbl -> Close(This) ) 
 
-#define ID3D12GraphicsCommandListPreview_Reset(This,pAllocator,pInitialState)	\
+#define ID3D12GraphicsCommandList13_Reset(This,pAllocator,pInitialState)	\
     ( (This)->lpVtbl -> Reset(This,pAllocator,pInitialState) ) 
 
-#define ID3D12GraphicsCommandListPreview_ClearState(This,pPipelineState)	\
+#define ID3D12GraphicsCommandList13_ClearState(This,pPipelineState)	\
     ( (This)->lpVtbl -> ClearState(This,pPipelineState) ) 
 
-#define ID3D12GraphicsCommandListPreview_DrawInstanced(This,VertexCountPerInstance,InstanceCount,StartVertexLocation,StartInstanceLocation)	\
+#define ID3D12GraphicsCommandList13_DrawInstanced(This,VertexCountPerInstance,InstanceCount,StartVertexLocation,StartInstanceLocation)	\
     ( (This)->lpVtbl -> DrawInstanced(This,VertexCountPerInstance,InstanceCount,StartVertexLocation,StartInstanceLocation) ) 
 
-#define ID3D12GraphicsCommandListPreview_DrawIndexedInstanced(This,IndexCountPerInstance,InstanceCount,StartIndexLocation,BaseVertexLocation,StartInstanceLocation)	\
+#define ID3D12GraphicsCommandList13_DrawIndexedInstanced(This,IndexCountPerInstance,InstanceCount,StartIndexLocation,BaseVertexLocation,StartInstanceLocation)	\
     ( (This)->lpVtbl -> DrawIndexedInstanced(This,IndexCountPerInstance,InstanceCount,StartIndexLocation,BaseVertexLocation,StartInstanceLocation) ) 
 
-#define ID3D12GraphicsCommandListPreview_Dispatch(This,ThreadGroupCountX,ThreadGroupCountY,ThreadGroupCountZ)	\
+#define ID3D12GraphicsCommandList13_Dispatch(This,ThreadGroupCountX,ThreadGroupCountY,ThreadGroupCountZ)	\
     ( (This)->lpVtbl -> Dispatch(This,ThreadGroupCountX,ThreadGroupCountY,ThreadGroupCountZ) ) 
 
-#define ID3D12GraphicsCommandListPreview_CopyBufferRegion(This,pDstBuffer,DstOffset,pSrcBuffer,SrcOffset,NumBytes)	\
+#define ID3D12GraphicsCommandList13_CopyBufferRegion(This,pDstBuffer,DstOffset,pSrcBuffer,SrcOffset,NumBytes)	\
     ( (This)->lpVtbl -> CopyBufferRegion(This,pDstBuffer,DstOffset,pSrcBuffer,SrcOffset,NumBytes) ) 
 
-#define ID3D12GraphicsCommandListPreview_CopyTextureRegion(This,pDst,DstX,DstY,DstZ,pSrc,pSrcBox)	\
+#define ID3D12GraphicsCommandList13_CopyTextureRegion(This,pDst,DstX,DstY,DstZ,pSrc,pSrcBox)	\
     ( (This)->lpVtbl -> CopyTextureRegion(This,pDst,DstX,DstY,DstZ,pSrc,pSrcBox) ) 
 
-#define ID3D12GraphicsCommandListPreview_CopyResource(This,pDstResource,pSrcResource)	\
+#define ID3D12GraphicsCommandList13_CopyResource(This,pDstResource,pSrcResource)	\
     ( (This)->lpVtbl -> CopyResource(This,pDstResource,pSrcResource) ) 
 
-#define ID3D12GraphicsCommandListPreview_CopyTiles(This,pTiledResource,pTileRegionStartCoordinate,pTileRegionSize,pBuffer,BufferStartOffsetInBytes,Flags)	\
+#define ID3D12GraphicsCommandList13_CopyTiles(This,pTiledResource,pTileRegionStartCoordinate,pTileRegionSize,pBuffer,BufferStartOffsetInBytes,Flags)	\
     ( (This)->lpVtbl -> CopyTiles(This,pTiledResource,pTileRegionStartCoordinate,pTileRegionSize,pBuffer,BufferStartOffsetInBytes,Flags) ) 
 
-#define ID3D12GraphicsCommandListPreview_ResolveSubresource(This,pDstResource,DstSubresource,pSrcResource,SrcSubresource,Format)	\
+#define ID3D12GraphicsCommandList13_ResolveSubresource(This,pDstResource,DstSubresource,pSrcResource,SrcSubresource,Format)	\
     ( (This)->lpVtbl -> ResolveSubresource(This,pDstResource,DstSubresource,pSrcResource,SrcSubresource,Format) ) 
 
-#define ID3D12GraphicsCommandListPreview_IASetPrimitiveTopology(This,PrimitiveTopology)	\
+#define ID3D12GraphicsCommandList13_IASetPrimitiveTopology(This,PrimitiveTopology)	\
     ( (This)->lpVtbl -> IASetPrimitiveTopology(This,PrimitiveTopology) ) 
 
-#define ID3D12GraphicsCommandListPreview_RSSetViewports(This,NumViewports,pViewports)	\
+#define ID3D12GraphicsCommandList13_RSSetViewports(This,NumViewports,pViewports)	\
     ( (This)->lpVtbl -> RSSetViewports(This,NumViewports,pViewports) ) 
 
-#define ID3D12GraphicsCommandListPreview_RSSetScissorRects(This,NumRects,pRects)	\
+#define ID3D12GraphicsCommandList13_RSSetScissorRects(This,NumRects,pRects)	\
     ( (This)->lpVtbl -> RSSetScissorRects(This,NumRects,pRects) ) 
 
-#define ID3D12GraphicsCommandListPreview_OMSetBlendFactor(This,BlendFactor)	\
+#define ID3D12GraphicsCommandList13_OMSetBlendFactor(This,BlendFactor)	\
     ( (This)->lpVtbl -> OMSetBlendFactor(This,BlendFactor) ) 
 
-#define ID3D12GraphicsCommandListPreview_OMSetStencilRef(This,StencilRef)	\
+#define ID3D12GraphicsCommandList13_OMSetStencilRef(This,StencilRef)	\
     ( (This)->lpVtbl -> OMSetStencilRef(This,StencilRef) ) 
 
-#define ID3D12GraphicsCommandListPreview_SetPipelineState(This,pPipelineState)	\
+#define ID3D12GraphicsCommandList13_SetPipelineState(This,pPipelineState)	\
     ( (This)->lpVtbl -> SetPipelineState(This,pPipelineState) ) 
 
-#define ID3D12GraphicsCommandListPreview_ResourceBarrier(This,NumBarriers,pBarriers)	\
+#define ID3D12GraphicsCommandList13_ResourceBarrier(This,NumBarriers,pBarriers)	\
     ( (This)->lpVtbl -> ResourceBarrier(This,NumBarriers,pBarriers) ) 
 
-#define ID3D12GraphicsCommandListPreview_ExecuteBundle(This,pCommandList)	\
+#define ID3D12GraphicsCommandList13_ExecuteBundle(This,pCommandList)	\
     ( (This)->lpVtbl -> ExecuteBundle(This,pCommandList) ) 
 
-#define ID3D12GraphicsCommandListPreview_SetDescriptorHeaps(This,NumDescriptorHeaps,ppDescriptorHeaps)	\
+#define ID3D12GraphicsCommandList13_SetDescriptorHeaps(This,NumDescriptorHeaps,ppDescriptorHeaps)	\
     ( (This)->lpVtbl -> SetDescriptorHeaps(This,NumDescriptorHeaps,ppDescriptorHeaps) ) 
 
-#define ID3D12GraphicsCommandListPreview_SetComputeRootSignature(This,pRootSignature)	\
+#define ID3D12GraphicsCommandList13_SetComputeRootSignature(This,pRootSignature)	\
     ( (This)->lpVtbl -> SetComputeRootSignature(This,pRootSignature) ) 
 
-#define ID3D12GraphicsCommandListPreview_SetGraphicsRootSignature(This,pRootSignature)	\
+#define ID3D12GraphicsCommandList13_SetGraphicsRootSignature(This,pRootSignature)	\
     ( (This)->lpVtbl -> SetGraphicsRootSignature(This,pRootSignature) ) 
 
-#define ID3D12GraphicsCommandListPreview_SetComputeRootDescriptorTable(This,RootParameterIndex,BaseDescriptor)	\
+#define ID3D12GraphicsCommandList13_SetComputeRootDescriptorTable(This,RootParameterIndex,BaseDescriptor)	\
     ( (This)->lpVtbl -> SetComputeRootDescriptorTable(This,RootParameterIndex,BaseDescriptor) ) 
 
-#define ID3D12GraphicsCommandListPreview_SetGraphicsRootDescriptorTable(This,RootParameterIndex,BaseDescriptor)	\
+#define ID3D12GraphicsCommandList13_SetGraphicsRootDescriptorTable(This,RootParameterIndex,BaseDescriptor)	\
     ( (This)->lpVtbl -> SetGraphicsRootDescriptorTable(This,RootParameterIndex,BaseDescriptor) ) 
 
-#define ID3D12GraphicsCommandListPreview_SetComputeRoot32BitConstant(This,RootParameterIndex,SrcData,DestOffsetIn32BitValues)	\
+#define ID3D12GraphicsCommandList13_SetComputeRoot32BitConstant(This,RootParameterIndex,SrcData,DestOffsetIn32BitValues)	\
     ( (This)->lpVtbl -> SetComputeRoot32BitConstant(This,RootParameterIndex,SrcData,DestOffsetIn32BitValues) ) 
 
-#define ID3D12GraphicsCommandListPreview_SetGraphicsRoot32BitConstant(This,RootParameterIndex,SrcData,DestOffsetIn32BitValues)	\
+#define ID3D12GraphicsCommandList13_SetGraphicsRoot32BitConstant(This,RootParameterIndex,SrcData,DestOffsetIn32BitValues)	\
     ( (This)->lpVtbl -> SetGraphicsRoot32BitConstant(This,RootParameterIndex,SrcData,DestOffsetIn32BitValues) ) 
 
-#define ID3D12GraphicsCommandListPreview_SetComputeRoot32BitConstants(This,RootParameterIndex,Num32BitValuesToSet,pSrcData,DestOffsetIn32BitValues)	\
+#define ID3D12GraphicsCommandList13_SetComputeRoot32BitConstants(This,RootParameterIndex,Num32BitValuesToSet,pSrcData,DestOffsetIn32BitValues)	\
     ( (This)->lpVtbl -> SetComputeRoot32BitConstants(This,RootParameterIndex,Num32BitValuesToSet,pSrcData,DestOffsetIn32BitValues) ) 
 
-#define ID3D12GraphicsCommandListPreview_SetGraphicsRoot32BitConstants(This,RootParameterIndex,Num32BitValuesToSet,pSrcData,DestOffsetIn32BitValues)	\
+#define ID3D12GraphicsCommandList13_SetGraphicsRoot32BitConstants(This,RootParameterIndex,Num32BitValuesToSet,pSrcData,DestOffsetIn32BitValues)	\
     ( (This)->lpVtbl -> SetGraphicsRoot32BitConstants(This,RootParameterIndex,Num32BitValuesToSet,pSrcData,DestOffsetIn32BitValues) ) 
 
-#define ID3D12GraphicsCommandListPreview_SetComputeRootConstantBufferView(This,RootParameterIndex,BufferLocation)	\
+#define ID3D12GraphicsCommandList13_SetComputeRootConstantBufferView(This,RootParameterIndex,BufferLocation)	\
     ( (This)->lpVtbl -> SetComputeRootConstantBufferView(This,RootParameterIndex,BufferLocation) ) 
 
-#define ID3D12GraphicsCommandListPreview_SetGraphicsRootConstantBufferView(This,RootParameterIndex,BufferLocation)	\
+#define ID3D12GraphicsCommandList13_SetGraphicsRootConstantBufferView(This,RootParameterIndex,BufferLocation)	\
     ( (This)->lpVtbl -> SetGraphicsRootConstantBufferView(This,RootParameterIndex,BufferLocation) ) 
 
-#define ID3D12GraphicsCommandListPreview_SetComputeRootShaderResourceView(This,RootParameterIndex,BufferLocation)	\
+#define ID3D12GraphicsCommandList13_SetComputeRootShaderResourceView(This,RootParameterIndex,BufferLocation)	\
     ( (This)->lpVtbl -> SetComputeRootShaderResourceView(This,RootParameterIndex,BufferLocation) ) 
 
-#define ID3D12GraphicsCommandListPreview_SetGraphicsRootShaderResourceView(This,RootParameterIndex,BufferLocation)	\
+#define ID3D12GraphicsCommandList13_SetGraphicsRootShaderResourceView(This,RootParameterIndex,BufferLocation)	\
     ( (This)->lpVtbl -> SetGraphicsRootShaderResourceView(This,RootParameterIndex,BufferLocation) ) 
 
-#define ID3D12GraphicsCommandListPreview_SetComputeRootUnorderedAccessView(This,RootParameterIndex,BufferLocation)	\
+#define ID3D12GraphicsCommandList13_SetComputeRootUnorderedAccessView(This,RootParameterIndex,BufferLocation)	\
     ( (This)->lpVtbl -> SetComputeRootUnorderedAccessView(This,RootParameterIndex,BufferLocation) ) 
 
-#define ID3D12GraphicsCommandListPreview_SetGraphicsRootUnorderedAccessView(This,RootParameterIndex,BufferLocation)	\
+#define ID3D12GraphicsCommandList13_SetGraphicsRootUnorderedAccessView(This,RootParameterIndex,BufferLocation)	\
     ( (This)->lpVtbl -> SetGraphicsRootUnorderedAccessView(This,RootParameterIndex,BufferLocation) ) 
 
-#define ID3D12GraphicsCommandListPreview_IASetIndexBuffer(This,pView)	\
+#define ID3D12GraphicsCommandList13_IASetIndexBuffer(This,pView)	\
     ( (This)->lpVtbl -> IASetIndexBuffer(This,pView) ) 
 
-#define ID3D12GraphicsCommandListPreview_IASetVertexBuffers(This,StartSlot,NumViews,pViews)	\
+#define ID3D12GraphicsCommandList13_IASetVertexBuffers(This,StartSlot,NumViews,pViews)	\
     ( (This)->lpVtbl -> IASetVertexBuffers(This,StartSlot,NumViews,pViews) ) 
 
-#define ID3D12GraphicsCommandListPreview_SOSetTargets(This,StartSlot,NumViews,pViews)	\
+#define ID3D12GraphicsCommandList13_SOSetTargets(This,StartSlot,NumViews,pViews)	\
     ( (This)->lpVtbl -> SOSetTargets(This,StartSlot,NumViews,pViews) ) 
 
-#define ID3D12GraphicsCommandListPreview_OMSetRenderTargets(This,NumRenderTargetDescriptors,pRenderTargetDescriptors,RTsSingleHandleToDescriptorRange,pDepthStencilDescriptor)	\
+#define ID3D12GraphicsCommandList13_OMSetRenderTargets(This,NumRenderTargetDescriptors,pRenderTargetDescriptors,RTsSingleHandleToDescriptorRange,pDepthStencilDescriptor)	\
     ( (This)->lpVtbl -> OMSetRenderTargets(This,NumRenderTargetDescriptors,pRenderTargetDescriptors,RTsSingleHandleToDescriptorRange,pDepthStencilDescriptor) ) 
 
-#define ID3D12GraphicsCommandListPreview_ClearDepthStencilView(This,DepthStencilView,ClearFlags,Depth,Stencil,NumRects,pRects)	\
+#define ID3D12GraphicsCommandList13_ClearDepthStencilView(This,DepthStencilView,ClearFlags,Depth,Stencil,NumRects,pRects)	\
     ( (This)->lpVtbl -> ClearDepthStencilView(This,DepthStencilView,ClearFlags,Depth,Stencil,NumRects,pRects) ) 
 
-#define ID3D12GraphicsCommandListPreview_ClearRenderTargetView(This,RenderTargetView,ColorRGBA,NumRects,pRects)	\
+#define ID3D12GraphicsCommandList13_ClearRenderTargetView(This,RenderTargetView,ColorRGBA,NumRects,pRects)	\
     ( (This)->lpVtbl -> ClearRenderTargetView(This,RenderTargetView,ColorRGBA,NumRects,pRects) ) 
 
-#define ID3D12GraphicsCommandListPreview_ClearUnorderedAccessViewUint(This,ViewGPUHandleInCurrentHeap,ViewCPUHandle,pResource,Values,NumRects,pRects)	\
+#define ID3D12GraphicsCommandList13_ClearUnorderedAccessViewUint(This,ViewGPUHandleInCurrentHeap,ViewCPUHandle,pResource,Values,NumRects,pRects)	\
     ( (This)->lpVtbl -> ClearUnorderedAccessViewUint(This,ViewGPUHandleInCurrentHeap,ViewCPUHandle,pResource,Values,NumRects,pRects) ) 
 
-#define ID3D12GraphicsCommandListPreview_ClearUnorderedAccessViewFloat(This,ViewGPUHandleInCurrentHeap,ViewCPUHandle,pResource,Values,NumRects,pRects)	\
+#define ID3D12GraphicsCommandList13_ClearUnorderedAccessViewFloat(This,ViewGPUHandleInCurrentHeap,ViewCPUHandle,pResource,Values,NumRects,pRects)	\
     ( (This)->lpVtbl -> ClearUnorderedAccessViewFloat(This,ViewGPUHandleInCurrentHeap,ViewCPUHandle,pResource,Values,NumRects,pRects) ) 
 
-#define ID3D12GraphicsCommandListPreview_DiscardResource(This,pResource,pRegion)	\
+#define ID3D12GraphicsCommandList13_DiscardResource(This,pResource,pRegion)	\
     ( (This)->lpVtbl -> DiscardResource(This,pResource,pRegion) ) 
 
-#define ID3D12GraphicsCommandListPreview_BeginQuery(This,pQueryHeap,Type,Index)	\
+#define ID3D12GraphicsCommandList13_BeginQuery(This,pQueryHeap,Type,Index)	\
     ( (This)->lpVtbl -> BeginQuery(This,pQueryHeap,Type,Index) ) 
 
-#define ID3D12GraphicsCommandListPreview_EndQuery(This,pQueryHeap,Type,Index)	\
+#define ID3D12GraphicsCommandList13_EndQuery(This,pQueryHeap,Type,Index)	\
     ( (This)->lpVtbl -> EndQuery(This,pQueryHeap,Type,Index) ) 
 
-#define ID3D12GraphicsCommandListPreview_ResolveQueryData(This,pQueryHeap,Type,StartIndex,NumQueries,pDestinationBuffer,AlignedDestinationBufferOffset)	\
+#define ID3D12GraphicsCommandList13_ResolveQueryData(This,pQueryHeap,Type,StartIndex,NumQueries,pDestinationBuffer,AlignedDestinationBufferOffset)	\
     ( (This)->lpVtbl -> ResolveQueryData(This,pQueryHeap,Type,StartIndex,NumQueries,pDestinationBuffer,AlignedDestinationBufferOffset) ) 
 
-#define ID3D12GraphicsCommandListPreview_SetPredication(This,pBuffer,AlignedBufferOffset,Operation)	\
+#define ID3D12GraphicsCommandList13_SetPredication(This,pBuffer,AlignedBufferOffset,Operation)	\
     ( (This)->lpVtbl -> SetPredication(This,pBuffer,AlignedBufferOffset,Operation) ) 
 
-#define ID3D12GraphicsCommandListPreview_SetMarker(This,Metadata,pData,Size)	\
+#define ID3D12GraphicsCommandList13_SetMarker(This,Metadata,pData,Size)	\
     ( (This)->lpVtbl -> SetMarker(This,Metadata,pData,Size) ) 
 
-#define ID3D12GraphicsCommandListPreview_BeginEvent(This,Metadata,pData,Size)	\
+#define ID3D12GraphicsCommandList13_BeginEvent(This,Metadata,pData,Size)	\
     ( (This)->lpVtbl -> BeginEvent(This,Metadata,pData,Size) ) 
 
-#define ID3D12GraphicsCommandListPreview_EndEvent(This)	\
+#define ID3D12GraphicsCommandList13_EndEvent(This)	\
     ( (This)->lpVtbl -> EndEvent(This) ) 
 
-#define ID3D12GraphicsCommandListPreview_ExecuteIndirect(This,pCommandSignature,MaxCommandCount,pArgumentBuffer,ArgumentBufferOffset,pCountBuffer,CountBufferOffset)	\
+#define ID3D12GraphicsCommandList13_ExecuteIndirect(This,pCommandSignature,MaxCommandCount,pArgumentBuffer,ArgumentBufferOffset,pCountBuffer,CountBufferOffset)	\
     ( (This)->lpVtbl -> ExecuteIndirect(This,pCommandSignature,MaxCommandCount,pArgumentBuffer,ArgumentBufferOffset,pCountBuffer,CountBufferOffset) ) 
 
 
-#define ID3D12GraphicsCommandListPreview_AtomicCopyBufferUINT(This,pDstBuffer,DstOffset,pSrcBuffer,SrcOffset,Dependencies,ppDependentResources,pDependentSubresourceRanges)	\
+#define ID3D12GraphicsCommandList13_AtomicCopyBufferUINT(This,pDstBuffer,DstOffset,pSrcBuffer,SrcOffset,Dependencies,ppDependentResources,pDependentSubresourceRanges)	\
     ( (This)->lpVtbl -> AtomicCopyBufferUINT(This,pDstBuffer,DstOffset,pSrcBuffer,SrcOffset,Dependencies,ppDependentResources,pDependentSubresourceRanges) ) 
 
-#define ID3D12GraphicsCommandListPreview_AtomicCopyBufferUINT64(This,pDstBuffer,DstOffset,pSrcBuffer,SrcOffset,Dependencies,ppDependentResources,pDependentSubresourceRanges)	\
+#define ID3D12GraphicsCommandList13_AtomicCopyBufferUINT64(This,pDstBuffer,DstOffset,pSrcBuffer,SrcOffset,Dependencies,ppDependentResources,pDependentSubresourceRanges)	\
     ( (This)->lpVtbl -> AtomicCopyBufferUINT64(This,pDstBuffer,DstOffset,pSrcBuffer,SrcOffset,Dependencies,ppDependentResources,pDependentSubresourceRanges) ) 
 
-#define ID3D12GraphicsCommandListPreview_OMSetDepthBounds(This,Min,Max)	\
+#define ID3D12GraphicsCommandList13_OMSetDepthBounds(This,Min,Max)	\
     ( (This)->lpVtbl -> OMSetDepthBounds(This,Min,Max) ) 
 
-#define ID3D12GraphicsCommandListPreview_SetSamplePositions(This,NumSamplesPerPixel,NumPixels,pSamplePositions)	\
+#define ID3D12GraphicsCommandList13_SetSamplePositions(This,NumSamplesPerPixel,NumPixels,pSamplePositions)	\
     ( (This)->lpVtbl -> SetSamplePositions(This,NumSamplesPerPixel,NumPixels,pSamplePositions) ) 
 
-#define ID3D12GraphicsCommandListPreview_ResolveSubresourceRegion(This,pDstResource,DstSubresource,DstX,DstY,pSrcResource,SrcSubresource,pSrcRect,Format,ResolveMode)	\
+#define ID3D12GraphicsCommandList13_ResolveSubresourceRegion(This,pDstResource,DstSubresource,DstX,DstY,pSrcResource,SrcSubresource,pSrcRect,Format,ResolveMode)	\
     ( (This)->lpVtbl -> ResolveSubresourceRegion(This,pDstResource,DstSubresource,DstX,DstY,pSrcResource,SrcSubresource,pSrcRect,Format,ResolveMode) ) 
 
-#define ID3D12GraphicsCommandListPreview_SetViewInstanceMask(This,Mask)	\
+#define ID3D12GraphicsCommandList13_SetViewInstanceMask(This,Mask)	\
     ( (This)->lpVtbl -> SetViewInstanceMask(This,Mask) ) 
 
 
-#define ID3D12GraphicsCommandListPreview_WriteBufferImmediate(This,Count,pParams,pModes)	\
+#define ID3D12GraphicsCommandList13_WriteBufferImmediate(This,Count,pParams,pModes)	\
     ( (This)->lpVtbl -> WriteBufferImmediate(This,Count,pParams,pModes) ) 
 
 
-#define ID3D12GraphicsCommandListPreview_SetProtectedResourceSession(This,pProtectedResourceSession)	\
+#define ID3D12GraphicsCommandList13_SetProtectedResourceSession(This,pProtectedResourceSession)	\
     ( (This)->lpVtbl -> SetProtectedResourceSession(This,pProtectedResourceSession) ) 
 
 
-#define ID3D12GraphicsCommandListPreview_BeginRenderPass(This,NumRenderTargets,pRenderTargets,pDepthStencil,Flags)	\
+#define ID3D12GraphicsCommandList13_BeginRenderPass(This,NumRenderTargets,pRenderTargets,pDepthStencil,Flags)	\
     ( (This)->lpVtbl -> BeginRenderPass(This,NumRenderTargets,pRenderTargets,pDepthStencil,Flags) ) 
 
-#define ID3D12GraphicsCommandListPreview_EndRenderPass(This)	\
+#define ID3D12GraphicsCommandList13_EndRenderPass(This)	\
     ( (This)->lpVtbl -> EndRenderPass(This) ) 
 
-#define ID3D12GraphicsCommandListPreview_InitializeMetaCommand(This,pMetaCommand,pInitializationParametersData,InitializationParametersDataSizeInBytes)	\
+#define ID3D12GraphicsCommandList13_InitializeMetaCommand(This,pMetaCommand,pInitializationParametersData,InitializationParametersDataSizeInBytes)	\
     ( (This)->lpVtbl -> InitializeMetaCommand(This,pMetaCommand,pInitializationParametersData,InitializationParametersDataSizeInBytes) ) 
 
-#define ID3D12GraphicsCommandListPreview_ExecuteMetaCommand(This,pMetaCommand,pExecutionParametersData,ExecutionParametersDataSizeInBytes)	\
+#define ID3D12GraphicsCommandList13_ExecuteMetaCommand(This,pMetaCommand,pExecutionParametersData,ExecutionParametersDataSizeInBytes)	\
     ( (This)->lpVtbl -> ExecuteMetaCommand(This,pMetaCommand,pExecutionParametersData,ExecutionParametersDataSizeInBytes) ) 
 
-#define ID3D12GraphicsCommandListPreview_BuildRaytracingAccelerationStructure(This,pDesc,NumPostbuildInfoDescs,pPostbuildInfoDescs)	\
+#define ID3D12GraphicsCommandList13_BuildRaytracingAccelerationStructure(This,pDesc,NumPostbuildInfoDescs,pPostbuildInfoDescs)	\
     ( (This)->lpVtbl -> BuildRaytracingAccelerationStructure(This,pDesc,NumPostbuildInfoDescs,pPostbuildInfoDescs) ) 
 
-#define ID3D12GraphicsCommandListPreview_EmitRaytracingAccelerationStructurePostbuildInfo(This,pDesc,NumSourceAccelerationStructures,pSourceAccelerationStructureData)	\
+#define ID3D12GraphicsCommandList13_EmitRaytracingAccelerationStructurePostbuildInfo(This,pDesc,NumSourceAccelerationStructures,pSourceAccelerationStructureData)	\
     ( (This)->lpVtbl -> EmitRaytracingAccelerationStructurePostbuildInfo(This,pDesc,NumSourceAccelerationStructures,pSourceAccelerationStructureData) ) 
 
-#define ID3D12GraphicsCommandListPreview_CopyRaytracingAccelerationStructure(This,DestAccelerationStructureData,SourceAccelerationStructureData,Mode)	\
+#define ID3D12GraphicsCommandList13_CopyRaytracingAccelerationStructure(This,DestAccelerationStructureData,SourceAccelerationStructureData,Mode)	\
     ( (This)->lpVtbl -> CopyRaytracingAccelerationStructure(This,DestAccelerationStructureData,SourceAccelerationStructureData,Mode) ) 
 
-#define ID3D12GraphicsCommandListPreview_SetPipelineState1(This,pStateObject)	\
+#define ID3D12GraphicsCommandList13_SetPipelineState1(This,pStateObject)	\
     ( (This)->lpVtbl -> SetPipelineState1(This,pStateObject) ) 
 
-#define ID3D12GraphicsCommandListPreview_DispatchRays(This,pDesc)	\
+#define ID3D12GraphicsCommandList13_DispatchRays(This,pDesc)	\
     ( (This)->lpVtbl -> DispatchRays(This,pDesc) ) 
 
 
-#define ID3D12GraphicsCommandListPreview_RSSetShadingRate(This,baseShadingRate,combiners)	\
+#define ID3D12GraphicsCommandList13_RSSetShadingRate(This,baseShadingRate,combiners)	\
     ( (This)->lpVtbl -> RSSetShadingRate(This,baseShadingRate,combiners) ) 
 
-#define ID3D12GraphicsCommandListPreview_RSSetShadingRateImage(This,shadingRateImage)	\
+#define ID3D12GraphicsCommandList13_RSSetShadingRateImage(This,shadingRateImage)	\
     ( (This)->lpVtbl -> RSSetShadingRateImage(This,shadingRateImage) ) 
 
 
-#define ID3D12GraphicsCommandListPreview_DispatchMesh(This,ThreadGroupCountX,ThreadGroupCountY,ThreadGroupCountZ)	\
+#define ID3D12GraphicsCommandList13_DispatchMesh(This,ThreadGroupCountX,ThreadGroupCountY,ThreadGroupCountZ)	\
     ( (This)->lpVtbl -> DispatchMesh(This,ThreadGroupCountX,ThreadGroupCountY,ThreadGroupCountZ) ) 
 
 
-#define ID3D12GraphicsCommandListPreview_Barrier(This,NumBarrierGroups,pBarrierGroups)	\
+#define ID3D12GraphicsCommandList13_Barrier(This,NumBarrierGroups,pBarrierGroups)	\
     ( (This)->lpVtbl -> Barrier(This,NumBarrierGroups,pBarrierGroups) ) 
 
 
-#define ID3D12GraphicsCommandListPreview_OMSetFrontAndBackStencilRef(This,FrontStencilRef,BackStencilRef)	\
+#define ID3D12GraphicsCommandList13_OMSetFrontAndBackStencilRef(This,FrontStencilRef,BackStencilRef)	\
     ( (This)->lpVtbl -> OMSetFrontAndBackStencilRef(This,FrontStencilRef,BackStencilRef) ) 
 
 
-#define ID3D12GraphicsCommandListPreview_RSSetDepthBias(This,DepthBias,DepthBiasClamp,SlopeScaledDepthBias)	\
+#define ID3D12GraphicsCommandList13_RSSetDepthBias(This,DepthBias,DepthBiasClamp,SlopeScaledDepthBias)	\
     ( (This)->lpVtbl -> RSSetDepthBias(This,DepthBias,DepthBiasClamp,SlopeScaledDepthBias) ) 
 
-#define ID3D12GraphicsCommandListPreview_IASetIndexBufferStripCutValue(This,IBStripCutValue)	\
+#define ID3D12GraphicsCommandList13_IASetIndexBufferStripCutValue(This,IBStripCutValue)	\
     ( (This)->lpVtbl -> IASetIndexBufferStripCutValue(This,IBStripCutValue) ) 
 
 
-#define ID3D12GraphicsCommandListPreview_SetProgram(This,pDesc)	\
+#define ID3D12GraphicsCommandList13_SetProgram(This,pDesc)	\
     ( (This)->lpVtbl -> SetProgram(This,pDesc) ) 
 
-#define ID3D12GraphicsCommandListPreview_DispatchGraph(This,pDesc)	\
+#define ID3D12GraphicsCommandList13_DispatchGraph(This,pDesc)	\
     ( (This)->lpVtbl -> DispatchGraph(This,pDesc) ) 
 
 
-#define ID3D12GraphicsCommandListPreview_WaitBarrier(This,NumBarrierGroups,pBarrierGroups,NumFences,ppFences,pFenceValues)	\
+#define ID3D12GraphicsCommandList13_WaitBarrier(This,NumBarrierGroups,pBarrierGroups,NumFences,ppFences,pFenceValues)	\
     ( (This)->lpVtbl -> WaitBarrier(This,NumBarrierGroups,pBarrierGroups,NumFences,ppFences,pFenceValues) ) 
 
-#define ID3D12GraphicsCommandListPreview_SignalBarrier(This,NumBarrierGroups,pBarrierGroups,pFence,FenceValue)	\
+#define ID3D12GraphicsCommandList13_SignalBarrier(This,NumBarrierGroups,pBarrierGroups,pFence,FenceValue)	\
     ( (This)->lpVtbl -> SignalBarrier(This,NumBarrierGroups,pBarrierGroups,pFence,FenceValue) ) 
 
 
-#define ID3D12GraphicsCommandListPreview_CopyBufferRegions(This,NumRegions,ppDestBuffers,pDestOffsets,ppSourceBuffers,pSourceOffsets,pSizes)	\
+#define ID3D12GraphicsCommandList13_CopyBufferRegions(This,NumRegions,ppDestBuffers,pDestOffsets,ppSourceBuffers,pSourceOffsets,pSizes)	\
     ( (This)->lpVtbl -> CopyBufferRegions(This,NumRegions,ppDestBuffers,pDestOffsets,ppSourceBuffers,pSourceOffsets,pSizes) ) 
 
-#define ID3D12GraphicsCommandListPreview_CopyTextureRegions(This,NumCopyDescs,pCopyDescs)	\
+#define ID3D12GraphicsCommandList13_CopyTextureRegions(This,NumCopyDescs,pCopyDescs)	\
     ( (This)->lpVtbl -> CopyTextureRegions(This,NumCopyDescs,pCopyDescs) ) 
 
-#define ID3D12GraphicsCommandListPreview_CopyResources(This,NumSourceDestPairs,ppDestResources,ppSourceResources)	\
+#define ID3D12GraphicsCommandList13_CopyResources(This,NumSourceDestPairs,ppDestResources,ppSourceResources)	\
     ( (This)->lpVtbl -> CopyResources(This,NumSourceDestPairs,ppDestResources,ppSourceResources) ) 
 
-#define ID3D12GraphicsCommandListPreview_CopyTilesAsync(This,pTiledResource,pTileRegionStartCoordinate,pTileRegionSize,pBuffer,BufferOffset,Flags)	\
+#define ID3D12GraphicsCommandList13_CopyTilesAsync(This,pTiledResource,pTileRegionStartCoordinate,pTileRegionSize,pBuffer,BufferOffset,Flags)	\
     ( (This)->lpVtbl -> CopyTilesAsync(This,pTiledResource,pTileRegionStartCoordinate,pTileRegionSize,pBuffer,BufferOffset,Flags) ) 
 
-#define ID3D12GraphicsCommandListPreview_ResolveSubresourceRegionAsync(This,pDestResource,DestSubresource,DestX,DestY,pSourceResource,SourceSubresource,pSourceRect,Format,ResolveMode)	\
+#define ID3D12GraphicsCommandList13_ResolveSubresourceRegionAsync(This,pDestResource,DestSubresource,DestX,DestY,pSourceResource,SourceSubresource,pSourceRect,Format,ResolveMode)	\
     ( (This)->lpVtbl -> ResolveSubresourceRegionAsync(This,pDestResource,DestSubresource,DestX,DestY,pSourceResource,SourceSubresource,pSourceRect,Format,ResolveMode) ) 
 
-#define ID3D12GraphicsCommandListPreview_ResolveQueryDataAsync(This,pQueryHeap,Type,StartIndex,NumQueries,pDestBuffer,DestOffset)	\
+#define ID3D12GraphicsCommandList13_ResolveQueryDataAsync(This,pQueryHeap,Type,StartIndex,NumQueries,pDestBuffer,DestOffset)	\
     ( (This)->lpVtbl -> ResolveQueryDataAsync(This,pQueryHeap,Type,StartIndex,NumQueries,pDestBuffer,DestOffset) ) 
 
-#define ID3D12GraphicsCommandListPreview_ClearBoundDepthStencilView(This,ClearFlags,Depth,Stencil,NumRegions,pRegions)	\
+#define ID3D12GraphicsCommandList13_ClearBoundDepthStencilView(This,ClearFlags,Depth,Stencil,NumRegions,pRegions)	\
     ( (This)->lpVtbl -> ClearBoundDepthStencilView(This,ClearFlags,Depth,Stencil,NumRegions,pRegions) ) 
 
-#define ID3D12GraphicsCommandListPreview_ClearBoundRenderTargetViews(This,RenderTargetMask,pClearValues,pNumRegions,ppRegions)	\
+#define ID3D12GraphicsCommandList13_ClearBoundRenderTargetViews(This,RenderTargetMask,pClearValues,pNumRegions,ppRegions)	\
     ( (This)->lpVtbl -> ClearBoundRenderTargetViews(This,RenderTargetMask,pClearValues,pNumRegions,ppRegions) ) 
 
-#define ID3D12GraphicsCommandListPreview_ClearTextureSubresources(This,NumClearDescs,pClearDescs)	\
+#define ID3D12GraphicsCommandList13_ClearTextureSubresources(This,NumClearDescs,pClearDescs)	\
     ( (This)->lpVtbl -> ClearTextureSubresources(This,NumClearDescs,pClearDescs) ) 
 
-#define ID3D12GraphicsCommandListPreview_FillBuffers(This,NumFillDescs,pFillDescs)	\
+#define ID3D12GraphicsCommandList13_FillBuffers(This,NumFillDescs,pFillDescs)	\
     ( (This)->lpVtbl -> FillBuffers(This,NumFillDescs,pFillDescs) ) 
 
 
-#define ID3D12GraphicsCommandListPreview_SetWorkGraphMaximumGPUInputRecords(This,MaxRecords,MaxNodeInputs)	\
-    ( (This)->lpVtbl -> SetWorkGraphMaximumGPUInputRecords(This,MaxRecords,MaxNodeInputs) ) 
-
-#define ID3D12GraphicsCommandListPreview_ConvertLinearAlgebraMatrix(This,pDesc,DescCount)	\
+#define ID3D12GraphicsCommandList13_ConvertLinearAlgebraMatrix(This,pDesc,DescCount)	\
     ( (This)->lpVtbl -> ConvertLinearAlgebraMatrix(This,pDesc,DescCount) ) 
 
 #endif /* COBJMACROS */
@@ -46254,10 +46669,10 @@ EXTERN_C const IID IID_ID3D12GraphicsCommandListPreview;
 
 
 
-#endif 	/* __ID3D12GraphicsCommandListPreview_INTERFACE_DEFINED__ */
+#endif 	/* __ID3D12GraphicsCommandList13_INTERFACE_DEFINED__ */
 
 
-/* interface __MIDL_itf_d3d12_0000_0104 */
+/* interface __MIDL_itf_d3d12_0000_0101 */
 /* [local] */ 
 
 typedef 
@@ -46284,478 +46699,6 @@ typedef struct D3D12_FEATURE_DATA_FENCE_BARRIERS
     _Out_  D3D12_FENCE_BARRIERS_SUPPORT_FLAGS SupportFlags;
     } 	D3D12_FEATURE_DATA_FENCE_BARRIERS;
 
-
-
-extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0104_v0_0_c_ifspec;
-extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0104_v0_0_s_ifspec;
-
-#ifndef __ID3D12CommandListGpuCopyDescriptors_INTERFACE_DEFINED__
-#define __ID3D12CommandListGpuCopyDescriptors_INTERFACE_DEFINED__
-
-/* interface ID3D12CommandListGpuCopyDescriptors */
-/* [unique][local][object][uuid] */ 
-
-
-EXTERN_C const IID IID_ID3D12CommandListGpuCopyDescriptors;
-
-#if defined(__cplusplus) && !defined(CINTERFACE)
-    
-    MIDL_INTERFACE("fee4d6cf-3f7f-4090-8a71-abd58236df08")
-    ID3D12CommandListGpuCopyDescriptors : public IUnknown
-    {
-    public:
-        virtual void STDMETHODCALLTYPE CopyDescriptors( 
-            _In_  UINT NumRanges,
-            _In_reads_opt_(NumRanges)  const D3D12_COPY_DESCRIPTORS_RANGE *pRanges,
-            _In_  D3D12_DESCRIPTOR_HEAP_TYPE DescriptorHeapsType) = 0;
-        
-    };
-    
-    
-#else 	/* C style interface */
-
-    typedef struct ID3D12CommandListGpuCopyDescriptorsVtbl
-    {
-        BEGIN_INTERFACE
-        
-        DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
-        HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            ID3D12CommandListGpuCopyDescriptors * This,
-            REFIID riid,
-            _COM_Outptr_  void **ppvObject);
-        
-        DECLSPEC_XFGVIRT(IUnknown, AddRef)
-        ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            ID3D12CommandListGpuCopyDescriptors * This);
-        
-        DECLSPEC_XFGVIRT(IUnknown, Release)
-        ULONG ( STDMETHODCALLTYPE *Release )( 
-            ID3D12CommandListGpuCopyDescriptors * This);
-        
-        DECLSPEC_XFGVIRT(ID3D12CommandListGpuCopyDescriptors, CopyDescriptors)
-        void ( STDMETHODCALLTYPE *CopyDescriptors )( 
-            ID3D12CommandListGpuCopyDescriptors * This,
-            _In_  UINT NumRanges,
-            _In_reads_opt_(NumRanges)  const D3D12_COPY_DESCRIPTORS_RANGE *pRanges,
-            _In_  D3D12_DESCRIPTOR_HEAP_TYPE DescriptorHeapsType);
-        
-        END_INTERFACE
-    } ID3D12CommandListGpuCopyDescriptorsVtbl;
-
-    interface ID3D12CommandListGpuCopyDescriptors
-    {
-        CONST_VTBL struct ID3D12CommandListGpuCopyDescriptorsVtbl *lpVtbl;
-    };
-
-    
-
-#ifdef COBJMACROS
-
-
-#define ID3D12CommandListGpuCopyDescriptors_QueryInterface(This,riid,ppvObject)	\
-    ( (This)->lpVtbl -> QueryInterface(This,riid,ppvObject) ) 
-
-#define ID3D12CommandListGpuCopyDescriptors_AddRef(This)	\
-    ( (This)->lpVtbl -> AddRef(This) ) 
-
-#define ID3D12CommandListGpuCopyDescriptors_Release(This)	\
-    ( (This)->lpVtbl -> Release(This) ) 
-
-
-#define ID3D12CommandListGpuCopyDescriptors_CopyDescriptors(This,NumRanges,pRanges,DescriptorHeapsType)	\
-    ( (This)->lpVtbl -> CopyDescriptors(This,NumRanges,pRanges,DescriptorHeapsType) ) 
-
-#endif /* COBJMACROS */
-
-
-#endif 	/* C style interface */
-
-
-
-
-#endif 	/* __ID3D12CommandListGpuCopyDescriptors_INTERFACE_DEFINED__ */
-
-
-/* interface __MIDL_itf_d3d12_0000_0105 */
-/* [local] */ 
-
-typedef 
-enum D3D12_EXECUTETILEMAPPINGS_TOKEN_TYPES
-    {
-        D3D12_EXECUTETILEMAPPINGS_TOKEN_TYPE_NO_OPERATION	= 1,
-        D3D12_EXECUTETILEMAPPINGS_TOKEN_TYPE_LINEAR_MAPPING	= 128,
-        D3D12_EXECUTETILEMAPPINGS_TOKEN_TYPE_BOX_MAPPING	= 129
-    } 	D3D12_EXECUTETILEMAPPINGS_TOKEN_TYPES;
-
-typedef struct D3D12_EXECUTETILEMAPPINGS_MAPPING_TOKEN_HEADER
-{
-    UINT TokenType : 8;
-    UINT MappingType : 8;
-    UINT SubresourceIndex : 16;
-} D3D12_EXECUTETILEMAPPINGS_MAPPING_TOKEN_HEADER;
-typedef 
-enum D3D12_EXECUTETILEMAPPINGS_MAPPING_TYPES
-    {
-        D3D12_EXECUTETILEMAPPINGS_MAPPING_TYPE_INCREMENTING_TILE_INDICES	= 0,
-        D3D12_EXECUTETILEMAPPINGS_MAPPING_TYPE_NULL	= 1,
-        D3D12_EXECUTETILEMAPPINGS_MAPPING_TYPE_SKIP	= 2,
-        D3D12_EXECUTETILEMAPPINGS_MAPPING_TYPE_REUSE_SINGLE_TILE	= 3,
-        D3D12_EXECUTETILEMAPPINGS_MAPPING_TYPE_TILE_INDEX_LIST	= 4
-    } 	D3D12_EXECUTETILEMAPPINGS_MAPPING_TYPES;
-
-typedef struct D3D12_EXECUTETILEMAPPINGS_LINEAR_MAPPING_TOKEN
-{
-    D3D12_EXECUTETILEMAPPINGS_MAPPING_TOKEN_HEADER Header;
-    UINT TilePoolBaseOffsetInTiles;
-    UINT SubresourceBaseOffsetInTiles;
-    UINT TileCount;
-    UINT _Padding;
-    UINT TilePoolLayoutIndex;
-    UINT ResourceLayoutIndex;
-    UINT TileListOffsetDwords;
-} D3D12_EXECUTETILEMAPPINGS_LINEAR_MAPPING_TOKEN;
-typedef struct D3D12_EXECUTETILEMAPPINGS_BOX_MAPPING_TOKEN
-{
-    D3D12_EXECUTETILEMAPPINGS_MAPPING_TOKEN_HEADER Header;
-    UINT TilePoolBaseOffsetInTiles;
-    UINT16 X;
-    UINT16 Y;
-    UINT16 Z;
-    UINT16 Width;
-    UINT16 Height;
-    UINT16 Depth;
-    UINT TilePoolLayoutIndex;
-    UINT ResourceLayoutIndex;
-    UINT TileListOffsetDwords;
-} D3D12_EXECUTETILEMAPPINGS_BOX_MAPPING_TOKEN;
-typedef 
-enum D3D12_EXECUTE_TILE_MAPPINGS_FLAGS
-    {
-        D3D12_EXECUTE_TILE_MAPPINGS_FLAG_NONE	= 0
-    } 	D3D12_EXECUTE_TILE_MAPPINGS_FLAGS;
-
-DEFINE_ENUM_FLAG_OPERATORS( D3D12_EXECUTE_TILE_MAPPINGS_FLAGS )
-#define D3D12_TILE_NOT_MAPPED UINT_MAX
-typedef struct D3D12_QUERIED_RESOURCE_MAPPING
-    {
-    UINT TilePoolLayoutIndex;
-    UINT TilePoolOffsetInTiles;
-    } 	D3D12_QUERIED_RESOURCE_MAPPING;
-
-
-
-extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0105_v0_0_c_ifspec;
-extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0105_v0_0_s_ifspec;
-
-#ifndef __ID3D12TileMappingQueue_INTERFACE_DEFINED__
-#define __ID3D12TileMappingQueue_INTERFACE_DEFINED__
-
-/* interface ID3D12TileMappingQueue */
-/* [unique][local][object][uuid] */ 
-
-
-EXTERN_C const IID IID_ID3D12TileMappingQueue;
-
-#if defined(__cplusplus) && !defined(CINTERFACE)
-    
-    MIDL_INTERFACE("c4e5e0a6-8f1d-4d2b-9a3c-5f7e6d8b1c0a")
-    ID3D12TileMappingQueue : public ID3D12Pageable
-    {
-    public:
-        virtual void STDMETHODCALLTYPE ExecuteTileMappings( 
-            UINT MaxArgumentDwordCount,
-            _In_  ID3D12Resource *pArgumentBuffer,
-            UINT64 ArgumentBufferOffset,
-            _In_opt_  ID3D12Resource *pCountBuffer,
-            UINT64 CountBufferOffset,
-            _In_opt_  ID3D12Resource *pTileListBuffer,
-            UINT64 TileListBufferOffset,
-            D3D12_EXECUTE_TILE_MAPPINGS_FLAGS Flags) = 0;
-        
-        virtual HRESULT STDMETHODCALLTYPE Signal( 
-            _In_  ID3D12Fence *pFence,
-            UINT64 Value) = 0;
-        
-        virtual HRESULT STDMETHODCALLTYPE Wait( 
-            _In_  ID3D12Fence *pFence,
-            UINT64 Value) = 0;
-        
-        virtual HRESULT STDMETHODCALLTYPE QueryRegisteredReservedResourceMappings( 
-            _In_  ID3D12Resource *pReservedResource,
-            UINT64 ResourceMappingStartOffset,
-            UINT64 ResourceMappingsCount,
-            UINT64 ResourceMappingsOutputOffset,
-            _In_  ID3D12Resource *pResourceMappingsOutput) = 0;
-        
-    };
-    
-    
-#else 	/* C style interface */
-
-    typedef struct ID3D12TileMappingQueueVtbl
-    {
-        BEGIN_INTERFACE
-        
-        DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
-        HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            ID3D12TileMappingQueue * This,
-            REFIID riid,
-            _COM_Outptr_  void **ppvObject);
-        
-        DECLSPEC_XFGVIRT(IUnknown, AddRef)
-        ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            ID3D12TileMappingQueue * This);
-        
-        DECLSPEC_XFGVIRT(IUnknown, Release)
-        ULONG ( STDMETHODCALLTYPE *Release )( 
-            ID3D12TileMappingQueue * This);
-        
-        DECLSPEC_XFGVIRT(ID3D12Object, GetPrivateData)
-        HRESULT ( STDMETHODCALLTYPE *GetPrivateData )( 
-            ID3D12TileMappingQueue * This,
-            _In_  REFGUID guid,
-            _Inout_  UINT *pDataSize,
-            _Out_writes_bytes_opt_( *pDataSize )  void *pData);
-        
-        DECLSPEC_XFGVIRT(ID3D12Object, SetPrivateData)
-        HRESULT ( STDMETHODCALLTYPE *SetPrivateData )( 
-            ID3D12TileMappingQueue * This,
-            _In_  REFGUID guid,
-            _In_  UINT DataSize,
-            _In_reads_bytes_opt_( DataSize )  const void *pData);
-        
-        DECLSPEC_XFGVIRT(ID3D12Object, SetPrivateDataInterface)
-        HRESULT ( STDMETHODCALLTYPE *SetPrivateDataInterface )( 
-            ID3D12TileMappingQueue * This,
-            _In_  REFGUID guid,
-            _In_opt_  const IUnknown *pData);
-        
-        DECLSPEC_XFGVIRT(ID3D12Object, SetName)
-        HRESULT ( STDMETHODCALLTYPE *SetName )( 
-            ID3D12TileMappingQueue * This,
-            _In_z_  LPCWSTR Name);
-        
-        DECLSPEC_XFGVIRT(ID3D12DeviceChild, GetDevice)
-        HRESULT ( STDMETHODCALLTYPE *GetDevice )( 
-            ID3D12TileMappingQueue * This,
-            REFIID riid,
-            _COM_Outptr_opt_  void **ppvDevice);
-        
-        DECLSPEC_XFGVIRT(ID3D12TileMappingQueue, ExecuteTileMappings)
-        void ( STDMETHODCALLTYPE *ExecuteTileMappings )( 
-            ID3D12TileMappingQueue * This,
-            UINT MaxArgumentDwordCount,
-            _In_  ID3D12Resource *pArgumentBuffer,
-            UINT64 ArgumentBufferOffset,
-            _In_opt_  ID3D12Resource *pCountBuffer,
-            UINT64 CountBufferOffset,
-            _In_opt_  ID3D12Resource *pTileListBuffer,
-            UINT64 TileListBufferOffset,
-            D3D12_EXECUTE_TILE_MAPPINGS_FLAGS Flags);
-        
-        DECLSPEC_XFGVIRT(ID3D12TileMappingQueue, Signal)
-        HRESULT ( STDMETHODCALLTYPE *Signal )( 
-            ID3D12TileMappingQueue * This,
-            _In_  ID3D12Fence *pFence,
-            UINT64 Value);
-        
-        DECLSPEC_XFGVIRT(ID3D12TileMappingQueue, Wait)
-        HRESULT ( STDMETHODCALLTYPE *Wait )( 
-            ID3D12TileMappingQueue * This,
-            _In_  ID3D12Fence *pFence,
-            UINT64 Value);
-        
-        DECLSPEC_XFGVIRT(ID3D12TileMappingQueue, QueryRegisteredReservedResourceMappings)
-        HRESULT ( STDMETHODCALLTYPE *QueryRegisteredReservedResourceMappings )( 
-            ID3D12TileMappingQueue * This,
-            _In_  ID3D12Resource *pReservedResource,
-            UINT64 ResourceMappingStartOffset,
-            UINT64 ResourceMappingsCount,
-            UINT64 ResourceMappingsOutputOffset,
-            _In_  ID3D12Resource *pResourceMappingsOutput);
-        
-        END_INTERFACE
-    } ID3D12TileMappingQueueVtbl;
-
-    interface ID3D12TileMappingQueue
-    {
-        CONST_VTBL struct ID3D12TileMappingQueueVtbl *lpVtbl;
-    };
-
-    
-
-#ifdef COBJMACROS
-
-
-#define ID3D12TileMappingQueue_QueryInterface(This,riid,ppvObject)	\
-    ( (This)->lpVtbl -> QueryInterface(This,riid,ppvObject) ) 
-
-#define ID3D12TileMappingQueue_AddRef(This)	\
-    ( (This)->lpVtbl -> AddRef(This) ) 
-
-#define ID3D12TileMappingQueue_Release(This)	\
-    ( (This)->lpVtbl -> Release(This) ) 
-
-
-#define ID3D12TileMappingQueue_GetPrivateData(This,guid,pDataSize,pData)	\
-    ( (This)->lpVtbl -> GetPrivateData(This,guid,pDataSize,pData) ) 
-
-#define ID3D12TileMappingQueue_SetPrivateData(This,guid,DataSize,pData)	\
-    ( (This)->lpVtbl -> SetPrivateData(This,guid,DataSize,pData) ) 
-
-#define ID3D12TileMappingQueue_SetPrivateDataInterface(This,guid,pData)	\
-    ( (This)->lpVtbl -> SetPrivateDataInterface(This,guid,pData) ) 
-
-#define ID3D12TileMappingQueue_SetName(This,Name)	\
-    ( (This)->lpVtbl -> SetName(This,Name) ) 
-
-
-#define ID3D12TileMappingQueue_GetDevice(This,riid,ppvDevice)	\
-    ( (This)->lpVtbl -> GetDevice(This,riid,ppvDevice) ) 
-
-
-
-#define ID3D12TileMappingQueue_ExecuteTileMappings(This,MaxArgumentDwordCount,pArgumentBuffer,ArgumentBufferOffset,pCountBuffer,CountBufferOffset,pTileListBuffer,TileListBufferOffset,Flags)	\
-    ( (This)->lpVtbl -> ExecuteTileMappings(This,MaxArgumentDwordCount,pArgumentBuffer,ArgumentBufferOffset,pCountBuffer,CountBufferOffset,pTileListBuffer,TileListBufferOffset,Flags) ) 
-
-#define ID3D12TileMappingQueue_Signal(This,pFence,Value)	\
-    ( (This)->lpVtbl -> Signal(This,pFence,Value) ) 
-
-#define ID3D12TileMappingQueue_Wait(This,pFence,Value)	\
-    ( (This)->lpVtbl -> Wait(This,pFence,Value) ) 
-
-#define ID3D12TileMappingQueue_QueryRegisteredReservedResourceMappings(This,pReservedResource,ResourceMappingStartOffset,ResourceMappingsCount,ResourceMappingsOutputOffset,pResourceMappingsOutput)	\
-    ( (This)->lpVtbl -> QueryRegisteredReservedResourceMappings(This,pReservedResource,ResourceMappingStartOffset,ResourceMappingsCount,ResourceMappingsOutputOffset,pResourceMappingsOutput) ) 
-
-#endif /* COBJMACROS */
-
-
-#endif 	/* C style interface */
-
-
-
-
-#endif 	/* __ID3D12TileMappingQueue_INTERFACE_DEFINED__ */
-
-
-#ifndef __ID3D12DeviceExecuteTileMappings_INTERFACE_DEFINED__
-#define __ID3D12DeviceExecuteTileMappings_INTERFACE_DEFINED__
-
-/* interface ID3D12DeviceExecuteTileMappings */
-/* [unique][local][object][uuid] */ 
-
-
-EXTERN_C const IID IID_ID3D12DeviceExecuteTileMappings;
-
-#if defined(__cplusplus) && !defined(CINTERFACE)
-    
-    MIDL_INTERFACE("b3d7e5f2-a1c8-4d6e-9f0b-2c4a8e7d3f1b")
-    ID3D12DeviceExecuteTileMappings : public IUnknown
-    {
-    public:
-        virtual HRESULT STDMETHODCALLTYPE GetTileMappingQueue( 
-            REFIID riid,
-            _COM_Outptr_  void **ppQueue) = 0;
-        
-        virtual HRESULT STDMETHODCALLTYPE RegisterResourceLayouts( 
-            UINT NumResources,
-            _In_reads_(NumResources)  ID3D12Resource **pReservedResourceArray,
-            _Out_writes_(NumResources)  UINT *pResourceLayoutIndexArray) = 0;
-        
-        virtual HRESULT STDMETHODCALLTYPE RegisterHeapLayouts( 
-            UINT NumHeaps,
-            _In_reads_(NumHeaps)  ID3D12Heap **pHeapArray,
-            _Out_writes_(NumHeaps)  UINT *pTilePoolLayoutIndexArray) = 0;
-        
-    };
-    
-    
-#else 	/* C style interface */
-
-    typedef struct ID3D12DeviceExecuteTileMappingsVtbl
-    {
-        BEGIN_INTERFACE
-        
-        DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
-        HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            ID3D12DeviceExecuteTileMappings * This,
-            REFIID riid,
-            _COM_Outptr_  void **ppvObject);
-        
-        DECLSPEC_XFGVIRT(IUnknown, AddRef)
-        ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            ID3D12DeviceExecuteTileMappings * This);
-        
-        DECLSPEC_XFGVIRT(IUnknown, Release)
-        ULONG ( STDMETHODCALLTYPE *Release )( 
-            ID3D12DeviceExecuteTileMappings * This);
-        
-        DECLSPEC_XFGVIRT(ID3D12DeviceExecuteTileMappings, GetTileMappingQueue)
-        HRESULT ( STDMETHODCALLTYPE *GetTileMappingQueue )( 
-            ID3D12DeviceExecuteTileMappings * This,
-            REFIID riid,
-            _COM_Outptr_  void **ppQueue);
-        
-        DECLSPEC_XFGVIRT(ID3D12DeviceExecuteTileMappings, RegisterResourceLayouts)
-        HRESULT ( STDMETHODCALLTYPE *RegisterResourceLayouts )( 
-            ID3D12DeviceExecuteTileMappings * This,
-            UINT NumResources,
-            _In_reads_(NumResources)  ID3D12Resource **pReservedResourceArray,
-            _Out_writes_(NumResources)  UINT *pResourceLayoutIndexArray);
-        
-        DECLSPEC_XFGVIRT(ID3D12DeviceExecuteTileMappings, RegisterHeapLayouts)
-        HRESULT ( STDMETHODCALLTYPE *RegisterHeapLayouts )( 
-            ID3D12DeviceExecuteTileMappings * This,
-            UINT NumHeaps,
-            _In_reads_(NumHeaps)  ID3D12Heap **pHeapArray,
-            _Out_writes_(NumHeaps)  UINT *pTilePoolLayoutIndexArray);
-        
-        END_INTERFACE
-    } ID3D12DeviceExecuteTileMappingsVtbl;
-
-    interface ID3D12DeviceExecuteTileMappings
-    {
-        CONST_VTBL struct ID3D12DeviceExecuteTileMappingsVtbl *lpVtbl;
-    };
-
-    
-
-#ifdef COBJMACROS
-
-
-#define ID3D12DeviceExecuteTileMappings_QueryInterface(This,riid,ppvObject)	\
-    ( (This)->lpVtbl -> QueryInterface(This,riid,ppvObject) ) 
-
-#define ID3D12DeviceExecuteTileMappings_AddRef(This)	\
-    ( (This)->lpVtbl -> AddRef(This) ) 
-
-#define ID3D12DeviceExecuteTileMappings_Release(This)	\
-    ( (This)->lpVtbl -> Release(This) ) 
-
-
-#define ID3D12DeviceExecuteTileMappings_GetTileMappingQueue(This,riid,ppQueue)	\
-    ( (This)->lpVtbl -> GetTileMappingQueue(This,riid,ppQueue) ) 
-
-#define ID3D12DeviceExecuteTileMappings_RegisterResourceLayouts(This,NumResources,pReservedResourceArray,pResourceLayoutIndexArray)	\
-    ( (This)->lpVtbl -> RegisterResourceLayouts(This,NumResources,pReservedResourceArray,pResourceLayoutIndexArray) ) 
-
-#define ID3D12DeviceExecuteTileMappings_RegisterHeapLayouts(This,NumHeaps,pHeapArray,pTilePoolLayoutIndexArray)	\
-    ( (This)->lpVtbl -> RegisterHeapLayouts(This,NumHeaps,pHeapArray,pTilePoolLayoutIndexArray) ) 
-
-#endif /* COBJMACROS */
-
-
-#endif 	/* C style interface */
-
-
-
-
-#endif 	/* __ID3D12DeviceExecuteTileMappings_INTERFACE_DEFINED__ */
-
-
-/* interface __MIDL_itf_d3d12_0000_0107 */
-/* [local] */ 
-
 typedef struct D3D12_FEATURE_DATA_DEBUG_BREAK
     {
     _Out_  BOOL HaltSupported;
@@ -46765,8 +46708,8 @@ typedef struct D3D12_FEATURE_DATA_DEBUG_BREAK
 
 
 
-extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0107_v0_0_c_ifspec;
-extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0107_v0_0_s_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0101_v0_0_c_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0101_v0_0_s_ifspec;
 
 #ifndef __ID3D12DSRDeviceFactory_INTERFACE_DEFINED__
 #define __ID3D12DSRDeviceFactory_INTERFACE_DEFINED__
@@ -47007,726 +46950,7 @@ EXTERN_C const IID IID_ID3D12GBVDiagnostics;
 #endif 	/* __ID3D12GBVDiagnostics_INTERFACE_DEFINED__ */
 
 
-/* interface __MIDL_itf_d3d12_0000_0109 */
-/* [local] */ 
-
-typedef 
-enum D3D12_RTAS_OPERATION_TYPE
-    {
-        D3D12_RTAS_OPERATION_TYPE_MOVE_CLUSTER_OBJECTS	= 0,
-        D3D12_RTAS_OPERATION_TYPE_BUILD_BLAS_FROM_CLAS	= 0x1,
-        D3D12_RTAS_OPERATION_TYPE_BUILD_CLAS_FROM_TRIANGLES	= 0x2,
-        D3D12_RTAS_OPERATION_TYPE_BUILD_CLUSTER_TEMPLATES_FROM_TRIANGLES	= 0x3,
-        D3D12_RTAS_OPERATION_TYPE_INSTANTIATE_CLUSTER_TEMPLATES	= 0x4,
-        D3D12_RTAS_OPERATION_TYPE_PARTITIONED_TLAS	= 0x8
-    } 	D3D12_RTAS_OPERATION_TYPE;
-
-typedef 
-enum D3D12_RTAS_OPERATION_FLAGS
-    {
-        D3D12_RTAS_OPERATION_FLAG_NONE	= 0,
-        D3D12_RTAS_OPERATION_FLAG_FAST_TRACE	= 0x4,
-        D3D12_RTAS_OPERATION_FLAG_FAST_OPERATION	= 0x8,
-        D3D12_RTAS_OPERATION_FLAG_ALLOW_DATA_ACCESS	= 0x100,
-        D3D12_RTAS_OPERATION_FLAG_ALLOW_OMM	= 0x400
-    } 	D3D12_RTAS_OPERATION_FLAGS;
-
-DEFINE_ENUM_FLAG_OPERATORS( D3D12_RTAS_OPERATION_FLAGS )
-typedef 
-enum D3D12_RTAS_OPERATION_MODE
-    {
-        D3D12_RTAS_OPERATION_MODE_IMPLICIT_DESTINATIONS	= 0,
-        D3D12_RTAS_OPERATION_MODE_EXPLICIT_DESTINATIONS	= 0x1,
-        D3D12_RTAS_OPERATION_MODE_GET_SIZES	= 0x2
-    } 	D3D12_RTAS_OPERATION_MODE;
-
-typedef 
-enum D3D12_RTAS_MOVE_OPERATION_TYPE
-    {
-        D3D12_RTAS_MOVE_OPERATION_TYPE_CLUSTER_BOTTOM_LEVEL_ACCELERATION_STRUCTURE	= 0,
-        D3D12_RTAS_MOVE_OPERATION_TYPE_CLUSTER_LEVEL_ACCELERATION_STRUCTURE	= 0x1,
-        D3D12_RTAS_MOVE_OPERATION_TYPE_CLUSTER_TEMPLATE	= 0x2
-    } 	D3D12_RTAS_MOVE_OPERATION_TYPE;
-
-typedef 
-enum D3D12_RTAS_CLUSTER_MOVE_OPERATION_FLAGS
-    {
-        D3D12_RTAS_CLUSTER_MOVE_OPERATION_FLAG_NONE	= 0,
-        D3D12_RTAS_CLUSTER_MOVE_OPERATION_FLAG_NO_OVERLAP	= 0x200,
-        D3D12_RTAS_CLUSTER_MOVE_OPERATION_FLAG_ALLOW_OMM	= 0x400
-    } 	D3D12_RTAS_CLUSTER_MOVE_OPERATION_FLAGS;
-
-DEFINE_ENUM_FLAG_OPERATORS( D3D12_RTAS_CLUSTER_MOVE_OPERATION_FLAGS )
-typedef 
-enum D3D12_RTAS_PARTITIONED_TLAS_FLAGS
-    {
-        D3D12_RTAS_PARTITIONED_TLAS_FLAG_NONE	= 0,
-        D3D12_RTAS_PARTITIONED_TLAS_FLAG_FAST_TRACE	= 0x1,
-        D3D12_RTAS_PARTITIONED_TLAS_FLAG_FAST_BUILD	= 0x2,
-        D3D12_RTAS_PARTITIONED_TLAS_FLAG_ENABLE_PARTITION_TRANSLATION	= 0x4
-    } 	D3D12_RTAS_PARTITIONED_TLAS_FLAGS;
-
-DEFINE_ENUM_FLAG_OPERATORS( D3D12_RTAS_PARTITIONED_TLAS_FLAGS )
-typedef 
-enum D3D12_EXECUTE_INDIRECT_RTAS_OPERATIONS_FLAGS
-    {
-        D3D12_EXECUTE_INDIRECT_RTAS_OPERATIONS_FLAG_NONE	= 0
-    } 	D3D12_EXECUTE_INDIRECT_RTAS_OPERATIONS_FLAGS;
-
-DEFINE_ENUM_FLAG_OPERATORS( D3D12_EXECUTE_INDIRECT_RTAS_OPERATIONS_FLAGS )
-typedef 
-enum D3D12_VERTEX_FORMAT
-    {
-        D3D12_VERTEX_FORMAT_FLOAT32_2	= 1,
-        D3D12_VERTEX_FORMAT_FLOAT32_3	= 2,
-        D3D12_VERTEX_FORMAT_FLOAT16_2	= 3,
-        D3D12_VERTEX_FORMAT_FLOAT16_3	= 4,
-        D3D12_VERTEX_FORMAT_UNORM16_2	= 5,
-        D3D12_VERTEX_FORMAT_UNORM16_3	= 6,
-        D3D12_VERTEX_FORMAT_SNORM16_2	= 7,
-        D3D12_VERTEX_FORMAT_SNORM16_3	= 8,
-        D3D12_VERTEX_FORMAT_UNORM8_2	= 9,
-        D3D12_VERTEX_FORMAT_UNORM8_3	= 10,
-        D3D12_VERTEX_FORMAT_SNORM8_2	= 11,
-        D3D12_VERTEX_FORMAT_SNORM8_3	= 12,
-        D3D12_VERTEX_FORMAT_10_10_10_2_UNORM	= 13,
-        D3D12_VERTEX_FORMAT_COMPRESSED1	= 14
-    } 	D3D12_VERTEX_FORMAT;
-
-typedef 
-enum D3D12_INDEX_FORMAT
-    {
-        D3D12_INDEX_FORMAT_NONE	= 0,
-        D3D12_INDEX_FORMAT_UINT8	= 0x1,
-        D3D12_INDEX_FORMAT_UINT16	= 0x2,
-        D3D12_INDEX_FORMAT_UINT32	= 0x4
-    } 	D3D12_INDEX_FORMAT;
-
-typedef 
-enum D3D12_RTAS_CLUSTER_OPERATION_CLAS_FLAGS
-    {
-        D3D12_RTAS_CLUSTER_OPERATION_CLAS_FLAG_NONE	= 0,
-        D3D12_RTAS_CLUSTER_OPERATION_CLAS_FLAG_ALLOW_DISABLE_OMMS	= 0x1,
-        D3D12_RTAS_CLUSTER_OPERATION_CLAS_FLAG_DISALLOW_DATA_ACCESS	= 0x2
-    } 	D3D12_RTAS_CLUSTER_OPERATION_CLAS_FLAGS;
-
-DEFINE_ENUM_FLAG_OPERATORS( D3D12_RTAS_CLUSTER_OPERATION_CLAS_FLAGS )
-typedef 
-enum D3D12_RTAS_CLUSTERED_GEOMETRY_FLAGS
-    {
-        D3D12_RTAS_CLUSTERED_GEOMETRY_FLAG_NONE	= 0,
-        D3D12_RTAS_CLUSTERED_GEOMETRY_FLAG_OPAQUE	= 0x80000000,
-        D3D12_RTAS_CLUSTERED_GEOMETRY_FLAG_NO_DUPLICATE_ANYHIT_INVOCATION	= 0x40000000
-    } 	D3D12_RTAS_CLUSTERED_GEOMETRY_FLAGS;
-
-DEFINE_ENUM_FLAG_OPERATORS( D3D12_RTAS_CLUSTERED_GEOMETRY_FLAGS )
-typedef 
-enum D3D12_RTAS_OPERATION_ADDRESS_RESOLUTION_FLAGS
-    {
-        D3D12_RTAS_OPERATION_ADDRESS_RESOLUTION_FLAG_NONE	= 0,
-        D3D12_RTAS_OPERATION_ADDRESS_RESOLUTION_FLAG_INDIRECTED_BATCH_RESULT	= 0x1,
-        D3D12_RTAS_OPERATION_ADDRESS_RESOLUTION_FLAG_INDIRECTED_BATCH_SCRATCH	= 0x2,
-        D3D12_RTAS_OPERATION_ADDRESS_RESOLUTION_FLAG_INDIRECTED_DESTINATION_ADDRESS_ARRAY	= 0x4,
-        D3D12_RTAS_OPERATION_ADDRESS_RESOLUTION_FLAG_INDIRECTED_RESULT_SIZE_ARRAY	= 0x8,
-        D3D12_RTAS_OPERATION_ADDRESS_RESOLUTION_FLAG_INDIRECTED_INDIRECT_ARGUMENT_ARRAY	= 0x10,
-        D3D12_RTAS_OPERATION_ADDRESS_RESOLUTION_FLAG_INDIRECTED_INDIRECT_ARGUMENT_COUNT	= 0x20
-    } 	D3D12_RTAS_OPERATION_ADDRESS_RESOLUTION_FLAGS;
-
-DEFINE_ENUM_FLAG_OPERATORS( D3D12_RTAS_OPERATION_ADDRESS_RESOLUTION_FLAGS )
-typedef 
-enum D3D12_RTAS_PARTITIONED_TLAS_OPERATION_TYPE
-    {
-        D3D12_RTAS_PARTITIONED_TLAS_OPERATION_TYPE_WRITE_INSTANCE	= 0,
-        D3D12_RTAS_PARTITIONED_TLAS_OPERATION_TYPE_UPDATE_INSTANCE	= 0x1,
-        D3D12_RTAS_PARTITIONED_TLAS_OPERATION_TYPE_TRANSLATE_PARTITION	= 0x2
-    } 	D3D12_RTAS_PARTITIONED_TLAS_OPERATION_TYPE;
-
-typedef 
-enum D3D12_RTAS_PARTITIONED_TLAS_PARTITION_INDEX
-    {
-        D3D12_RTAS_PARTITIONED_TLAS_PARTITION_INDEX_GLOBAL_PARTITION	= 0xffffffff
-    } 	D3D12_RTAS_PARTITIONED_TLAS_PARTITION_INDEX;
-
-typedef 
-enum D3D12_RTAS_PARTITIONED_TLAS_INSTANCE_FLAGS
-    {
-        D3D12_RTAS_PARTITIONED_TLAS_INSTANCE_FLAG_NONE	= 0,
-        D3D12_RTAS_PARTITIONED_TLAS_INSTANCE_FLAG_TRIANGLE_CULL_DISABLE	= 0x1,
-        D3D12_RTAS_PARTITIONED_TLAS_INSTANCE_FLAG_TRIANGLE_FRONT_COUNTERCLOCKWISE	= 0x2,
-        D3D12_RTAS_PARTITIONED_TLAS_INSTANCE_FLAG_FORCE_OPAQUE	= 0x4,
-        D3D12_RTAS_PARTITIONED_TLAS_INSTANCE_FLAG_FORCE_NON_OPAQUE	= 0x8,
-        D3D12_RTAS_PARTITIONED_TLAS_INSTANCE_FLAG_FORCE_OMM_2_STATE	= 0x10,
-        D3D12_RTAS_PARTITIONED_TLAS_INSTANCE_FLAG_DISABLE_OMMS	= 0x20,
-        D3D12_RTAS_PARTITIONED_TLAS_INSTANCE_FLAG_ENABLE_EXPLICIT_AABB	= 0x40
-    } 	D3D12_RTAS_PARTITIONED_TLAS_INSTANCE_FLAGS;
-
-DEFINE_ENUM_FLAG_OPERATORS( D3D12_RTAS_PARTITIONED_TLAS_INSTANCE_FLAGS )
-typedef struct D3D12_RTAS_OPERATION_PREBUILD_INFO
-    {
-    UINT64 ResultDataMaxSizeInBytes;
-    UINT64 ScratchDataSizeInBytes;
-    } 	D3D12_RTAS_OPERATION_PREBUILD_INFO;
-
-typedef struct D3D12_RTAS_CLUSTER_LIMITS
-    {
-    UINT MaxArgCount;
-    UINT MaxGeometryIndexValue;
-    UINT MaxUniqueGeometryIndexAndFlagsCountPerCluster;
-    UINT MaxTriangleCountPerCluster;
-    UINT MaxUniqueVertexIndexCountPerCluster;
-    UINT MaxTotalTriangleCount;
-    UINT MaxSumOfUniqueVertexIndexCounts;
-    UINT MaxOpacityMicromapIndicesPerCluster;
-    } 	D3D12_RTAS_CLUSTER_LIMITS;
-
-typedef struct D3D12_RTAS_CLUSTER_TRIANGLES_INPUTS_DESC
-    {
-    D3D12_RTAS_CLUSTER_LIMITS ClusterLimits;
-    D3D12_RTAS_OPERATION_FLAGS Flags;
-    D3D12_RTAS_OPERATION_MODE Mode;
-    D3D12_VERTEX_FORMAT VertexFormat;
-    D3D12_INDEX_FORMAT IndexFormat;
-    D3D12_INDEX_FORMAT GeometryIndexAndFlagsIndexFormat;
-    D3D12_INDEX_FORMAT OpacityMicromapIndexFormat;
-    union 
-        {
-        UINT MinPositionTruncateBitCount;
-        UINT MaxCompressedClusterPositionsSize;
-        } 	;
-    } 	D3D12_RTAS_CLUSTER_TRIANGLES_INPUTS_DESC;
-
-typedef struct D3D12_RTAS_CLUSTER_TEMPLATE_TRIANGLES_INPUTS_DESC
-    {
-    D3D12_RTAS_CLUSTER_LIMITS ClusterLimits;
-    D3D12_RTAS_OPERATION_FLAGS Flags;
-    D3D12_RTAS_OPERATION_MODE Mode;
-    D3D12_VERTEX_FORMAT VertexHintFormat;
-    D3D12_VERTEX_FORMAT VertexInstantiationFormat;
-    D3D12_INDEX_FORMAT IndexFormat;
-    D3D12_INDEX_FORMAT GeometryIndexAndFlagsIndexFormat;
-    D3D12_INDEX_FORMAT OpacityMicromapIndexFormat;
-    } 	D3D12_RTAS_CLUSTER_TEMPLATE_TRIANGLES_INPUTS_DESC;
-
-typedef struct D3D12_RTAS_INSTANTIATE_CLUSTER_TEMPLATE_INPUTS_DESC
-    {
-    D3D12_RTAS_CLUSTER_LIMITS ClusterLimits;
-    D3D12_RTAS_OPERATION_FLAGS Flags;
-    D3D12_RTAS_OPERATION_MODE Mode;
-    D3D12_VERTEX_FORMAT VertexSourceFormat;
-    } 	D3D12_RTAS_INSTANTIATE_CLUSTER_TEMPLATE_INPUTS_DESC;
-
-typedef struct D3D12_RTAS_CLAS_INPUTS_DESC
-    {
-    D3D12_RTAS_OPERATION_FLAGS Flags;
-    UINT MaxArgCount;
-    D3D12_RTAS_OPERATION_MODE Mode;
-    UINT MaxTotalClasCount;
-    UINT MaxClasCountPerArg;
-    } 	D3D12_RTAS_CLAS_INPUTS_DESC;
-
-typedef struct D3D12_RTAS_CLUSTER_MOVES_DESC
-    {
-    D3D12_RTAS_CLUSTER_MOVE_OPERATION_FLAGS Flags;
-    UINT MaxArgCount;
-    D3D12_RTAS_OPERATION_MODE Mode;
-    D3D12_RTAS_MOVE_OPERATION_TYPE Type;
-    UINT64 MaxBytesMoved;
-    } 	D3D12_RTAS_CLUSTER_MOVES_DESC;
-
-typedef struct D3D12_RTAS_BATCHED_OPERATION_DATA
-    {
-    D3D12_RTAS_OPERATION_ADDRESS_RESOLUTION_FLAGS AddressResolutionFlags;
-    D3D12_GPU_VIRTUAL_ADDRESS BatchResultData;
-    D3D12_GPU_VIRTUAL_ADDRESS BatchScratchData;
-    D3D12_GPU_VIRTUAL_ADDRESS_AND_STRIDE ResultAddressArray;
-    D3D12_GPU_VIRTUAL_ADDRESS_AND_STRIDE ResultSizeArray;
-    D3D12_GPU_VIRTUAL_ADDRESS_AND_STRIDE IndirectArgumentArray;
-    D3D12_GPU_VIRTUAL_ADDRESS IndirectArgumentArraySize;
-    D3D12_GPU_VIRTUAL_ADDRESS ToolsInfo;
-    } 	D3D12_RTAS_BATCHED_OPERATION_DATA;
-
-typedef struct D3D12_RTAS_PARTITIONED_TLAS_INPUTS_DESC
-    {
-    D3D12_RTAS_PARTITIONED_TLAS_FLAGS Flags;
-    UINT InstanceCount;
-    UINT MaxInstancePerPartitionCount;
-    UINT PartitionCount;
-    UINT MaxInstanceInGlobalPartitionCount;
-    } 	D3D12_RTAS_PARTITIONED_TLAS_INPUTS_DESC;
-
-typedef struct D3D12_RTAS_PARTITIONED_TLAS_OPERATION_DATA
-    {
-    D3D12_GPU_VIRTUAL_ADDRESS SourceAccelerationStructureData;
-    D3D12_GPU_VIRTUAL_ADDRESS DestAccelerationStructureData;
-    D3D12_GPU_VIRTUAL_ADDRESS ScratchAccelerationStructureData;
-    D3D12_GPU_VIRTUAL_ADDRESS IndirectPartitionedTlasOpCount;
-    D3D12_GPU_VIRTUAL_ADDRESS IndirectPartitionedTlasOps;
-    } 	D3D12_RTAS_PARTITIONED_TLAS_OPERATION_DATA;
-
-typedef struct D3D12_RTAS_OPERATION_INPUTS
-    {
-    D3D12_RTAS_OPERATION_TYPE Type;
-    union 
-        {
-        const D3D12_RTAS_CLAS_INPUTS_DESC *pClasDesc;
-        const D3D12_RTAS_CLUSTER_TRIANGLES_INPUTS_DESC *pClusterTrianglesDesc;
-        const D3D12_RTAS_CLUSTER_TEMPLATE_TRIANGLES_INPUTS_DESC *pClusterTemplateTrianglesDesc;
-        const D3D12_RTAS_INSTANTIATE_CLUSTER_TEMPLATE_INPUTS_DESC *pInstantiateClusterTemplateDesc;
-        const D3D12_RTAS_CLUSTER_MOVES_DESC *pClusterMovesDesc;
-        const D3D12_RTAS_PARTITIONED_TLAS_INPUTS_DESC *pPartitionedTLASInputsDesc;
-        } 	;
-    } 	D3D12_RTAS_OPERATION_INPUTS;
-
-typedef struct D3D12_RTAS_OPERATION_DESC
-    {
-    D3D12_RTAS_OPERATION_INPUTS Inputs;
-    union 
-        {
-        const D3D12_RTAS_BATCHED_OPERATION_DATA *pBatchedOperationData;
-        const D3D12_RTAS_PARTITIONED_TLAS_OPERATION_DATA *pPartitionedTlasOperationData;
-        } 	;
-    } 	D3D12_RTAS_OPERATION_DESC;
-
-typedef struct D3D12_RTAS_TOOLS_VISUALIZATION_BUILD_INPUTS_HEADER
-    {
-    D3D12_RTAS_OPERATION_TYPE OperationType;
-    UINT BuildInputsSizeInBytes;
-    } 	D3D12_RTAS_TOOLS_VISUALIZATION_BUILD_INPUTS_HEADER;
-
-typedef struct D3D12_RTAS_OPERATION_BUILD_CLAS_FROM_TRIANGLES_ARGS
-    {
-    UINT ClusterID;
-    UINT ClusterFlags;
-    UINT16 TriangleCount;
-    UINT16 UniqueVertexIndexCount;
-    UINT BaseGeometryIndexAndFlags;
-    UINT OpacityMicromapBaseLocation;
-    UINT16 VertexBufferStride;
-    UINT16 IndexBufferStride;
-    UINT16 OpacityMicromapIndexBufferStride;
-    UINT16 GeometryIndexAndFlagsArrayStride;
-    UINT16 PositionTruncateBitCount;
-    UINT16 ReservedPadding;
-    D3D12_GPU_VIRTUAL_ADDRESS VertexBuffer;
-    D3D12_GPU_VIRTUAL_ADDRESS IndexBuffer;
-    D3D12_GPU_VIRTUAL_ADDRESS GeometryIndexAndFlagsArray;
-    D3D12_GPU_VIRTUAL_ADDRESS GeometryIndexAndFlagsIndexBuffer;
-    D3D12_GPU_VIRTUAL_ADDRESS OpacityMicromapArray;
-    D3D12_GPU_VIRTUAL_ADDRESS OpacityMicromapIndexBuffer;
-    } 	D3D12_RTAS_OPERATION_BUILD_CLAS_FROM_TRIANGLES_ARGS;
-
-typedef struct D3D12_RTAS_OPERATION_BUILD_BLAS_FROM_CLAS_ARGS
-    {
-    UINT ClasAddressCount;
-    UINT ClasAddressStride;
-    D3D12_GPU_VIRTUAL_ADDRESS ClasAddressArray;
-    } 	D3D12_RTAS_OPERATION_BUILD_BLAS_FROM_CLAS_ARGS;
-
-typedef struct D3D12_RTAS_OPERATION_MOVE_CLUSTER_OBJECTS_ARGS
-    {
-    D3D12_GPU_VIRTUAL_ADDRESS SourceAccelerationStructure;
-    } 	D3D12_RTAS_OPERATION_MOVE_CLUSTER_OBJECTS_ARGS;
-
-typedef struct D3D12_VERTEX_FORMAT_COMPRESSED1_HEADER
-    {
-    UINT field0;
-    UINT field1;
-    UINT field2;
-    } 	D3D12_VERTEX_FORMAT_COMPRESSED1_HEADER;
-
-//
-// D3D12_VERTEX_FORMAT_COMPRESSED1_HEADER bit assignments:
-//
-// field0:
-//  [07:00] exponent   - Float32 scale (exponent-only) with bias 127.
-//                       Stored biased range: 1-232 (actual exponent range: [-126..105]).
-//                       Must add 127 to the actual exponent before encoding (e.g. via macro).
-//                       Must subtract 127 after decoding (e.g. via macro) to get the actual exponent .
-//  [31:08] x_anchor   - 24-bit signed two's complement.
-//                       0x800000 represents -8,388,608.
-//
-// field1:
-//  [03:00] x_bits     - Component bit count for x, stored as (count - 1).
-//                       Must subtract 1 from the actual bit count before encoding (e.g. via macro).
-//                       Must add 1 after decoding (e.g. via macro) to get the actual bit count (1-16).
-//  [07:04] y_bits     - Component bit count for y, stored as (count - 1). Same bias as x_bits.
-//  [31:08] y_anchor   - 24-bit signed two's complement.
-//
-// field2:
-//  [03:00] z_bits     - Component bit count for z, stored as (count - 1). Same bias as x_bits.
-//  [07:04] unused
-//  [31:08] z_anchor   - 24-bit signed two's complement.
-//
-
-// ENCODER MACRO: Store exponent field (read-modify-write).
-// Caller must pass biased exponent (actual + 127).
-#define ENCODE_D3D12_COMPRESSED1_EXPONENT(header, exponent) \
-    ((header).field0 = ((header).field0 & ~0xFF) | (UINT(exponent) & 0xFF))
-
-// ENCODER MACRO: Store x_anchor field (read-modify-write).
-#define ENCODE_D3D12_COMPRESSED1_X_ANCHOR(header, x_anchor) \
-    ((header).field0 = ((header).field0 & 0xFF) | ((UINT(x_anchor) << 8)))
-
-// ENCODER MACRO: Store x_bits field (read-modify-write). Caller must pass (bit_count - 1).
-#define ENCODE_D3D12_COMPRESSED1_X_BITS(header, x_bits) \
-    ((header).field1 = ((header).field1 & ~0xF) | ((UINT(x_bits) & 0xF)))
-
-// ENCODER MACRO: Store y_bits field (read-modify-write). Caller must pass (bit_count - 1).
-#define ENCODE_D3D12_COMPRESSED1_Y_BITS(header, y_bits) \
-    ((header).field1 = ((header).field1 & ~0xF0) | ((UINT(y_bits) & 0xF) << 4))
-
-// ENCODER MACRO: Store y_anchor field (read-modify-write).
-#define ENCODE_D3D12_COMPRESSED1_Y_ANCHOR(header, y_anchor) \
-    ((header).field1 = ((header).field1 & 0xFF) | ((UINT(y_anchor) << 8)))
-
-// ENCODER MACRO: Store z_bits field (read-modify-write). Caller must pass (bit_count - 1).
-#define ENCODE_D3D12_COMPRESSED1_Z_BITS(header, z_bits) \
-    ((header).field2 = ((header).field2 & ~0xF) | ((UINT(z_bits) & 0xF)))
-
-// ENCODER MACRO: Store z_anchor field (read-modify-write).
-#define ENCODE_D3D12_COMPRESSED1_Z_ANCHOR(header, z_anchor) \
-    ((header).field2 = ((header).field2 & 0xFF) | ((UINT(z_anchor) << 8)))
-
-// ENCODER MACRO Store all field0 members: exponent and x_anchor.
-// Caller must pass biased exponent (actual + 127).
-#define ENCODE_D3D12_COMPRESSED1_EXPONENT_X_ANCHOR(header, exponent, x_anchor) \
-    ((header).field0 = ((UINT(exponent) & 0xFF) | (UINT(x_anchor) << 8)))
-
-// ENCODER MACRO Store all field1 members: x_bits, y_bits, and y_anchor.
-// Caller must pass (bit_count - 1) for x_bits and y_bits.
-#define ENCODE_D3D12_COMPRESSED1_XY_BITS_Y_ANCHOR(header, x_bits, y_bits, y_anchor) \
-    ((header).field1 = ((UINT(x_bits) & 0xF) | ((UINT(y_bits) & 0xF) << 4) | (UINT(y_anchor) << 8)))
-
-// ENCODER MACRO Store all field2 members: z_bits and z_anchor.
-// Caller must pass (bit_count - 1) for z_bits. Bits [07:04] are set to zero (unused).
-#define ENCODE_D3D12_COMPRESSED1_Z_BITS_Z_ANCHOR(header, z_bits, z_anchor) \
-    ((header).field2 = ((UINT(z_bits) & 0xF) | (UINT(z_anchor) << 8)))
-
-// ENCODER MACRO: Store all fields. Caller must pass biased exponent
-// (actual + 127) and (bit_count - 1) for x_bits, y_bits, and z_bits.
-// Bits [07:04] in field2 are set to zero (unused).
-#define ENCODE_D3D12_COMPRESSED1(header, exponent, x_anchor, y_anchor, z_anchor, x_bits, y_bits, z_bits) \
-    ((header).field0 = ((UINT(exponent) & 0xFF) | (UINT(x_anchor) << 8)), \
-     (header).field1 = ((UINT(x_bits) & 0xF) | ((UINT(y_bits) & 0xF) << 4) | (UINT(y_anchor) << 8)), \
-     (header).field2 = ((UINT(z_bits) & 0xF) | (UINT(z_anchor) << 8)))
-
-// DECODER MACRO: Extract the 8-bit biased exponent.
-// Caller must subtract 127 from result to get the actual exponent.
-#define DECODE_D3D12_COMPRESSED1_EXPONENT(header)  (((header).field0) & 0xFF)
-
-// DECODER MACRO: Extract the 24-bit x_anchor as a signed integer.
-#define DECODE_D3D12_COMPRESSED1_X_ANCHOR(header)  (INT((header).field0) >> 8)
-
-// DECODER MACRO: Extract the 4-bit x_bits value.
-// Caller must add 1 to result to get the actual bit count.
-#define DECODE_D3D12_COMPRESSED1_X_BITS(header)    (((header).field1) & 0xF)
-
-// DECODER MACRO: Extract the 4-bit y_bits value.
-// Caller must add 1 to result to get the actual bit count.
-#define DECODE_D3D12_COMPRESSED1_Y_BITS(header)    ((((header).field1) >> 4) & 0xF)
-
-// DECODER MACRO: Extract the 24-bit y_anchor as a signed integer.
-#define DECODE_D3D12_COMPRESSED1_Y_ANCHOR(header)  (INT((header).field1) >> 8)
-
-// DECODER MACRO: Extract the 4-bit z_bits value.
-// Caller must add 1 to result to get the actual bit count.
-#define DECODE_D3D12_COMPRESSED1_Z_BITS(header)    (((header).field2) & 0xF)
-
-// DECODER MACRO: Extract the 24-bit z_anchor as a signed integer.
-#define DECODE_D3D12_COMPRESSED1_Z_ANCHOR(header)  (INT((header).field2) >> 8)
-
-typedef struct D3D12_VERTEX_FORMAT_COMPRESSED1_TEMPLATE_HEADER
-    {
-    UINT field0;
-    } 	D3D12_VERTEX_FORMAT_COMPRESSED1_TEMPLATE_HEADER;
-
-//
-// D3D12_VERTEX_FORMAT_COMPRESSED1_TEMPLATE_HEADER bit assignments:
-//
-// field0:
-//  [07:00] exponent   - Float32 scale (exponent-only) with bias 127.
-//                       Caller must add 127 to the actual exponent before encoding (e.g. via macro).
-//                       Caller must subtract 127 after decoding (e.g. via macro) to get the actual exponent.
-//  [11:08] x_bits     - Component bit count for x, stored as (count - 1).
-//                       Caller must subtract 1 from the actual bit count before encoding (e.g. via macro).
-//                       Caller must add 1 after decoding (e.g. via macro) to get the actual bit count (1-16).
-//  [15:12] y_bits     - Component bit count for y, stored as (count - 1). Same bias as x_bits.
-//  [19:16] z_bits     - Component bit count for z, stored as (count - 1). Same bias as x_bits.
-//  [31:20] unused
-//
-
-// ENCODER MACRO: Store exponent field (read-modify-write). Caller must pass biased exponent (actual + 127).
-#define ENCODE_D3D12_COMPRESSED1_TEMPLATE_EXPONENT(header, exponent) \
-    ((header).field0 = ((header).field0 & ~0xFF) | (UINT(exponent) & 0xFF))
-
-// ENCODER MACRO: Store x_bits field (read-modify-write). Caller must pass (bit_count - 1).
-#define ENCODE_D3D12_COMPRESSED1_TEMPLATE_X_BITS(header, x_bits) \
-    ((header).field0 = ((header).field0 & ~0xF00) | ((UINT(x_bits) & 0xF) << 8))
-
-// ENCODER MACRO: Store y_bits field (read-modify-write). Caller must pass (bit_count - 1).
-#define ENCODE_D3D12_COMPRESSED1_TEMPLATE_Y_BITS(header, y_bits) \
-    ((header).field0 = ((header).field0 & ~0xF000) | ((UINT(y_bits) & 0xF) << 12))
-
-// ENCODER MACRO: Store z_bits field (read-modify-write). Caller must pass (bit_count - 1).
-#define ENCODE_D3D12_COMPRESSED1_TEMPLATE_Z_BITS(header, z_bits) \
-    ((header).field0 = ((header).field0 & ~0xF0000) | ((UINT(z_bits) & 0xF) << 16))
-
-// ENCODER MACRO: Store all members: exponent, x_bits, y_bits, and z_bits.
-// Caller must pass biased exponent (actual + 127) and (bit_count - 1) for each bits field.
-// Bits [31:20] are set to zero (unused).
-#define ENCODE_D3D12_COMPRESSED1_TEMPLATE(header, exponent, x_bits, y_bits, z_bits) \
-    ((header).field0 = ((UINT(exponent) & 0xFF) | ((UINT(x_bits) & 0xF) << 8) | ((UINT(y_bits) & 0xF) << 12) | ((UINT(z_bits) & 0xF) << 16)))
-
-// DECODER MACRO: Extract the 8-bit biased exponent. Caller must subtract 127 to get the actual exponent.
-#define DECODE_D3D12_COMPRESSED1_TEMPLATE_EXPONENT(header) \
-    (((header).field0) & 0xFF)
-
-// DECODER MACRO: Extract the 4-bit x_bits value. Caller must add 1 to get the actual bit count.
-#define DECODE_D3D12_COMPRESSED1_TEMPLATE_X_BITS(header) \
-    ((((header).field0) >> 8) & 0xF)
-
-// DECODER MACRO: Extract the 4-bit y_bits value. Caller must add 1 to get the actual bit count.
-#define DECODE_D3D12_COMPRESSED1_TEMPLATE_Y_BITS(header) \
-    ((((header).field0) >> 12) & 0xF)
-
-// DECODER MACRO: Extract the 4-bit z_bits value. Caller must add 1 to get the actual bit count.
-#define DECODE_D3D12_COMPRESSED1_TEMPLATE_Z_BITS(header) \
-    ((((header).field0) >> 16) & 0xF)
-
-// Compressed1.ReservedPadding pads the format-specific union arm to 64 bits.
-typedef struct D3D12_RTAS_OPERATION_BUILD_CLUSTER_TEMPLATES_FROM_TRIANGLES_ARGS
-    {
-    D3D12_RTAS_OPERATION_BUILD_CLAS_FROM_TRIANGLES_ARGS TrianglesArgs;
-    D3D12_GPU_VIRTUAL_ADDRESS InstantiationBoundingBoxLimit;
-    union 
-        {
-        struct 
-            {
-            D3D12_VERTEX_FORMAT_COMPRESSED1_TEMPLATE_HEADER Header;
-            UINT ReservedPadding;
-            } 	Compressed1;
-        } 	;
-    } 	D3D12_RTAS_OPERATION_BUILD_CLUSTER_TEMPLATES_FROM_TRIANGLES_ARGS;
-
-typedef struct D3D12_RTAS_OPERATION_INSTANTIATE_CLUSTER_TEMPLATES_ARGS
-    {
-    INT GeometryIndexOffset;
-    UINT ClusterIdOffset;
-    D3D12_GPU_VIRTUAL_ADDRESS ClusterTemplate;
-    D3D12_GPU_VIRTUAL_ADDRESS_AND_STRIDE VertexBuffer;
-    } 	D3D12_RTAS_OPERATION_INSTANTIATE_CLUSTER_TEMPLATES_ARGS;
-
-typedef struct D3D12_RTAS_PARTITIONED_TLAS_OPERATION
-    {
-    D3D12_RTAS_PARTITIONED_TLAS_OPERATION_TYPE Type;
-    UINT ArgCount;
-    D3D12_GPU_VIRTUAL_ADDRESS_AND_STRIDE ArgData;
-    } 	D3D12_RTAS_PARTITIONED_TLAS_OPERATION;
-
-typedef struct D3D12_RTAS_PARTITIONED_TLAS_OPERATION_WRITE_INSTANCE_ARGS
-    {
-    FLOAT Transform[ 3 ][ 4 ];
-    UINT InstanceID;
-    UINT InstanceMask;
-    UINT InstanceContributionToHitGroupIndex;
-    UINT InstanceFlags;
-    D3D12_GPU_VIRTUAL_ADDRESS AccelerationStructure;
-    UINT InstanceIndex;
-    UINT PartitionIndex;
-    D3D12_RAYTRACING_AABB ExplicitAABB;
-    } 	D3D12_RTAS_PARTITIONED_TLAS_OPERATION_WRITE_INSTANCE_ARGS;
-
-typedef struct D3D12_RTAS_PARTITIONED_TLAS_OPERATION_UPDATE_INSTANCE_ARGS
-    {
-    UINT InstanceIndex;
-    UINT InstanceContributionToHitGroupIndex;
-    D3D12_GPU_VIRTUAL_ADDRESS AccelerationStructure;
-    } 	D3D12_RTAS_PARTITIONED_TLAS_OPERATION_UPDATE_INSTANCE_ARGS;
-
-typedef struct D3D12_RTAS_PARTITIONED_TLAS_OPERATION_TRANSLATE_PARTITION_ARGS
-    {
-    UINT PartitionIndex;
-    FLOAT PartitionTranslation[ 3 ];
-    } 	D3D12_RTAS_PARTITIONED_TLAS_OPERATION_TRANSLATE_PARTITION_ARGS;
-
-
-
-extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0109_v0_0_c_ifspec;
-extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0109_v0_0_s_ifspec;
-
-#ifndef __ID3D12DeviceRaytracing2_INTERFACE_DEFINED__
-#define __ID3D12DeviceRaytracing2_INTERFACE_DEFINED__
-
-/* interface ID3D12DeviceRaytracing2 */
-/* [unique][local][object][uuid] */ 
-
-
-EXTERN_C const IID IID_ID3D12DeviceRaytracing2;
-
-#if defined(__cplusplus) && !defined(CINTERFACE)
-    
-    MIDL_INTERFACE("26f298b3-2e8b-4326-888d-6e06ec5c1982")
-    ID3D12DeviceRaytracing2 : public IUnknown
-    {
-    public:
-        virtual void STDMETHODCALLTYPE GetRTASOperationPrebuildInfo( 
-            _In_  const D3D12_RTAS_OPERATION_INPUTS *pDesc,
-            _Out_  D3D12_RTAS_OPERATION_PREBUILD_INFO *pInfo) = 0;
-        
-    };
-    
-    
-#else 	/* C style interface */
-
-    typedef struct ID3D12DeviceRaytracing2Vtbl
-    {
-        BEGIN_INTERFACE
-        
-        DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
-        HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            ID3D12DeviceRaytracing2 * This,
-            REFIID riid,
-            _COM_Outptr_  void **ppvObject);
-        
-        DECLSPEC_XFGVIRT(IUnknown, AddRef)
-        ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            ID3D12DeviceRaytracing2 * This);
-        
-        DECLSPEC_XFGVIRT(IUnknown, Release)
-        ULONG ( STDMETHODCALLTYPE *Release )( 
-            ID3D12DeviceRaytracing2 * This);
-        
-        DECLSPEC_XFGVIRT(ID3D12DeviceRaytracing2, GetRTASOperationPrebuildInfo)
-        void ( STDMETHODCALLTYPE *GetRTASOperationPrebuildInfo )( 
-            ID3D12DeviceRaytracing2 * This,
-            _In_  const D3D12_RTAS_OPERATION_INPUTS *pDesc,
-            _Out_  D3D12_RTAS_OPERATION_PREBUILD_INFO *pInfo);
-        
-        END_INTERFACE
-    } ID3D12DeviceRaytracing2Vtbl;
-
-    interface ID3D12DeviceRaytracing2
-    {
-        CONST_VTBL struct ID3D12DeviceRaytracing2Vtbl *lpVtbl;
-    };
-
-    
-
-#ifdef COBJMACROS
-
-
-#define ID3D12DeviceRaytracing2_QueryInterface(This,riid,ppvObject)	\
-    ( (This)->lpVtbl -> QueryInterface(This,riid,ppvObject) ) 
-
-#define ID3D12DeviceRaytracing2_AddRef(This)	\
-    ( (This)->lpVtbl -> AddRef(This) ) 
-
-#define ID3D12DeviceRaytracing2_Release(This)	\
-    ( (This)->lpVtbl -> Release(This) ) 
-
-
-#define ID3D12DeviceRaytracing2_GetRTASOperationPrebuildInfo(This,pDesc,pInfo)	\
-    ( (This)->lpVtbl -> GetRTASOperationPrebuildInfo(This,pDesc,pInfo) ) 
-
-#endif /* COBJMACROS */
-
-
-#endif 	/* C style interface */
-
-
-
-
-#endif 	/* __ID3D12DeviceRaytracing2_INTERFACE_DEFINED__ */
-
-
-#ifndef __ID3D12CommandListRaytracing2_INTERFACE_DEFINED__
-#define __ID3D12CommandListRaytracing2_INTERFACE_DEFINED__
-
-/* interface ID3D12CommandListRaytracing2 */
-/* [unique][local][object][uuid] */ 
-
-
-EXTERN_C const IID IID_ID3D12CommandListRaytracing2;
-
-#if defined(__cplusplus) && !defined(CINTERFACE)
-    
-    MIDL_INTERFACE("7a2f39e7-4db3-4488-b04f-0fb3117a0062")
-    ID3D12CommandListRaytracing2 : public IUnknown
-    {
-    public:
-        virtual void STDMETHODCALLTYPE ExecuteIndirectRTASOperations( 
-            UINT NumOperationDescs,
-            _In_reads_(NumOperationDescs)  const D3D12_RTAS_OPERATION_DESC *pDescs,
-            D3D12_EXECUTE_INDIRECT_RTAS_OPERATIONS_FLAGS Flags) = 0;
-        
-    };
-    
-    
-#else 	/* C style interface */
-
-    typedef struct ID3D12CommandListRaytracing2Vtbl
-    {
-        BEGIN_INTERFACE
-        
-        DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
-        HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            ID3D12CommandListRaytracing2 * This,
-            REFIID riid,
-            _COM_Outptr_  void **ppvObject);
-        
-        DECLSPEC_XFGVIRT(IUnknown, AddRef)
-        ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            ID3D12CommandListRaytracing2 * This);
-        
-        DECLSPEC_XFGVIRT(IUnknown, Release)
-        ULONG ( STDMETHODCALLTYPE *Release )( 
-            ID3D12CommandListRaytracing2 * This);
-        
-        DECLSPEC_XFGVIRT(ID3D12CommandListRaytracing2, ExecuteIndirectRTASOperations)
-        void ( STDMETHODCALLTYPE *ExecuteIndirectRTASOperations )( 
-            ID3D12CommandListRaytracing2 * This,
-            UINT NumOperationDescs,
-            _In_reads_(NumOperationDescs)  const D3D12_RTAS_OPERATION_DESC *pDescs,
-            D3D12_EXECUTE_INDIRECT_RTAS_OPERATIONS_FLAGS Flags);
-        
-        END_INTERFACE
-    } ID3D12CommandListRaytracing2Vtbl;
-
-    interface ID3D12CommandListRaytracing2
-    {
-        CONST_VTBL struct ID3D12CommandListRaytracing2Vtbl *lpVtbl;
-    };
-
-    
-
-#ifdef COBJMACROS
-
-
-#define ID3D12CommandListRaytracing2_QueryInterface(This,riid,ppvObject)	\
-    ( (This)->lpVtbl -> QueryInterface(This,riid,ppvObject) ) 
-
-#define ID3D12CommandListRaytracing2_AddRef(This)	\
-    ( (This)->lpVtbl -> AddRef(This) ) 
-
-#define ID3D12CommandListRaytracing2_Release(This)	\
-    ( (This)->lpVtbl -> Release(This) ) 
-
-
-#define ID3D12CommandListRaytracing2_ExecuteIndirectRTASOperations(This,NumOperationDescs,pDescs,Flags)	\
-    ( (This)->lpVtbl -> ExecuteIndirectRTASOperations(This,NumOperationDescs,pDescs,Flags) ) 
-
-#endif /* COBJMACROS */
-
-
-#endif 	/* C style interface */
-
-
-
-
-#endif 	/* __ID3D12CommandListRaytracing2_INTERFACE_DEFINED__ */
-
-
-/* interface __MIDL_itf_d3d12_0000_0111 */
+/* interface __MIDL_itf_d3d12_0000_0103 */
 /* [local] */ 
 
 typedef 
@@ -47825,8 +47049,8 @@ typedef struct D3D12_STATE_OBJECT_STATISTICS
 
 
 
-extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0111_v0_0_c_ifspec;
-extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0111_v0_0_s_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0103_v0_0_c_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0103_v0_0_s_ifspec;
 
 #ifndef __ID3D12DeviceStatistics_INTERFACE_DEFINED__
 #define __ID3D12DeviceStatistics_INTERFACE_DEFINED__
@@ -47911,7 +47135,7 @@ EXTERN_C const IID IID_ID3D12DeviceStatistics;
 #endif 	/* __ID3D12DeviceStatistics_INTERFACE_DEFINED__ */
 
 
-/* interface __MIDL_itf_d3d12_0000_0112 */
+/* interface __MIDL_itf_d3d12_0000_0104 */
 /* [local] */ 
 
 #endif /* WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_GAMES) */
@@ -47956,7 +47180,6 @@ DEFINE_GUID(IID_ID3D12StateObjectProperties,0xde5fa827,0x9bf9,0x4f26,0x89,0xff,0
 DEFINE_GUID(IID_ID3D12StateObjectProperties1,0x460caac7,0x1d24,0x446a,0xa1,0x84,0xca,0x67,0xdb,0x49,0x41,0x38);
 DEFINE_GUID(IID_ID3D12StateObjectProperties2,0xd5e82917,0xf0f1,0x44cf,0xae,0x5e,0xce,0x22,0x2d,0xd0,0xb8,0x84);
 DEFINE_GUID(IID_ID3D12WorkGraphProperties,0x065acf71,0xf863,0x4b89,0x82,0xf4,0x02,0xe4,0xd5,0x88,0x67,0x57);
-DEFINE_GUID(IID_ID3D12WorkGraphProperties1,0x5490ef66,0x165f,0x4b3f,0x96,0x58,0x74,0xe5,0xc6,0xd2,0xe1,0xd0);
 DEFINE_GUID(IID_ID3D12Device5,0x8b4f173b,0x2fea,0x4b80,0x8f,0x58,0x43,0x07,0x19,0x1a,0xb9,0x5d);
 DEFINE_GUID(IID_ID3D12DeviceRemovedExtendedDataSettings,0x82BC481C,0x6B9B,0x4030,0xAE,0xDB,0x7E,0xE3,0xD1,0xDF,0x1E,0x63);
 DEFINE_GUID(IID_ID3D12DeviceRemovedExtendedDataSettings1,0xDBD5AE51,0x3317,0x4F0A,0xAD,0xF9,0x1D,0x7C,0xED,0xCA,0xAE,0x0B);
@@ -48014,24 +47237,17 @@ DEFINE_GUID(IID_ID3D12GraphicsCommandList8,0xee936ef9,0x599d,0x4d28,0x93,0x8e,0x
 DEFINE_GUID(IID_ID3D12GraphicsCommandList9,0x34ed2808,0xffe6,0x4c2b,0xb1,0x1a,0xca,0xbd,0x2b,0x0c,0x59,0xe1);
 DEFINE_GUID(IID_ID3D12GraphicsCommandList10,0x7013c015,0xd161,0x4b63,0xa0,0x8c,0x23,0x85,0x52,0xdd,0x8a,0xcc);
 DEFINE_GUID(IID_ID3D12GraphicsCommandList11,0x823aee5b,0xc932,0x4b15,0xb4,0xc4,0x4a,0x28,0xe7,0xc3,0x4d,0xea);
-DEFINE_GUID(IID_ID3D12Extension,0xb5db626a,0x4411,0x41ec,0x91,0x68,0x38,0x5a,0x35,0x8b,0xa2,0xd6);
-DEFINE_GUID(IID_ID3D12DeviceApiExtensions,0xde178544,0x1537,0x41b9,0xb1,0x2e,0x48,0x60,0x88,0x96,0xd4,0x69);
+DEFINE_GUID(IID_ID3D12Device17,0x42f64b44,0x6264,0x4a04,0xb6,0x44,0x34,0xff,0x8d,0x28,0x0c,0x1a);
 DEFINE_GUID(IID_ID3D12DeviceDumpFile,0xdb82bfed,0x784d,0x40ea,0xae,0xbf,0x08,0xbc,0xd7,0xf0,0xa9,0xe4);
-DEFINE_GUID(IID_ID3D12DevicePreview,0x8f0856ad,0xe37c,0x4d75,0xbe,0x18,0xfb,0xb3,0xd8,0xc0,0x4c,0xed);
 DEFINE_GUID(IID_ID3D12GraphicsCommandList12,0x9524ea5e,0xc1b0,0x4fe5,0xa2,0x03,0xa7,0x5a,0xbc,0x5d,0x8e,0x3a);
-DEFINE_GUID(IID_ID3D12GraphicsCommandListPreview,0x447e915c,0xc6f9,0x47e8,0x84,0xd9,0xdc,0x4f,0x44,0x95,0xd2,0x30);
-DEFINE_GUID(IID_ID3D12CommandListGpuCopyDescriptors,0xfee4d6cf,0x3f7f,0x4090,0x8a,0x71,0xab,0xd5,0x82,0x36,0xdf,0x08);
-DEFINE_GUID(IID_ID3D12TileMappingQueue,0xc4e5e0a6,0x8f1d,0x4d2b,0x9a,0x3c,0x5f,0x7e,0x6d,0x8b,0x1c,0x0a);
-DEFINE_GUID(IID_ID3D12DeviceExecuteTileMappings,0xb3d7e5f2,0xa1c8,0x4d6e,0x9f,0x0b,0x2c,0x4a,0x8e,0x7d,0x3f,0x1b);
+DEFINE_GUID(IID_ID3D12GraphicsCommandList13,0x6d12206e,0xd404,0x44f7,0x9d,0x86,0x54,0x95,0xf8,0x7c,0x6f,0x3f);
 DEFINE_GUID(IID_ID3D12DSRDeviceFactory,0xf343d1a0,0xafe3,0x439f,0xb1,0x3d,0xcd,0x87,0xa4,0x3b,0x70,0xca);
 DEFINE_GUID(IID_ID3D12GBVDiagnostics,0x597985ab,0x9b75,0x4dbb,0xbe,0x23,0x07,0x61,0x19,0x5b,0xeb,0xee);
-DEFINE_GUID(IID_ID3D12DeviceRaytracing2,0x26f298b3,0x2e8b,0x4326,0x88,0x8d,0x6e,0x06,0xec,0x5c,0x19,0x82);
-DEFINE_GUID(IID_ID3D12CommandListRaytracing2,0x7a2f39e7,0x4db3,0x4488,0xb0,0x4f,0x0f,0xb3,0x11,0x7a,0x00,0x62);
 DEFINE_GUID(IID_ID3D12DeviceStatistics,0x3d5ca1a8,0xa39e,0x4619,0x95,0xe0,0xf9,0xb0,0xa4,0x03,0x40,0xf5);
 
 
-extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0112_v0_0_c_ifspec;
-extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0112_v0_0_s_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0104_v0_0_c_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0104_v0_0_s_ifspec;
 
 /* Additional Prototypes for ALL interfaces */
 

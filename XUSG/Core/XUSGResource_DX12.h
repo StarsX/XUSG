@@ -6,6 +6,7 @@
 
 #include "XUSG.h"
 
+#ifdef _WIN32
 namespace XUSG
 {
 	struct ResourceView : DescriptorHeader
@@ -752,3 +753,4 @@ namespace XUSG
 
 	Heap_DX12* AsDX12(Heap* p);
 }
+#endif

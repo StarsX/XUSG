@@ -2,6 +2,7 @@
 // Copyright (c) XU, Tianchen. All rights reserved.
 //--------------------------------------------------------------------------------------
 
+#ifdef _WIN32
 #include "XUSG_DX12.h"
 #include "XUSGGraphicsState_DX12.h"
 #include "XUSGEnum_DX12.h"
@@ -610,3 +611,4 @@ State_DX12* XUSG::Graphics::AsDX12(State* p)
 	assert(!p || p->GetBackend());
 	return static_cast<State_DX12*>(p ? p->GetBackend() : nullptr);
 }
+#endif

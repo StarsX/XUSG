@@ -2,6 +2,7 @@
 // Copyright (c) XU, Tianchen. All rights reserved.
 //--------------------------------------------------------------------------------------
 
+#ifdef _WIN32
 #include "DXFrameworkHelper.h"
 #include "XUSG_DX12.h"
 #include "XUSGResource_DX12.h"
@@ -4030,3 +4031,4 @@ Heap_DX12* XUSG::AsDX12(Heap* p)
 	assert(!p || p->GetBackend());
 	return static_cast<Heap_DX12*>(p ? p->GetBackend() : nullptr);
 }
+#endif

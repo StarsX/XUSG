@@ -2,6 +2,7 @@
 // Copyright (c) XU, Tianchen. All rights reserved.
 //--------------------------------------------------------------------------------------
 
+#ifdef _WIN32
 #include "Core/XUSGCommand_DX12.h"
 #include "Core/XUSGResource_DX12.h"
 #include "Core/XUSGPipelineLayout_DX12.h"
@@ -258,3 +259,4 @@ D3D12_RAYTRACING_ACCELERATION_STRUCTURE_COPY_MODE XUSG::RayTracing::GetDXRAccele
 
 	return copyModes[static_cast<uint32_t>(mode)];
 }
+#endif

@@ -2,6 +2,7 @@
 // Copyright (c) XU, Tianchen. All rights reserved.
 //--------------------------------------------------------------------------------------
 
+#ifdef _WIN32
 #include "Core/XUSG_DX12.h"
 #include "Core/XUSGCommand_DX12.h"
 #include "Core/XUSGResource_DX12.h"
@@ -276,3 +277,4 @@ bool XUSG::ComputeGraph::GetDX12Exchange(Device* pDevice, ExchangeType type, uin
 	return SUCCEEDED(device->CheckFeatureSupport(D3D12_FEATURE_MLIR_EXCHANGE,
 		&featureData, sizeof(featureData)));
 }
+#endif

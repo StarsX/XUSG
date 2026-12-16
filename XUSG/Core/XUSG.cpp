@@ -2,6 +2,7 @@
 // Copyright (c) XU, Tianchen. All rights reserved.
 //--------------------------------------------------------------------------------------
 
+#ifdef _WIN32
 #include "XUSG_DX12.h"
 #include "XUSGCommand_DX12.h"
 #include "XUSGResource_DX12.h"
@@ -11,6 +12,7 @@
 #include "XUSGPipelineLayout_DX12.h"
 #include "XUSGGraphicsState_DX12.h"
 #include "XUSGComputeState_DX12.h"
+#endif
 #ifndef XUSG_NO_VULKAN
 #include "XUSG_VK.h"
 #include "XUSGCommand_VK.h"
@@ -33,7 +35,11 @@ using namespace XUSG;
 #endif
 
 static bool g_apiLocked = false;
+#ifdef _WIN32
 static API g_api = API::DIRECTX_12;
+#else
+static API g_api = API::VULKAN;
+#endif
 
 void Device::LockApi()
 {
@@ -53,6 +59,10 @@ void Device::SetApi(API api)
 	assert(api == API::DIRECTX_12 && "Vulkan is not available in this build");
 	if (api != API::DIRECTX_12) return;
 #endif
+#ifndef _WIN32
+	assert(api == API::VULKAN && "DirectX 12 is not available on this platform");
+	if (api != API::VULKAN) return;
+#endif
 
 	g_api = api;
 }
@@ -69,7 +79,11 @@ Device::uptr Device::MakeUnique()
 	Device::LockApi();
 	XUSG_IF_VK(return make_unique<Device_VK>();)
 
+#ifdef _WIN32
 	return make_unique<Device_DX12>();
+#else
+	return nullptr;
+#endif
 }
 
 Device::sptr Device::MakeShared()
@@ -77,7 +91,11 @@ Device::sptr Device::MakeShared()
 	Device::LockApi();
 	XUSG_IF_VK(return make_shared<Device_VK>();)
 
+#ifdef _WIN32
 	return make_shared<Device_DX12>();
+#else
+	return nullptr;
+#endif
 }
 
 Fence::uptr Fence::MakeUnique()
@@ -85,7 +103,11 @@ Fence::uptr Fence::MakeUnique()
 	Device::LockApi();
 	XUSG_IF_VK(return make_unique<Fence_VK>();)
 
+#ifdef _WIN32
 	return make_unique<Fence_DX12>();
+#else
+	return nullptr;
+#endif
 }
 
 Fence::sptr Fence::MakeShared()
@@ -93,7 +115,11 @@ Fence::sptr Fence::MakeShared()
 	Device::LockApi();
 	XUSG_IF_VK(return make_shared<Fence_VK>();)
 
+#ifdef _WIN32
 	return make_shared<Fence_DX12>();
+#else
+	return nullptr;
+#endif
 }
 
 CommandLayout::uptr CommandLayout::MakeUnique()
@@ -101,7 +127,11 @@ CommandLayout::uptr CommandLayout::MakeUnique()
 	Device::LockApi();
 	XUSG_IF_VK(return make_unique<CommandLayout_VK>();)
 
+#ifdef _WIN32
 	return make_unique<CommandLayout_DX12>();
+#else
+	return nullptr;
+#endif
 }
 
 CommandLayout::sptr CommandLayout::MakeShared()
@@ -109,7 +139,11 @@ CommandLayout::sptr CommandLayout::MakeShared()
 	Device::LockApi();
 	XUSG_IF_VK(return make_shared<CommandLayout_VK>();)
 
+#ifdef _WIN32
 	return make_shared<CommandLayout_DX12>();
+#else
+	return nullptr;
+#endif
 }
 
 CommandAllocator::uptr CommandAllocator::MakeUnique()
@@ -117,7 +151,11 @@ CommandAllocator::uptr CommandAllocator::MakeUnique()
 	Device::LockApi();
 	XUSG_IF_VK(return make_unique<CommandAllocator_VK>();)
 
+#ifdef _WIN32
 	return make_unique<CommandAllocator_DX12>();
+#else
+	return nullptr;
+#endif
 }
 
 CommandAllocator::sptr CommandAllocator::MakeShared()
@@ -125,7 +163,11 @@ CommandAllocator::sptr CommandAllocator::MakeShared()
 	Device::LockApi();
 	XUSG_IF_VK(return make_shared<CommandAllocator_VK>();)
 
+#ifdef _WIN32
 	return make_shared<CommandAllocator_DX12>();
+#else
+	return nullptr;
+#endif
 }
 
 CommandList::uptr CommandList::MakeUnique()
@@ -133,7 +175,11 @@ CommandList::uptr CommandList::MakeUnique()
 	Device::LockApi();
 	XUSG_IF_VK(return make_unique<CommandList_VK>();)
 
+#ifdef _WIN32
 	return make_unique<CommandList_DX12>();
+#else
+	return nullptr;
+#endif
 }
 
 CommandList::sptr CommandList::MakeShared()
@@ -141,7 +187,11 @@ CommandList::sptr CommandList::MakeShared()
 	Device::LockApi();
 	XUSG_IF_VK(return make_shared<CommandList_VK>();)
 
+#ifdef _WIN32
 	return make_shared<CommandList_DX12>();
+#else
+	return nullptr;
+#endif
 }
 
 CommandQueue::uptr CommandQueue::MakeUnique()
@@ -149,7 +199,11 @@ CommandQueue::uptr CommandQueue::MakeUnique()
 	Device::LockApi();
 	XUSG_IF_VK(return make_unique<CommandQueue_VK>();)
 
+#ifdef _WIN32
 	return make_unique<CommandQueue_DX12>();
+#else
+	return nullptr;
+#endif
 }
 
 CommandQueue::sptr CommandQueue::MakeShared()
@@ -157,7 +211,11 @@ CommandQueue::sptr CommandQueue::MakeShared()
 	Device::LockApi();
 	XUSG_IF_VK(return make_shared<CommandQueue_VK>();)
 
+#ifdef _WIN32
 	return make_shared<CommandQueue_DX12>();
+#else
+	return nullptr;
+#endif
 }
 
 SwapChain::uptr SwapChain::MakeUnique()
@@ -165,7 +223,11 @@ SwapChain::uptr SwapChain::MakeUnique()
 	Device::LockApi();
 	XUSG_IF_VK(return make_unique<SwapChain_VK>();)
 
+#ifdef _WIN32
 	return make_unique<SwapChain_DX12>();
+#else
+	return nullptr;
+#endif
 }
 
 SwapChain::sptr SwapChain::MakeShared()
@@ -173,7 +235,11 @@ SwapChain::sptr SwapChain::MakeShared()
 	Device::LockApi();
 	XUSG_IF_VK(return make_shared<SwapChain_VK>();)
 
+#ifdef _WIN32
 	return make_shared<SwapChain_DX12>();
+#else
+	return nullptr;
+#endif
 }
 
 Heap::uptr Heap::MakeUnique()
@@ -181,7 +247,11 @@ Heap::uptr Heap::MakeUnique()
 	Device::LockApi();
 	XUSG_IF_VK(return make_unique<Heap_VK>();)
 
+#ifdef _WIN32
 	return make_unique<Heap_DX12>();
+#else
+	return nullptr;
+#endif
 }
 
 Heap::sptr Heap::MakeShared()
@@ -189,7 +259,11 @@ Heap::sptr Heap::MakeShared()
 	Device::LockApi();
 	XUSG_IF_VK(return make_shared<Heap_VK>();)
 
+#ifdef _WIN32
 	return make_shared<Heap_DX12>();
+#else
+	return nullptr;
+#endif
 }
 
 Resource::uptr Resource::MakeUnique()
@@ -197,7 +271,11 @@ Resource::uptr Resource::MakeUnique()
 	Device::LockApi();
 	XUSG_IF_VK(return make_unique<Resource_VK>();)
 
+#ifdef _WIN32
 	return make_unique<Resource_DX12>();
+#else
+	return nullptr;
+#endif
 }
 
 Resource::sptr Resource::MakeShared()
@@ -205,7 +283,11 @@ Resource::sptr Resource::MakeShared()
 	Device::LockApi();
 	XUSG_IF_VK(return make_shared<Resource_VK>();)
 
+#ifdef _WIN32
 	return make_shared<Resource_DX12>();
+#else
+	return nullptr;
+#endif
 }
 
 BarrierLayout Resource::GetBarrierLayout(ResourceState resourceState)
@@ -272,7 +354,11 @@ ConstantBuffer::uptr ConstantBuffer::MakeUnique()
 	Device::LockApi();
 	XUSG_IF_VK(return make_unique<ConstantBuffer_VK>();)
 
+#ifdef _WIN32
 	return make_unique<ConstantBuffer_DX12>();
+#else
+	return nullptr;
+#endif
 }
 
 ConstantBuffer::sptr ConstantBuffer::MakeShared()
@@ -280,7 +366,11 @@ ConstantBuffer::sptr ConstantBuffer::MakeShared()
 	Device::LockApi();
 	XUSG_IF_VK(return make_shared<ConstantBuffer_VK>();)
 
+#ifdef _WIN32
 	return make_shared<ConstantBuffer_DX12>();
+#else
+	return nullptr;
+#endif
 }
 
 void ConstantBuffer::GetAllocationInfo(uint64_t& byteSize, uint64_t& alignment, Device* pDevice,
@@ -291,14 +381,20 @@ void ConstantBuffer::GetAllocationInfo(uint64_t& byteSize, uint64_t& alignment, 
 		return ConstantBuffer_VK::GetAllocationInfo(byteSize, alignment, pDevice, byteWidth, requiredAlignment);
 #endif
 
+#ifdef _WIN32
 	ConstantBuffer_DX12::GetAllocationInfo(byteSize, alignment, pDevice, byteWidth, requiredAlignment);
+#endif
 }
 
 size_t ConstantBuffer::AlignCBV(Device* pDevice, size_t byteSize)
 {
 	XUSG_IF_VK(return ConstantBuffer_VK::AlignCBV(pDevice, byteSize);)
 
+#ifdef _WIN32
 	return ConstantBuffer_DX12::AlignCBV(pDevice, byteSize);
+#else
+	return 0;
+#endif
 }
 
 ShaderResource::uptr ShaderResource::MakeUnique()
@@ -306,7 +402,11 @@ ShaderResource::uptr ShaderResource::MakeUnique()
 	Device::LockApi();
 	XUSG_IF_VK(return make_unique<ShaderResource_VK>();)
 
+#ifdef _WIN32
 	return make_unique<ShaderResource_DX12>();
+#else
+	return nullptr;
+#endif
 }
 
 ShaderResource::sptr ShaderResource::MakeShared()
@@ -314,7 +414,11 @@ ShaderResource::sptr ShaderResource::MakeShared()
 	Device::LockApi();
 	XUSG_IF_VK(return make_shared<ShaderResource_VK>();)
 
+#ifdef _WIN32
 	return make_shared<ShaderResource_DX12>();
+#else
+	return nullptr;
+#endif
 }
 
 Texture::uptr Texture::MakeUnique()
@@ -322,7 +426,11 @@ Texture::uptr Texture::MakeUnique()
 	Device::LockApi();
 	XUSG_IF_VK(return make_unique<Texture_VK>();)
 
+#ifdef _WIN32
 	return make_unique<Texture_DX12>();
+#else
+	return nullptr;
+#endif
 }
 
 Texture::sptr Texture::MakeShared()
@@ -330,7 +438,11 @@ Texture::sptr Texture::MakeShared()
 	Device::LockApi();
 	XUSG_IF_VK(return make_shared<Texture_VK>();)
 
+#ifdef _WIN32
 	return make_shared<Texture_DX12>();
+#else
+	return nullptr;
+#endif
 }
 
 void Texture::GetAllocationInfo(uint64_t& byteSize, uint64_t& alignment, Device* pDevice,
@@ -343,8 +455,10 @@ void Texture::GetAllocationInfo(uint64_t& byteSize, uint64_t& alignment, Device*
 			arraySize, resourceFlags, numMips, sampleCount, textureLayout, requiredAlignment);
 #endif
 
+#ifdef _WIN32
 	Texture_DX12::GetAllocationInfo(byteSize, alignment, pDevice, width, height, format,
 		arraySize, resourceFlags, numMips, sampleCount, textureLayout, requiredAlignment);
+#endif
 }
 
 uint8_t Texture::CalculateMipLevels(uint32_t width, uint32_t height, uint32_t depth)
@@ -359,7 +473,11 @@ RenderTarget::uptr RenderTarget::MakeUnique()
 	Device::LockApi();
 	XUSG_IF_VK(return make_unique<RenderTarget_VK>();)
 
+#ifdef _WIN32
 	return make_unique<RenderTarget_DX12>();
+#else
+	return nullptr;
+#endif
 }
 
 RenderTarget::sptr RenderTarget::MakeShared()
@@ -367,7 +485,11 @@ RenderTarget::sptr RenderTarget::MakeShared()
 	Device::LockApi();
 	XUSG_IF_VK(return make_shared<RenderTarget_VK>();)
 
+#ifdef _WIN32
 	return make_shared<RenderTarget_DX12>();
+#else
+	return nullptr;
+#endif
 }
 
 void RenderTarget::GetAllocationInfo(uint64_t& byteSize, uint64_t& alignment, Device* pDevice,
@@ -384,7 +506,11 @@ DepthStencil::uptr DepthStencil::MakeUnique()
 	Device::LockApi();
 	XUSG_IF_VK(return make_unique<DepthStencil_VK>();)
 
+#ifdef _WIN32
 	return make_unique<DepthStencil_DX12>();
+#else
+	return nullptr;
+#endif
 }
 
 DepthStencil::sptr DepthStencil::MakeShared()
@@ -392,7 +518,11 @@ DepthStencil::sptr DepthStencil::MakeShared()
 	Device::LockApi();
 	XUSG_IF_VK(return make_shared<DepthStencil_VK>();)
 
+#ifdef _WIN32
 	return make_shared<DepthStencil_DX12>();
+#else
+	return nullptr;
+#endif
 }
 
 void DepthStencil::GetAllocationInfo(uint64_t& byteSize, uint64_t& alignment, Device* pDevice,
@@ -409,7 +539,11 @@ Texture3D::uptr Texture3D::MakeUnique()
 	Device::LockApi();
 	XUSG_IF_VK(return make_unique<Texture3D_VK>();)
 
+#ifdef _WIN32
 	return make_unique<Texture3D_DX12>();
+#else
+	return nullptr;
+#endif
 }
 
 Texture3D::sptr Texture3D::MakeShared()
@@ -417,7 +551,11 @@ Texture3D::sptr Texture3D::MakeShared()
 	Device::LockApi();
 	XUSG_IF_VK(return make_shared<Texture3D_VK>();)
 
+#ifdef _WIN32
 	return make_shared<Texture3D_DX12>();
+#else
+	return nullptr;
+#endif
 }
 
 void Texture3D::GetAllocationInfo(uint64_t& byteSize, uint64_t& alignment, Device* pDevice,
@@ -430,8 +568,10 @@ void Texture3D::GetAllocationInfo(uint64_t& byteSize, uint64_t& alignment, Devic
 			format, resourceFlags, numMips, textureLayout, requiredAlignment);
 #endif
 
+#ifdef _WIN32
 	Texture3D_DX12::GetAllocationInfo(byteSize, alignment, pDevice, width, height, depth,
 		format, resourceFlags, numMips, textureLayout, requiredAlignment);
+#endif
 }
 
 Buffer::uptr Buffer::MakeUnique()
@@ -439,7 +579,11 @@ Buffer::uptr Buffer::MakeUnique()
 	Device::LockApi();
 	XUSG_IF_VK(return make_unique<Buffer_VK>();)
 
+#ifdef _WIN32
 	return make_unique<Buffer_DX12>();
+#else
+	return nullptr;
+#endif
 }
 
 Buffer::sptr Buffer::MakeShared()
@@ -447,7 +591,11 @@ Buffer::sptr Buffer::MakeShared()
 	Device::LockApi();
 	XUSG_IF_VK(return make_shared<Buffer_VK>();)
 
+#ifdef _WIN32
 	return make_shared<Buffer_DX12>();
+#else
+	return nullptr;
+#endif
 }
 
 void Buffer::GetAllocationInfo(uint64_t& byteSize, uint64_t& alignment, Device* pDevice,
@@ -458,21 +606,31 @@ void Buffer::GetAllocationInfo(uint64_t& byteSize, uint64_t& alignment, Device* 
 		return Buffer_VK::GetAllocationInfo(byteSize, alignment, pDevice, byteWidth, resourceFlags, requiredAlignment);
 #endif
 
+#ifdef _WIN32
 	Buffer_DX12::GetAllocationInfo(byteSize, alignment, pDevice, byteWidth, resourceFlags, requiredAlignment);
+#endif
 }
 
 size_t Buffer::AlignRawView(size_t byteSize)
 {
 	XUSG_IF_VK(return Buffer_VK::AlignRawView(byteSize);)
 
+#ifdef _WIN32
 	return Buffer_DX12::AlignRawView(byteSize);
+#else
+	return 0;
+#endif
 }
 
 size_t Buffer::AlignCounter(size_t byteSize)
 {
 	XUSG_IF_VK(return Buffer_VK::AlignCounter(byteSize);)
 
+#ifdef _WIN32
 	return Buffer_DX12::AlignCounter(byteSize);
+#else
+	return 0;
+#endif
 }
 
 StructuredBuffer::uptr StructuredBuffer::MakeUnique()
@@ -480,7 +638,11 @@ StructuredBuffer::uptr StructuredBuffer::MakeUnique()
 	Device::LockApi();
 	XUSG_IF_VK(return make_unique<StructuredBuffer_VK>();)
 
+#ifdef _WIN32
 	return make_unique<StructuredBuffer_DX12>();
+#else
+	return nullptr;
+#endif
 }
 
 StructuredBuffer::sptr StructuredBuffer::MakeShared()
@@ -488,7 +650,11 @@ StructuredBuffer::sptr StructuredBuffer::MakeShared()
 	Device::LockApi();
 	XUSG_IF_VK(return make_shared<StructuredBuffer_VK>();)
 
+#ifdef _WIN32
 	return make_shared<StructuredBuffer_DX12>();
+#else
+	return nullptr;
+#endif
 }
 
 TypedBuffer::uptr TypedBuffer::MakeUnique()
@@ -496,7 +662,11 @@ TypedBuffer::uptr TypedBuffer::MakeUnique()
 	Device::LockApi();
 	XUSG_IF_VK(return make_unique<TypedBuffer_VK>();)
 
+#ifdef _WIN32
 	return make_unique<TypedBuffer_DX12>();
+#else
+	return nullptr;
+#endif
 }
 
 TypedBuffer::sptr TypedBuffer::MakeShared()
@@ -504,7 +674,11 @@ TypedBuffer::sptr TypedBuffer::MakeShared()
 	Device::LockApi();
 	XUSG_IF_VK(return make_shared<TypedBuffer_VK>();)
 
+#ifdef _WIN32
 	return make_shared<TypedBuffer_DX12>();
+#else
+	return nullptr;
+#endif
 }
 
 VertexBuffer::uptr VertexBuffer::MakeUnique()
@@ -512,7 +686,11 @@ VertexBuffer::uptr VertexBuffer::MakeUnique()
 	Device::LockApi();
 	XUSG_IF_VK(return make_unique<VertexBuffer_VK>();)
 
+#ifdef _WIN32
 	return make_unique<VertexBuffer_DX12>();
+#else
+	return nullptr;
+#endif
 }
 
 VertexBuffer::sptr VertexBuffer::MakeShared()
@@ -520,7 +698,11 @@ VertexBuffer::sptr VertexBuffer::MakeShared()
 	Device::LockApi();
 	XUSG_IF_VK(return make_shared<VertexBuffer_VK>();)
 
+#ifdef _WIN32
 	return make_shared<VertexBuffer_DX12>();
+#else
+	return nullptr;
+#endif
 }
 
 IndexBuffer::uptr IndexBuffer::MakeUnique()
@@ -528,7 +710,11 @@ IndexBuffer::uptr IndexBuffer::MakeUnique()
 	Device::LockApi();
 	XUSG_IF_VK(return make_unique<IndexBuffer_VK>();)
 
+#ifdef _WIN32
 	return make_unique<IndexBuffer_DX12>();
+#else
+	return nullptr;
+#endif
 }
 
 IndexBuffer::sptr IndexBuffer::MakeShared()
@@ -536,7 +722,11 @@ IndexBuffer::sptr IndexBuffer::MakeShared()
 	Device::LockApi();
 	XUSG_IF_VK(return make_shared<IndexBuffer_VK>();)
 
+#ifdef _WIN32
 	return make_shared<IndexBuffer_DX12>();
+#else
+	return nullptr;
+#endif
 }
 
 Util::DescriptorTable::uptr Util::DescriptorTable::MakeUnique()
@@ -544,7 +734,11 @@ Util::DescriptorTable::uptr Util::DescriptorTable::MakeUnique()
 	Device::LockApi();
 	XUSG_IF_VK(return make_unique<DescriptorTable_VK>();)
 
+#ifdef _WIN32
 	return make_unique<DescriptorTable_DX12>();
+#else
+	return nullptr;
+#endif
 }
 
 Util::DescriptorTable::sptr Util::DescriptorTable::MakeShared()
@@ -552,7 +746,11 @@ Util::DescriptorTable::sptr Util::DescriptorTable::MakeShared()
 	Device::LockApi();
 	XUSG_IF_VK(return make_shared<DescriptorTable_VK>();)
 
+#ifdef _WIN32
 	return make_shared<DescriptorTable_DX12>();
+#else
+	return nullptr;
+#endif
 }
 
 DescriptorTableLib::uptr DescriptorTableLib::MakeUnique()
@@ -560,7 +758,11 @@ DescriptorTableLib::uptr DescriptorTableLib::MakeUnique()
 	Device::LockApi();
 	XUSG_IF_VK(return make_unique<DescriptorTableLib_VK>();)
 
+#ifdef _WIN32
 	return make_unique<DescriptorTableLib_DX12>();
+#else
+	return nullptr;
+#endif
 }
 
 DescriptorTableLib::sptr DescriptorTableLib::MakeShared()
@@ -568,7 +770,11 @@ DescriptorTableLib::sptr DescriptorTableLib::MakeShared()
 	Device::LockApi();
 	XUSG_IF_VK(return make_shared<DescriptorTableLib_VK>();)
 
+#ifdef _WIN32
 	return make_shared<DescriptorTableLib_DX12>();
+#else
+	return nullptr;
+#endif
 }
 
 DescriptorTableLib::uptr DescriptorTableLib::MakeUnique(Device* pDevice, const wchar_t* name)
@@ -576,7 +782,11 @@ DescriptorTableLib::uptr DescriptorTableLib::MakeUnique(Device* pDevice, const w
 	Device::LockApi();
 	XUSG_IF_VK(return make_unique<DescriptorTableLib_VK>(pDevice, name);)
 
+#ifdef _WIN32
 	return make_unique<DescriptorTableLib_DX12>(pDevice, name);
+#else
+	return nullptr;
+#endif
 }
 
 DescriptorTableLib::sptr DescriptorTableLib::MakeShared(Device* pDevice, const wchar_t* name)
@@ -584,7 +794,11 @@ DescriptorTableLib::sptr DescriptorTableLib::MakeShared(Device* pDevice, const w
 	Device::LockApi();
 	XUSG_IF_VK(return make_shared<DescriptorTableLib_VK>(pDevice, name);)
 
+#ifdef _WIN32
 	return make_shared<DescriptorTableLib_DX12>(pDevice, name);
+#else
+	return nullptr;
+#endif
 }
 
 uint32_t Reflector::ReflectBinding(const char* name, uint32_t defaultVal, uint32_t expectedSpace) const
@@ -603,7 +817,11 @@ Reflector::uptr Reflector::MakeUnique()
 	Device::LockApi();
 	XUSG_IF_VK(return make_unique<Reflector_VK>();)
 
+#ifdef _WIN32
 	return make_unique<Reflector_DX12>();
+#else
+	return nullptr;
+#endif
 }
 
 Reflector::sptr Reflector::MakeShared()
@@ -611,7 +829,11 @@ Reflector::sptr Reflector::MakeShared()
 	Device::LockApi();
 	XUSG_IF_VK(return make_shared<Reflector_VK>();)
 
+#ifdef _WIN32
 	return make_shared<Reflector_DX12>();
+#else
+	return nullptr;
+#endif
 }
 
 bool ShaderLib::CreateShader(Shader::Stage stage, uint32_t index,
@@ -627,7 +849,11 @@ ShaderLib::uptr ShaderLib::MakeUnique()
 	Device::LockApi();
 	XUSG_IF_VK(return make_unique<ShaderLib_VK>();)
 
+#ifdef _WIN32
 	return make_unique<ShaderLib_DX12>();
+#else
+	return nullptr;
+#endif
 }
 
 ShaderLib::sptr ShaderLib::MakeShared()
@@ -635,7 +861,11 @@ ShaderLib::sptr ShaderLib::MakeShared()
 	Device::LockApi();
 	XUSG_IF_VK(return make_shared<ShaderLib_VK>();)
 
+#ifdef _WIN32
 	return make_shared<ShaderLib_DX12>();
+#else
+	return nullptr;
+#endif
 }
 
 Util::PipelineLayout::uptr Util::PipelineLayout::MakeUnique()
@@ -643,7 +873,11 @@ Util::PipelineLayout::uptr Util::PipelineLayout::MakeUnique()
 	Device::LockApi();
 	XUSG_IF_VK(return make_unique<PipelineLayout_VK>();)
 
+#ifdef _WIN32
 	return make_unique<PipelineLayout_DX12>();
+#else
+	return nullptr;
+#endif
 }
 
 Util::PipelineLayout::sptr Util::PipelineLayout::MakeShared()
@@ -651,7 +885,11 @@ Util::PipelineLayout::sptr Util::PipelineLayout::MakeShared()
 	Device::LockApi();
 	XUSG_IF_VK(return make_shared<PipelineLayout_VK>();)
 
+#ifdef _WIN32
 	return make_shared<PipelineLayout_DX12>();
+#else
+	return nullptr;
+#endif
 }
 
 Util::PipelineLayout::uptr Util::PipelineLayout::CloneUnique(PipelineLayout* pSrc)
@@ -668,12 +906,16 @@ Util::PipelineLayout::uptr Util::PipelineLayout::CloneUnique(PipelineLayout* pSr
 	}
 #endif
 
+#ifdef _WIN32
 	auto dst = make_unique<PipelineLayout_DX12>();
 	const auto p = AsDX12(pSrc);
 	assert(p);
 	*dst = *p;
 
 	return dst;
+#else
+	return nullptr;
+#endif
 }
 
 Util::PipelineLayout::sptr Util::PipelineLayout::CloneShared(PipelineLayout* pSrc)
@@ -690,12 +932,16 @@ Util::PipelineLayout::sptr Util::PipelineLayout::CloneShared(PipelineLayout* pSr
 	}
 #endif
 
+#ifdef _WIN32
 	auto dst = make_shared<PipelineLayout_DX12>();
 	const auto p = AsDX12(pSrc);
 	assert(p);
 	*dst = *p;
 
 	return dst;
+#else
+	return nullptr;
+#endif
 }
 
 PipelineLayoutLib::uptr PipelineLayoutLib::MakeUnique()
@@ -703,7 +949,11 @@ PipelineLayoutLib::uptr PipelineLayoutLib::MakeUnique()
 	Device::LockApi();
 	XUSG_IF_VK(return make_unique<PipelineLayoutLib_VK>();)
 
+#ifdef _WIN32
 	return make_unique<PipelineLayoutLib_DX12>();
+#else
+	return nullptr;
+#endif
 }
 
 PipelineLayoutLib::sptr PipelineLayoutLib::MakeShared()
@@ -711,7 +961,11 @@ PipelineLayoutLib::sptr PipelineLayoutLib::MakeShared()
 	Device::LockApi();
 	XUSG_IF_VK(return make_shared<PipelineLayoutLib_VK>();)
 
+#ifdef _WIN32
 	return make_shared<PipelineLayoutLib_DX12>();
+#else
+	return nullptr;
+#endif
 }
 
 PipelineLayoutLib::uptr PipelineLayoutLib::MakeUnique(Device* pDevice)
@@ -719,7 +973,11 @@ PipelineLayoutLib::uptr PipelineLayoutLib::MakeUnique(Device* pDevice)
 	Device::LockApi();
 	XUSG_IF_VK(return make_unique<PipelineLayoutLib_VK>(pDevice);)
 
+#ifdef _WIN32
 	return make_unique<PipelineLayoutLib_DX12>(pDevice);
+#else
+	return nullptr;
+#endif
 }
 
 PipelineLayoutLib::sptr PipelineLayoutLib::MakeShared(Device* pDevice)
@@ -727,7 +985,11 @@ PipelineLayoutLib::sptr PipelineLayoutLib::MakeShared(Device* pDevice)
 	Device::LockApi();
 	XUSG_IF_VK(return make_shared<PipelineLayoutLib_VK>(pDevice);)
 
+#ifdef _WIN32
 	return make_shared<PipelineLayoutLib_DX12>(pDevice);
+#else
+	return nullptr;
+#endif
 }
 
 Graphics::State::uptr Graphics::State::MakeUnique()
@@ -735,7 +997,11 @@ Graphics::State::uptr Graphics::State::MakeUnique()
 	Device::LockApi();
 	XUSG_IF_VK(return make_unique<State_VK>();)
 
+#ifdef _WIN32
 	return make_unique<State_DX12>();
+#else
+	return nullptr;
+#endif
 }
 
 Graphics::State::sptr Graphics::State::MakeShared()
@@ -743,7 +1009,11 @@ Graphics::State::sptr Graphics::State::MakeShared()
 	Device::LockApi();
 	XUSG_IF_VK(return make_shared<State_VK>();)
 
+#ifdef _WIN32
 	return make_shared<State_DX12>();
+#else
+	return nullptr;
+#endif
 }
 
 Graphics::PipelineLib::uptr Graphics::PipelineLib::MakeUnique()
@@ -751,7 +1021,11 @@ Graphics::PipelineLib::uptr Graphics::PipelineLib::MakeUnique()
 	Device::LockApi();
 	XUSG_IF_VK(return make_unique<PipelineLib_VK>();)
 
+#ifdef _WIN32
 	return make_unique<PipelineLib_DX12>();
+#else
+	return nullptr;
+#endif
 }
 
 Graphics::PipelineLib::sptr Graphics::PipelineLib::MakeShared()
@@ -759,7 +1033,11 @@ Graphics::PipelineLib::sptr Graphics::PipelineLib::MakeShared()
 	Device::LockApi();
 	XUSG_IF_VK(return make_shared<PipelineLib_VK>();)
 
+#ifdef _WIN32
 	return make_shared<PipelineLib_DX12>();
+#else
+	return nullptr;
+#endif
 }
 
 Graphics::PipelineLib::uptr Graphics::PipelineLib::MakeUnique(Device* pDevice)
@@ -767,7 +1045,11 @@ Graphics::PipelineLib::uptr Graphics::PipelineLib::MakeUnique(Device* pDevice)
 	Device::LockApi();
 	XUSG_IF_VK(return make_unique<PipelineLib_VK>(pDevice);)
 
+#ifdef _WIN32
 	return make_unique<PipelineLib_DX12>(pDevice);
+#else
+	return nullptr;
+#endif
 }
 
 Graphics::PipelineLib::sptr Graphics::PipelineLib::MakeShared(Device* pDevice)
@@ -775,7 +1057,11 @@ Graphics::PipelineLib::sptr Graphics::PipelineLib::MakeShared(Device* pDevice)
 	Device::LockApi();
 	XUSG_IF_VK(return make_shared<PipelineLib_VK>(pDevice);)
 
+#ifdef _WIN32
 	return make_shared<PipelineLib_DX12>(pDevice);
+#else
+	return nullptr;
+#endif
 }
 
 Compute::State::uptr Compute::State::MakeUnique()
@@ -783,7 +1069,11 @@ Compute::State::uptr Compute::State::MakeUnique()
 	Device::LockApi();
 	XUSG_IF_VK(return make_unique<State_VK>();)
 
+#ifdef _WIN32
 	return make_unique<State_DX12>();
+#else
+	return nullptr;
+#endif
 }
 
 Compute::State::sptr Compute::State::MakeShared()
@@ -791,7 +1081,11 @@ Compute::State::sptr Compute::State::MakeShared()
 	Device::LockApi();
 	XUSG_IF_VK(return make_shared<State_VK>();)
 
+#ifdef _WIN32
 	return make_shared<State_DX12>();
+#else
+	return nullptr;
+#endif
 }
 
 Compute::PipelineLib::uptr Compute::PipelineLib::MakeUnique()
@@ -799,7 +1093,11 @@ Compute::PipelineLib::uptr Compute::PipelineLib::MakeUnique()
 	Device::LockApi();
 	XUSG_IF_VK(return make_unique<PipelineLib_VK>();)
 
+#ifdef _WIN32
 	return make_unique<PipelineLib_DX12>();
+#else
+	return nullptr;
+#endif
 }
 
 Compute::PipelineLib::sptr Compute::PipelineLib::MakeShared()
@@ -807,7 +1105,11 @@ Compute::PipelineLib::sptr Compute::PipelineLib::MakeShared()
 	Device::LockApi();
 	XUSG_IF_VK(return make_shared<PipelineLib_VK>();)
 
+#ifdef _WIN32
 	return make_shared<PipelineLib_DX12>();
+#else
+	return nullptr;
+#endif
 }
 
 Compute::PipelineLib::uptr Compute::PipelineLib::MakeUnique(Device* pDevice)
@@ -815,7 +1117,11 @@ Compute::PipelineLib::uptr Compute::PipelineLib::MakeUnique(Device* pDevice)
 	Device::LockApi();
 	XUSG_IF_VK(return make_unique<PipelineLib_VK>(pDevice);)
 
+#ifdef _WIN32
 	return make_unique<PipelineLib_DX12>(pDevice);
+#else
+	return nullptr;
+#endif
 }
 
 Compute::PipelineLib::sptr Compute::PipelineLib::MakeShared(Device* pDevice)
@@ -823,7 +1129,11 @@ Compute::PipelineLib::sptr Compute::PipelineLib::MakeShared(Device* pDevice)
 	Device::LockApi();
 	XUSG_IF_VK(return make_shared<PipelineLib_VK>(pDevice);)
 
+#ifdef _WIN32
 	return make_shared<PipelineLib_DX12>(pDevice);
+#else
+	return nullptr;
+#endif
 }
 
 void XUSG::GetPipelineCacheData(Pipeline pipeline, const void** ppData, size_t* pSize)
@@ -837,14 +1147,22 @@ void XUSG::GetBlobData(const Blob& blob, const void** ppData, size_t* pSize)
 {
 	XUSG_IF_VK(return GetVKBlobData(blob, ppData, pSize);)
 
+#ifdef _WIN32
 	return GetDX12BlobData(blob, ppData, pSize);
+#else
+	return;
+#endif
 }
 
 Blob XUSG::GetPipelineCache(Pipeline pipeline)
 {
 	XUSG_IF_VK(return GetVKPipelineCache(pipeline);)
 
+#ifdef _WIN32
 	return GetDX12PipelineCache(pipeline);
+#else
+	return {};
+#endif
 }
 
 size_t XUSG::Align(size_t size, size_t alignment)

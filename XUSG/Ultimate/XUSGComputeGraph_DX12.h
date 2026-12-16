@@ -6,6 +6,7 @@
 
 #include "XUSGUltimate.h"
 
+#ifdef _WIN32
 namespace XUSG
 {
 	namespace ComputeGraph
@@ -85,3 +86,4 @@ namespace XUSG
 			void* pOutputData, size_t* pOutputDataByteSize);
 	}
 }
+#endif

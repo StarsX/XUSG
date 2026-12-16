@@ -6,6 +6,7 @@
 
 #include "XUSGRayTracing.h"
 
+#ifdef _WIN32
 namespace XUSG
 {
 	namespace RayTracing
@@ -145,3 +146,4 @@ namespace XUSG
 		AccelerationStructure_DX12* AsDX12(AccelerationStructure* p);
 	}
 }
+#endif

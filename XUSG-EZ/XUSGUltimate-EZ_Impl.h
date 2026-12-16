@@ -6,7 +6,9 @@
 
 #include "XUSGUltimate-EZ.h"
 #include "XUSG-EZ_Impl.h"
+#ifdef _WIN32
 #include "Ultimate/XUSGUltimate_DX12.h"
+#endif
 #ifndef XUSG_NO_VULKAN
 #include "Ultimate/XUSGUltimate_VK.h"
 #endif
@@ -284,11 +286,14 @@ namespace XUSG
 				uint32_t m_meshShaderConstantParamIndices[NUM_STAGE];
 			};
 
+#ifdef _WIN32
 			extern template class CommandList_Impl<XUSG::CommandList_DX12, Ultimate::CommandList_DX12>;
+#endif
 #ifndef XUSG_NO_VULKAN
 			extern template class CommandList_Impl<XUSG::CommandList_VK, Ultimate::CommandList_VK>;
 #endif
 
+#ifdef _WIN32
 			class CommandList_DX12 :
 				public virtual CommandList_Impl<XUSG::CommandList_DX12, Ultimate::CommandList_DX12>,
 				public virtual XUSG::EZ::CommandList_DX12
@@ -302,6 +307,7 @@ namespace XUSG
 				bool hasWorkGraph() const;
 				bool hasComputeGraph() const;
 			};
+#endif
 
 #ifndef XUSG_NO_VULKAN
 			class CommandList_VK :

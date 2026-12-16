@@ -7,7 +7,9 @@
 #include "XUSGRayTracing-EZ.h"
 #include "XUSG-EZ_Impl.h"
 #include "XUSGUltimate-EZ_Impl.h"
+#ifdef _WIN32
 #include "RayTracing/XUSGRayTracingCommand_DX12.h"
+#endif
 #ifndef XUSG_NO_VULKAN
 #include "RayTracing/XUSGRayTracingCommand_VK.h"
 #endif
@@ -217,11 +219,14 @@ namespace XUSG
 				std::unordered_set<std::string> m_argumentBufferVAs;
 			};
 
+#ifdef _WIN32
 			extern template class CommandList_Impl<XUSG::CommandList_DX12, Ultimate::CommandList_DX12, RayTracing::CommandList_DX12>;
+#endif
 #ifndef XUSG_NO_VULKAN
 			extern template class CommandList_Impl<XUSG::CommandList_VK, Ultimate::CommandList_VK, RayTracing::CommandList_VK>;
 #endif
 
+#ifdef _WIN32
 			class CommandList_DX12 :
 				public virtual CommandList_Impl<XUSG::CommandList_DX12, Ultimate::CommandList_DX12, RayTracing::CommandList_DX12>,
 				public virtual Ultimate::EZ::CommandList_DX12
@@ -234,6 +239,7 @@ namespace XUSG
 				bool bindRayTracing(RayTracing::CommandList* pCommandList);
 				bool supportsMeshShader() const;
 			};
+#endif
 
 #ifndef XUSG_NO_VULKAN
 			class CommandList_VK :
