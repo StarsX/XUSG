@@ -555,7 +555,7 @@ void XUSG::Ultimate::EZ::CommandList_Impl<CoreList, UltimateList>::OMSetRenderTa
 	m_graphicsState->OMSetNumRenderTargets(numRenderTargets);
 	m_meshShaderState->OMSetNumRenderTargets(numRenderTargets);
 
-	Descriptor pRTVs[D3D12_SIMULTANEOUS_RENDER_TARGET_COUNT];
+	Descriptor pRTVs[8];
 	for (auto i = 0u; i < numRenderTargets; ++i)
 	{
 		pRTVs[i] = pRenderTargetViews[i].View;
@@ -564,7 +564,7 @@ void XUSG::Ultimate::EZ::CommandList_Impl<CoreList, UltimateList>::OMSetRenderTa
 		m_meshShaderState->OMSetRTVFormat(i, format);
 	}
 
-	for (auto i = numRenderTargets; i < D3D12_SIMULTANEOUS_RENDER_TARGET_COUNT; ++i)
+	for (auto i = numRenderTargets; i < 8; ++i)
 	{
 		m_graphicsState->OMSetRTVFormat(i, Format::UNKNOWN);
 		m_meshShaderState->OMSetRTVFormat(i, Format::UNKNOWN);

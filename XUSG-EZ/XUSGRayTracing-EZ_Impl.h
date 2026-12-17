@@ -4,6 +4,8 @@
 
 #pragma once
 
+#include <unordered_set>
+
 #include "XUSGRayTracing-EZ.h"
 #include "XUSG-EZ_Impl.h"
 #include "XUSGUltimate-EZ_Impl.h"
@@ -139,12 +141,25 @@ namespace XUSG
 				//using ShaderTablePtr = ShaderTable*;
 				using CShaderTablePtr = const ShaderTable*;
 
+				struct AddressRange
+				{
+					uint64_t StartAddress;
+					uint64_t SizeInBytes;
+				};
+
+				struct AddressRangeAndStride
+				{
+					uint64_t StartAddress;
+					uint64_t SizeInBytes;
+					uint64_t StrideInBytes;
+				};
+
 				struct DX12DispatchRaysDescHeader
 				{
-					D3D12_GPU_VIRTUAL_ADDRESS_RANGE RayGenerationShaderRecord;
-					D3D12_GPU_VIRTUAL_ADDRESS_RANGE_AND_STRIDE MissShaderTable;
-					D3D12_GPU_VIRTUAL_ADDRESS_RANGE_AND_STRIDE HitGroupTable;
-					D3D12_GPU_VIRTUAL_ADDRESS_RANGE_AND_STRIDE CallableShaderTable;
+					AddressRange RayGenerationShaderRecord;
+					AddressRangeAndStride MissShaderTable;
+					AddressRangeAndStride HitGroupTable;
+					AddressRangeAndStride CallableShaderTable;
 				};
 
 				struct ArgumentBufferVA

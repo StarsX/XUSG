@@ -12,8 +12,10 @@
 #include "XUSG-EZ_Impl.h"
 #include "Advanced/XUSGAdvanced.h"
 
+#ifdef _WIN32
 #include "CSBlit2D.h"
 #include "CSBlit3D.h"
+#endif
 #ifndef XUSG_NO_VULKAN
 #include "CSBlit2DSpv.h"
 #include "CSBlit3DSpv.h"
@@ -731,7 +733,7 @@ void EZ::CommandList_Impl<Base>::OMSetRenderTargets(uint32_t numRenderTargets,
 
 	m_graphicsState->OMSetNumRenderTargets(numRenderTargets);
 
-	Descriptor pRTVs[D3D12_SIMULTANEOUS_RENDER_TARGET_COUNT];
+	Descriptor pRTVs[8];
 	for (auto i = 0u; i < numRenderTargets; ++i)
 	{
 		pRTVs[i] = pRenderTargetViews[i].View;
@@ -739,7 +741,7 @@ void EZ::CommandList_Impl<Base>::OMSetRenderTargets(uint32_t numRenderTargets,
 		m_graphicsState->OMSetRTVFormat(i, pTexture ? pTexture->GetFormat() : Format::UNKNOWN);
 	}
 
-	for (auto i = numRenderTargets; i < D3D12_SIMULTANEOUS_RENDER_TARGET_COUNT; ++i)
+	for (auto i = numRenderTargets; i < 8; ++i)
 		m_graphicsState->OMSetRTVFormat(i, Format::UNKNOWN);
 
 	m_isGraphicsDirty = true;
@@ -1239,7 +1241,7 @@ bool EZ::CommandList_Impl<Base>::createShaders()
 	auto csIndex = 0u;
 
 #ifndef XUSG_NO_VULKAN
-	XUSG_N_RETURN(m_shaderLib->CreateShader(Shader::Stage::CS, csIndex, CSBlit2D, sizeof(CSBlit2D),
+	XUSG_N_RETURN(m_shaderLib->CreateShader(Shader::Stage::CS, csIndex, XUSG_DXBC(CSBlit2D),
 		CSBlit2DSpv, sizeof(CSBlit2DSpv)), false);
 #else
 	XUSG_N_RETURN(m_shaderLib->CreateShader(Shader::Stage::CS, csIndex, CSBlit2D, sizeof(CSBlit2D)), false);
@@ -1247,7 +1249,7 @@ bool EZ::CommandList_Impl<Base>::createShaders()
 	m_shaders[CS_BLIT_2D] = m_shaderLib->GetShader(Shader::Stage::CS, csIndex++);
 
 #ifndef XUSG_NO_VULKAN
-	XUSG_N_RETURN(m_shaderLib->CreateShader(Shader::Stage::CS, csIndex, CSBlit3D, sizeof(CSBlit3D),
+	XUSG_N_RETURN(m_shaderLib->CreateShader(Shader::Stage::CS, csIndex, XUSG_DXBC(CSBlit3D),
 		CSBlit3DSpv, sizeof(CSBlit3DSpv)), false);
 #else
 	XUSG_N_RETURN(m_shaderLib->CreateShader(Shader::Stage::CS, csIndex, CSBlit3D, sizeof(CSBlit3D)), false);

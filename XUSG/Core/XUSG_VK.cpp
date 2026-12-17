@@ -4459,8 +4459,6 @@ bool CommandLayout_VK::Create(Device* pDevice, uint32_t byteStride, uint32_t num
 			if (!traceRaysIndirect2) return false;
 			assert(!m_traceRays && !graphics && !m_isDispatch);
 			if (m_traceRays || graphics || m_isDispatch) return false;
-			static_assert(sizeof(VkTraceRaysIndirectCommand2KHR) == sizeof(D3D12_DISPATCH_RAYS_DESC));
-			static_assert(offsetof(VkTraceRaysIndirectCommand2KHR, depth) == offsetof(D3D12_DISPATCH_RAYS_DESC, Depth));
 			token.type = VK_INDIRECT_COMMANDS_TOKEN_TYPE_TRACE_RAYS2_EXT;
 			offset += sizeof(VkTraceRaysIndirectCommand2KHR);
 			m_traceRays = true;

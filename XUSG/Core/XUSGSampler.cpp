@@ -3,6 +3,7 @@
 //--------------------------------------------------------------------------------------
 
 #include "XUSG.h"
+#include <cfloat>
 
 using namespace std;
 using namespace XUSG;
@@ -16,7 +17,7 @@ Sampler DescriptorTableLib::SamplerPointWrap()
 	sampler.AddressW = TextureAddressMode::WRAP;
 	sampler.Comparison = ComparisonFunc::NEVER;
 	sampler.MinLOD = 0.0f;
-	sampler.MaxLOD = D3D12_FLOAT32_MAX;
+	sampler.MaxLOD = FLT_MAX;
 
 	return sampler;
 }
@@ -30,7 +31,7 @@ Sampler DescriptorTableLib::SamplerPointMirror()
 	sampler.AddressW = TextureAddressMode::MIRROR;
 	sampler.Comparison = ComparisonFunc::NEVER;
 	sampler.MinLOD = 0.0f;
-	sampler.MaxLOD = D3D12_FLOAT32_MAX;
+	sampler.MaxLOD = FLT_MAX;
 
 	return sampler;
 }
@@ -44,7 +45,7 @@ Sampler DescriptorTableLib::SamplerPointClamp()
 	sampler.AddressW = TextureAddressMode::CLAMP;
 	sampler.Comparison = ComparisonFunc::NEVER;
 	sampler.MinLOD = 0.0f;
-	sampler.MaxLOD = D3D12_FLOAT32_MAX;
+	sampler.MaxLOD = FLT_MAX;
 
 	return sampler;
 }
@@ -58,7 +59,7 @@ Sampler DescriptorTableLib::SamplerPointBorder()
 	sampler.AddressW = TextureAddressMode::BORDER;
 	sampler.Comparison = ComparisonFunc::NEVER;
 	sampler.MinLOD = 0.0f;
-	sampler.MaxLOD = D3D12_FLOAT32_MAX;
+	sampler.MaxLOD = FLT_MAX;
 
 	return sampler;
 }
@@ -76,7 +77,7 @@ Sampler DescriptorTableLib::SamplerPointLessEqual()
 	sampler.BorderColor[3] = 1.0f;
 	sampler.Comparison = ComparisonFunc::LESS_EQUAL;
 	sampler.MinLOD = 0.0f;
-	sampler.MaxLOD = D3D12_FLOAT32_MAX;
+	sampler.MaxLOD = FLT_MAX;
 
 	return sampler;
 }
@@ -90,7 +91,7 @@ Sampler DescriptorTableLib::SamplerLinearWrap()
 	sampler.AddressW = TextureAddressMode::WRAP;
 	sampler.Comparison = ComparisonFunc::NEVER;
 	sampler.MinLOD = 0.0f;
-	sampler.MaxLOD = D3D12_FLOAT32_MAX;
+	sampler.MaxLOD = FLT_MAX;
 
 	return sampler;
 }
@@ -104,7 +105,7 @@ Sampler DescriptorTableLib::SamplerLinearMirror()
 	sampler.AddressW = TextureAddressMode::MIRROR;
 	sampler.Comparison = ComparisonFunc::NEVER;
 	sampler.MinLOD = 0.0f;
-	sampler.MaxLOD = D3D12_FLOAT32_MAX;
+	sampler.MaxLOD = FLT_MAX;
 
 	return sampler;
 }
@@ -118,7 +119,7 @@ Sampler DescriptorTableLib::SamplerLinearClamp()
 	sampler.AddressW = TextureAddressMode::CLAMP;
 	sampler.Comparison = ComparisonFunc::NEVER;
 	sampler.MinLOD = 0.0f;
-	sampler.MaxLOD = D3D12_FLOAT32_MAX;
+	sampler.MaxLOD = FLT_MAX;
 
 	return sampler;
 }
@@ -132,7 +133,7 @@ Sampler DescriptorTableLib::SamplerLinearBorder()
 	sampler.AddressW = TextureAddressMode::BORDER;
 	sampler.Comparison = ComparisonFunc::NEVER;
 	sampler.MinLOD = 0.0f;
-	sampler.MaxLOD = D3D12_FLOAT32_MAX;
+	sampler.MaxLOD = FLT_MAX;
 
 	return sampler;
 }
@@ -150,7 +151,7 @@ Sampler DescriptorTableLib::SamplerLinearLessEqual()
 	sampler.BorderColor[3] = 1.0f;
 	sampler.Comparison = ComparisonFunc::LESS_EQUAL;
 	sampler.MinLOD = 0.0f;
-	sampler.MaxLOD = D3D12_FLOAT32_MAX;
+	sampler.MaxLOD = FLT_MAX;
 
 	return sampler;
 }
@@ -165,7 +166,7 @@ Sampler DescriptorTableLib::SamplerAnisotropicWrap()
 	sampler.MaxAnisotropy = 16;
 	sampler.Comparison = ComparisonFunc::NEVER;
 	sampler.MinLOD = 0.0f;
-	sampler.MaxLOD = D3D12_FLOAT32_MAX;
+	sampler.MaxLOD = FLT_MAX;
 
 	return sampler;
 }
@@ -180,7 +181,7 @@ Sampler DescriptorTableLib::SamplerAnisotropicMirror()
 	sampler.MaxAnisotropy = 16;
 	sampler.Comparison = ComparisonFunc::NEVER;
 	sampler.MinLOD = 0.0f;
-	sampler.MaxLOD = D3D12_FLOAT32_MAX;
+	sampler.MaxLOD = FLT_MAX;
 
 	return sampler;
 }
@@ -195,7 +196,7 @@ Sampler DescriptorTableLib::SamplerAnisotropicClamp()
 	sampler.MaxAnisotropy = 16;
 	sampler.Comparison = ComparisonFunc::NEVER;
 	sampler.MinLOD = 0.0f;
-	sampler.MaxLOD = D3D12_FLOAT32_MAX;
+	sampler.MaxLOD = FLT_MAX;
 
 	return sampler;
 }
@@ -210,7 +211,7 @@ Sampler DescriptorTableLib::SamplerAnisotropicBorder()
 	sampler.MaxAnisotropy = 16;
 	sampler.Comparison = ComparisonFunc::NEVER;
 	sampler.MinLOD = 0.0f;
-	sampler.MaxLOD = D3D12_FLOAT32_MAX;
+	sampler.MaxLOD = FLT_MAX;
 
 	return sampler;
 }
@@ -229,7 +230,7 @@ Sampler DescriptorTableLib::SamplerAnisotropicLessEqual()
 	sampler.MaxAnisotropy = 16;
 	sampler.Comparison = ComparisonFunc::LESS_EQUAL;
 	sampler.MinLOD = 0.0f;
-	sampler.MaxLOD = D3D12_FLOAT32_MAX;
+	sampler.MaxLOD = FLT_MAX;
 
 	return sampler;
 }
@@ -243,7 +244,7 @@ Sampler DescriptorTableLib::SamplerMinLinearWrap()
 	sampler.AddressW = TextureAddressMode::WRAP;
 	sampler.Comparison = ComparisonFunc::NEVER;
 	sampler.MinLOD = 0.0f;
-	sampler.MaxLOD = D3D12_FLOAT32_MAX;
+	sampler.MaxLOD = FLT_MAX;
 
 	return sampler;
 }
@@ -257,7 +258,7 @@ Sampler DescriptorTableLib::SamplerMinLinearMirror()
 	sampler.AddressW = TextureAddressMode::MIRROR;
 	sampler.Comparison = ComparisonFunc::NEVER;
 	sampler.MinLOD = 0.0f;
-	sampler.MaxLOD = D3D12_FLOAT32_MAX;
+	sampler.MaxLOD = FLT_MAX;
 
 	return sampler;
 }
@@ -271,7 +272,7 @@ Sampler DescriptorTableLib::SamplerMinLinearClamp()
 	sampler.AddressW = TextureAddressMode::CLAMP;
 	sampler.Comparison = ComparisonFunc::NEVER;
 	sampler.MinLOD = 0.0f;
-	sampler.MaxLOD = D3D12_FLOAT32_MAX;
+	sampler.MaxLOD = FLT_MAX;
 
 	return sampler;
 }
@@ -285,7 +286,7 @@ Sampler DescriptorTableLib::SamplerMinLinearBorder()
 	sampler.AddressW = TextureAddressMode::BORDER;
 	sampler.Comparison = ComparisonFunc::NEVER;
 	sampler.MinLOD = 0.0f;
-	sampler.MaxLOD = D3D12_FLOAT32_MAX;
+	sampler.MaxLOD = FLT_MAX;
 
 	return sampler;
 }
@@ -299,7 +300,7 @@ Sampler DescriptorTableLib::SamplerMaxLinearWrap()
 	sampler.AddressW = TextureAddressMode::WRAP;
 	sampler.Comparison = ComparisonFunc::NEVER;
 	sampler.MinLOD = 0.0f;
-	sampler.MaxLOD = D3D12_FLOAT32_MAX;
+	sampler.MaxLOD = FLT_MAX;
 
 	return sampler;
 }
@@ -313,7 +314,7 @@ Sampler DescriptorTableLib::SamplerMaxLinearMirror()
 	sampler.AddressW = TextureAddressMode::MIRROR;
 	sampler.Comparison = ComparisonFunc::NEVER;
 	sampler.MinLOD = 0.0f;
-	sampler.MaxLOD = D3D12_FLOAT32_MAX;
+	sampler.MaxLOD = FLT_MAX;
 
 	return sampler;
 }
@@ -327,7 +328,7 @@ Sampler DescriptorTableLib::SamplerMaxLinearClamp()
 	sampler.AddressW = TextureAddressMode::CLAMP;
 	sampler.Comparison = ComparisonFunc::NEVER;
 	sampler.MinLOD = 0.0f;
-	sampler.MaxLOD = D3D12_FLOAT32_MAX;
+	sampler.MaxLOD = FLT_MAX;
 
 	return sampler;
 }
@@ -341,7 +342,7 @@ Sampler DescriptorTableLib::SamplerMaxLinearBorder()
 	sampler.AddressW = TextureAddressMode::BORDER;
 	sampler.Comparison = ComparisonFunc::NEVER;
 	sampler.MinLOD = 0.0f;
-	sampler.MaxLOD = D3D12_FLOAT32_MAX;
+	sampler.MaxLOD = FLT_MAX;
 
 	return sampler;
 }
@@ -356,7 +357,7 @@ Sampler DescriptorTableLib::SamplerMinAnisotropicWrap()
 	sampler.MaxAnisotropy = 16;
 	sampler.Comparison = ComparisonFunc::NEVER;
 	sampler.MinLOD = 0.0f;
-	sampler.MaxLOD = D3D12_FLOAT32_MAX;
+	sampler.MaxLOD = FLT_MAX;
 
 	return sampler;
 }
@@ -371,7 +372,7 @@ Sampler DescriptorTableLib::SamplerMinAnisotropicMirror()
 	sampler.MaxAnisotropy = 16;
 	sampler.Comparison = ComparisonFunc::NEVER;
 	sampler.MinLOD = 0.0f;
-	sampler.MaxLOD = D3D12_FLOAT32_MAX;
+	sampler.MaxLOD = FLT_MAX;
 
 	return sampler;
 }
@@ -386,7 +387,7 @@ Sampler DescriptorTableLib::SamplerMinAnisotropicClamp()
 	sampler.MaxAnisotropy = 16;
 	sampler.Comparison = ComparisonFunc::NEVER;
 	sampler.MinLOD = 0.0f;
-	sampler.MaxLOD = D3D12_FLOAT32_MAX;
+	sampler.MaxLOD = FLT_MAX;
 
 	return sampler;
 }
@@ -401,7 +402,7 @@ Sampler DescriptorTableLib::SamplerMinAnisotropicBorder()
 	sampler.MaxAnisotropy = 16;
 	sampler.Comparison = ComparisonFunc::NEVER;
 	sampler.MinLOD = 0.0f;
-	sampler.MaxLOD = D3D12_FLOAT32_MAX;
+	sampler.MaxLOD = FLT_MAX;
 
 	return sampler;
 }
@@ -416,7 +417,7 @@ Sampler DescriptorTableLib::SamplerMaxAnisotropicWrap()
 	sampler.MaxAnisotropy = 16;
 	sampler.Comparison = ComparisonFunc::NEVER;
 	sampler.MinLOD = 0.0f;
-	sampler.MaxLOD = D3D12_FLOAT32_MAX;
+	sampler.MaxLOD = FLT_MAX;
 
 	return sampler;
 }
@@ -431,7 +432,7 @@ Sampler DescriptorTableLib::SamplerMaxAnisotropicMirror()
 	sampler.MaxAnisotropy = 16;
 	sampler.Comparison = ComparisonFunc::NEVER;
 	sampler.MinLOD = 0.0f;
-	sampler.MaxLOD = D3D12_FLOAT32_MAX;
+	sampler.MaxLOD = FLT_MAX;
 
 	return sampler;
 }
@@ -446,7 +447,7 @@ Sampler DescriptorTableLib::SamplerMaxAnisotropicClamp()
 	sampler.MaxAnisotropy = 16;
 	sampler.Comparison = ComparisonFunc::NEVER;
 	sampler.MinLOD = 0.0f;
-	sampler.MaxLOD = D3D12_FLOAT32_MAX;
+	sampler.MaxLOD = FLT_MAX;
 
 	return sampler;
 }
@@ -461,7 +462,7 @@ Sampler DescriptorTableLib::SamplerMaxAnisotropicBorder()
 	sampler.MaxAnisotropy = 16;
 	sampler.Comparison = ComparisonFunc::NEVER;
 	sampler.MinLOD = 0.0f;
-	sampler.MaxLOD = D3D12_FLOAT32_MAX;
+	sampler.MaxLOD = FLT_MAX;
 
 	return sampler;
 }
