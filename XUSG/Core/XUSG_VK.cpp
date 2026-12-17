@@ -6,6 +6,13 @@
 #include "XUSGResource_VK.h"
 #include "XUSGEnum_VK.h"
 
+#ifndef _WIN32
+#include <sys/eventfd.h>
+#include <unistd.h>
+#include <errno.h>
+#include <cstdint>
+#endif
+
 using namespace std;
 using namespace XUSG;
 
@@ -79,7 +86,14 @@ namespace
 	{
 		char* value = nullptr;
 		size_t length = 0;
+#ifdef _WIN32
 		if (_dupenv_s(&value, &length, name) || !value) return false;
+#else
+		(void)length;
+		const auto env = getenv(name);
+		value = env ? strdup(env) : nullptr;
+		if (!value) return false;
+#endif
 
 		auto found = false;
 		for (auto p = value; *p; )
@@ -99,7 +113,14 @@ namespace
 	{
 		char* value = nullptr;
 		size_t length = 0;
+#ifdef _WIN32
 		if (_dupenv_s(&value, &length, "XUSG_SINGLE_QUEUE") == 0 && value)
+#else
+		(void)length;
+		const auto env = getenv("XUSG_SINGLE_QUEUE");
+		value = env ? strdup(env) : nullptr;
+		if (value)
+#endif
 		{
 			const auto enabled = value[0] && value[0] != '0';
 			free(value);
@@ -1811,7 +1832,11 @@ bool Device_VK::createInstance()
 
 	vector<const char*> enabled;
 	enabled.push_back(VK_KHR_SURFACE_EXTENSION_NAME);
+#ifdef _WIN32
 	enabled.push_back(VK_KHR_WIN32_SURFACE_EXTENSION_NAME);
+#else
+	enabled.push_back(VK_KHR_XCB_SURFACE_EXTENSION_NAME);
+#endif
 	if (m_apiVersion < VK_API_VERSION_1_1)
 	{
 		if (!HasExtension(exts, VK_KHR_GET_PHYSICAL_DEVICE_PROPERTIES_2_EXTENSION_NAME))
@@ -4684,7 +4709,9 @@ SwapChain_VK::~SwapChain_VK()
 bool SwapChain_VK::Create(void* pFactory, void* hWnd, void* pDevice, uint8_t bufferCount,
 	uint32_t width, uint32_t height, Format format, SwapChainFlag flags, bool windowed)
 {
+#ifdef _WIN32
 	(void)pFactory;
+#endif
 	(void)windowed;
 	const auto queue = static_cast<VkQueue>(pDevice);
 	QueueNative native = {};
@@ -4696,11 +4723,19 @@ bool SwapChain_VK::Create(void* pFactory, void* hWnd, void* pDevice, uint8_t buf
 	m_family = native.Family;
 	assert(m_pDevice);
 
+#ifdef _WIN32
 	VkWin32SurfaceCreateInfoKHR surface = {};
 	surface.sType = VK_STRUCTURE_TYPE_WIN32_SURFACE_CREATE_INFO_KHR;
 	surface.hwnd = static_cast<HWND>(hWnd);
 	surface.hinstance = GetModuleHandle(nullptr);
 	XUSG_VK_CHECK(vkCreateWin32SurfaceKHR(m_pDevice->GetInstance(), &surface, nullptr, &m_surface), cerr, false);
+#else
+	VkXcbSurfaceCreateInfoKHR surface = {};
+	surface.sType = VK_STRUCTURE_TYPE_XCB_SURFACE_CREATE_INFO_KHR;
+	surface.connection = static_cast<xcb_connection_t*>(pFactory);
+	surface.window = static_cast<xcb_window_t>(reinterpret_cast<uintptr_t>(hWnd));
+	XUSG_VK_CHECK(vkCreateXcbSurfaceKHR(m_pDevice->GetInstance(), &surface, nullptr, &m_surface), cerr, false);
+#endif
 
 	VkBool32 supported = VK_FALSE;
 	vkGetPhysicalDeviceSurfaceSupportKHR(m_pDevice->GetPhysicalDevice(), m_family, m_surface, &supported);
@@ -5329,3 +5364,39 @@ void XUSG::DropUnsupportedStorageInputOutput16(const Device_VK* pDevice, const v
 	pOut = storage.data();
 	outSize = storage.size() * sizeof(uint32_t);
 }
+
+#ifndef _WIN32
+void* XUSG::CreateEvent()
+{
+	const auto fd = eventfd(0, EFD_CLOEXEC);
+	if (fd < 0) return nullptr;
+
+	return reinterpret_cast<void*>(static_cast<intptr_t>(fd));
+}
+
+void XUSG::WaitEvent(void* event)
+{
+	uint64_t value = 0;
+	const auto fd = static_cast<int>(reinterpret_cast<intptr_t>(event));
+	while (read(fd, &value, sizeof(value)) < 0)
+	{
+		if (errno != EINTR) break;
+	}
+}
+
+void XUSG::CloseEvent(void* event)
+{
+	const auto fd = static_cast<int>(reinterpret_cast<intptr_t>(event));
+	if (fd >= 0) close(fd);
+}
+
+void XUSG::SignalEvent(void* event)
+{
+	const uint64_t value = 1;
+	const auto fd = static_cast<int>(reinterpret_cast<intptr_t>(event));
+	while (write(fd, &value, sizeof(value)) < 0)
+	{
+		if (errno != EINTR) break;
+	}
+}
+#endif

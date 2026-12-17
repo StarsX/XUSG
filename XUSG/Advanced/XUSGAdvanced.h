@@ -495,8 +495,8 @@ namespace XUSG
 
 		virtual void InitPosition(const DirectX::XMFLOAT4& posRot) = 0;
 		virtual void Update(uint8_t frameIndex, double time) = 0;
-		virtual void Update(uint8_t frameIndex, double time, DirectX::FXMMATRIX* pWorld, bool isTemporal = true) = 0;
-		virtual void SetMatrices(DirectX::FXMMATRIX* pWorld = nullptr, bool isTemporal = true) = 0;
+		virtual void Update(uint8_t frameIndex, double time, const DirectX::XMMATRIX* pWorld, bool isTemporal = true) = 0;
+		virtual void SetMatrices(const DirectX::XMMATRIX* pWorld = nullptr, bool isTemporal = true) = 0;
 		virtual void SetSkinningPipeline(CommandList* pCommandList) const = 0;
 		virtual void Skinning(CommandList* pCommandList, uint32_t& numBarriers,
 			ResourceBarrier* pBarriers, bool reset = false) const = 0;
@@ -505,7 +505,7 @@ namespace XUSG
 			uint32_t numInstances = 1) const = 0;
 
 		virtual const DirectX::XMFLOAT4& GetPosition() const = 0;
-		virtual DirectX::FXMMATRIX GetWorldMatrix() const = 0;
+		virtual DirectX::XMMATRIX GetWorldMatrix() const = 0;
 
 		static SDKMesh::sptr LoadSDKMesh(Device* pDevice, const std::wstring& meshFileName,
 			const std::wstring& animFileName, const TextureLib& textureLib,
@@ -540,7 +540,7 @@ namespace XUSG
 			bool twoSidedAll = false, bool useZEqual = true) = 0;
 		virtual bool CreateDescriptorTables() = 0;
 
-		virtual void Update(uint8_t frameIndex, DirectX::FXMMATRIX* pWorld = nullptr, bool isTemporal = true) = 0;
+		virtual void Update(uint8_t frameIndex, const DirectX::XMMATRIX* pWorld = nullptr, bool isTemporal = true) = 0;
 		virtual void Render(CommandList* pCommandList, uint32_t mesh, PipelineLayoutIndex layout,
 			SubsetFlags subsetMask = SUBSET_FULL, const DescriptorTable* pCbvGlobalTables = nullptr,
 			uint32_t numInstances = 1) const = 0;
@@ -621,8 +621,8 @@ namespace XUSG
 
 		virtual DepthStencil* GetShadowMap() const = 0;
 		virtual const DescriptorTable& GetShadowDescriptorTable() const = 0;
-		virtual DirectX::FXMMATRIX GetShadowMatrix(uint8_t i) const = 0;
-		virtual DirectX::FXMMATRIX GetShadowViewMatrix() const = 0;
+		virtual DirectX::XMMATRIX GetShadowMatrix(uint8_t i) const = 0;
+		virtual DirectX::XMMATRIX GetShadowViewMatrix() const = 0;
 
 		using uptr = std::unique_ptr<Shadow>;
 		using sptr = std::shared_ptr<Shadow>;
@@ -680,7 +680,7 @@ namespace XUSG
 		virtual bool CreateResources(Device* pDevice, const ShaderResource::sptr& sceneColor,
 			const DepthStencil* pDepth, bool renderWater) = 0;
 
-		virtual void Update(uint8_t frameIndex, DirectX::FXMMATRIX* pViewProj, DirectX::FXMMATRIX* pWorld = nullptr) = 0;
+		virtual void Update(uint8_t frameIndex, const DirectX::XMMATRIX* pViewProj, const DirectX::XMMATRIX* pWorld = nullptr) = 0;
 		virtual void SetGlobalCBVTables(DescriptorTable cbvImmutable, DescriptorTable cbvPerFrameTable) = 0;
 		virtual void RenderSky(CommandList* pCommandList) const = 0;
 		virtual void RenderWater(CommandList* pCommandList, uint8_t numRTVs, const Descriptor* pRTVs,
@@ -774,7 +774,7 @@ namespace XUSG
 			const DepthStencil::sptr& sceneDepth, const RenderTarget::sptr& sceneShade) = 0;
 		virtual void SetViewport(const Viewport& viewport, const RectRange& scissorRect) = 0;
 
-		virtual DirectX::FXMVECTOR GetFocusAndDistance() const = 0;
+		virtual DirectX::XMVECTOR GetFocusAndDistance() const = 0;
 		virtual const DescriptorTable& GetCBVTable(uint8_t i) const = 0;
 		virtual RenderTarget* GetGBuffer(uint8_t i) const = 0;
 

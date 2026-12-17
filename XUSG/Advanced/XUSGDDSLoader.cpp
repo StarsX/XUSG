@@ -12,6 +12,43 @@ using namespace DirectX;
 using namespace XUSG;
 using namespace XUSG::DDS;
 
+#ifndef _WIN32
+#include <cerrno>
+static string WidePath(const wchar_t* text)
+{
+	string path;
+	if (text)
+		for (; *text; ++text) path.push_back(static_cast<char>(*text));
+	return path;
+}
+#define F_RETURN(x, o, h, r)	XUSG_M_RETURN(x, o, "failed", r)
+#define V_RETURN(x, o, r)		XUSG_M_RETURN(static_cast<int32_t>(x) < 0, o, "failed", r)
+#define GetLastError() errno
+#define E_FAIL 0x80004005
+#define E_POINTER 0x80004003
+#define E_OUTOFMEMORY 0x8007000E
+#define E_INVALIDARG 0x80070057
+#define ERROR_HANDLE_EOF 38
+#define ERROR_INVALID_DATA 13
+#define ERROR_NOT_SUPPORTED 50
+
+uint32_t GetDX12Requirement(Requirement requirement)
+{
+	static const uint32_t requirements[] =
+	{
+		15,
+		16384,
+		16384,
+		16384,
+		2048,
+		2048,
+		2048
+	};
+
+	return requirements[static_cast<uint32_t>(requirement)];
+}
+#endif
+
 #if defined(WIN32) || (_WIN32)
 struct handle_closer
 {
@@ -28,7 +65,11 @@ static bool LoadTextureDataFromFile(const wchar_t* fileName,
 	F_RETURN(!header || !bitData || !bitSize, cerr, E_POINTER, false);
 
 	// Open the file
+#ifdef _WIN32
 	ifstream fileStream(fileName, ios::in | ios::binary);
+#else
+	ifstream fileStream(WidePath(fileName), ios::in | ios::binary);
+#endif
 	F_RETURN(!fileStream, cerr, GetLastError(), false);
 
 	// Get the file size

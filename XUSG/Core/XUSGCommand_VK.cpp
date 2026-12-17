@@ -109,7 +109,7 @@ namespace
 	VkExtent3D MipExtent(const Resource_VK* pResource, uint32_t mip, uint32_t depth)
 	{
 		VkExtent3D extent = {};
-		extent.width = static_cast<uint32_t>((max)(pResource->GetWidth() >> mip, 1ull));
+		extent.width = static_cast<uint32_t>((max)(pResource->GetWidth() >> mip, static_cast<uint64_t>(1)));
 		extent.height = (max)(pResource->GetHeight() >> mip, 1u);
 		extent.depth = depth;
 
