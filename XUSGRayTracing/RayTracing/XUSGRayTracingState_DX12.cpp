@@ -371,7 +371,7 @@ com_ptr<ID3D12RaytracingFallbackStateObject> PipelineLib_DX12::createStateObject
 	// Create pipeline
 	com_ptr<ID3D12RaytracingFallbackStateObject> stateObject = nullptr;
 	H_RETURN(m_device->CreateStateObject(pPsoDesc, IID_PPV_ARGS(&stateObject)), cerr,
-		L"Couldn't create DirectX Raytracing state object.\n", stateObject.get());
+		"Couldn't create DirectX Raytracing state object.", stateObject.get());
 
 	if (name) stateObject->GetStateObject()->SetName(name);
 	m_stateObjects[key] = stateObject;

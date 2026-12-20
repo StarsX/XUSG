@@ -32,6 +32,3 @@ RWByteAddressBufferPointer CreateRWByteAddressBufferPointerFromGpuVA(GpuVA addre
 {
     return CreateRWByteAddressBufferPointer(PointerGetBuffer(address), PointerGetBufferStartOffset(address));
 }
-
-
-

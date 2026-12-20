@@ -560,7 +560,7 @@ com_ptr<ID3D12StateObject> PipelineLib_DX12::createStateObject(const string& key
 	com_ptr<ID3D12Device9> device = nullptr;
 	V_RETURN(m_device->QueryInterface(IID_PPV_ARGS(&device)), cerr, nullptr);
 	H_RETURN(device->CreateStateObject(pPsoDesc, IID_PPV_ARGS(&stateObject)), cerr,
-		L"Couldn't create DirectX work-graph state object.\n", stateObject.get());
+		"Couldn't create DirectX work-graph state object.", stateObject.get());
 
 	if (name) stateObject->SetName(name);
 	m_stateObjects[key] = stateObject;

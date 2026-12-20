@@ -135,7 +135,7 @@ void main(uint3 DTid : SV_DispatchThreadID)
 #endif
         }
 
-        WriteBoxToBuffer(outputBVH, offsetToBoxes, nodeIndex, boxData, outputFlag);
+        WriteBoxToBuffer((RWByteAddressBuffer)outputBVH, offsetToBoxes, nodeIndex, boxData, outputFlag);
 
         if (nodeIndex == rootNodeIndex)
         {
