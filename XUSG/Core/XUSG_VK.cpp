@@ -2075,6 +2075,15 @@ bool Device_VK::createDevice()
 		robust.pNext = featureNext;
 		featureNext = &robust;
 	}
+	const auto imageRobustnessExt = !coreDynamicRendering &&
+		HasExtension(exts, VK_EXT_IMAGE_ROBUSTNESS_EXTENSION_NAME);
+	VkPhysicalDeviceImageRobustnessFeatures imageRobustness = {};
+	imageRobustness.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_IMAGE_ROBUSTNESS_FEATURES;
+	if (imageRobustnessExt)
+	{
+		imageRobustness.pNext = featureNext;
+		featureNext = &imageRobustness;
+	}
 	if (m_vertexAttributeDivisor)
 	{
 		divisor.pNext = featureNext;
@@ -2179,7 +2188,12 @@ bool Device_VK::createDevice()
 	if (m_deviceGeneratedCommands && !dgcFeatures.deviceGeneratedCommands) m_deviceGeneratedCommands = false;
 	if (m_deviceGeneratedCommands) enabled.push_back(VK_EXT_DEVICE_GENERATED_COMMANDS_EXTENSION_NAME);
 	if (m_nullDescriptor && !robust.nullDescriptor) m_nullDescriptor = false;
-	if (m_nullDescriptor) enabled.push_back(robustName);
+	const auto robustBufferAccess = features.features.robustBufferAccess == VK_TRUE;
+	const auto robustBufferAccess2 = robustName && robustBufferAccess && robust.robustBufferAccess2 == VK_TRUE;
+	const auto robustImageAccess2 = robustName && robust.robustImageAccess2 == VK_TRUE;
+	if (m_nullDescriptor || robustBufferAccess2 || robustImageAccess2) enabled.push_back(robustName);
+	const auto robustImageAccess = imageRobustnessExt && imageRobustness.robustImageAccess == VK_TRUE;
+	if (robustImageAccess) enabled.push_back(VK_EXT_IMAGE_ROBUSTNESS_EXTENSION_NAME);
 	if (m_maintenance5 && !maintenance5.maintenance5) m_maintenance5 = false;
 	if (m_maintenance5) enabled.push_back(VK_KHR_MAINTENANCE_5_EXTENSION_NAME);
 	if (m_conditionalRendering && !conditional.conditionalRendering) m_conditionalRendering = false;
@@ -3369,6 +3383,7 @@ bool Device_VK::createDevice()
 		features13.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VULKAN_1_3_FEATURES;
 		features13.pNext = promoted;
 		features13.dynamicRendering = VK_TRUE;
+		features13.robustImageAccess = supported13.robustImageAccess;
 		features13.synchronization2 = m_synchronization2 ? VK_TRUE : VK_FALSE;
 		features13.shaderDemoteToHelperInvocation = m_shaderDemoteToHelperInvocation ? VK_TRUE : VK_FALSE;
 		features13.subgroupSizeControl = m_subgroupSizeControl ? VK_TRUE : VK_FALSE;
@@ -3438,12 +3453,23 @@ bool Device_VK::createDevice()
 	}
 
 	VkPhysicalDeviceRobustness2FeaturesKHR robustEnable = {};
-	if (m_nullDescriptor)
+	if (m_nullDescriptor || robustBufferAccess2 || robustImageAccess2)
 	{
 		robustEnable.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_ROBUSTNESS_2_FEATURES_KHR;
 		robustEnable.pNext = featureChain;
-		robustEnable.nullDescriptor = VK_TRUE;
+		robustEnable.robustBufferAccess2 = robustBufferAccess2 ? VK_TRUE : VK_FALSE;
+		robustEnable.robustImageAccess2 = robustImageAccess2 ? VK_TRUE : VK_FALSE;
+		robustEnable.nullDescriptor = m_nullDescriptor ? VK_TRUE : VK_FALSE;
 		featureChain = &robustEnable;
+	}
+
+	VkPhysicalDeviceImageRobustnessFeatures imageRobustnessEnable = {};
+	if (robustImageAccess)
+	{
+		imageRobustnessEnable.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_IMAGE_ROBUSTNESS_FEATURES;
+		imageRobustnessEnable.pNext = featureChain;
+		imageRobustnessEnable.robustImageAccess = VK_TRUE;
+		featureChain = &imageRobustnessEnable;
 	}
 
 	VkPhysicalDeviceVertexAttributeDivisorFeatures divisorEnable = {};
@@ -3985,8 +4011,7 @@ bool Device_VK::createDevice()
 	enabledFeatures.multiDrawIndirect = supported.multiDrawIndirect;
 	enabledFeatures.depthClamp = supported.depthClamp;
 	enabledFeatures.fragmentStoresAndAtomics = supported.fragmentStoresAndAtomics;
-	enabledFeatures.robustBufferAccess =
-		(m_cooperativeMatrixRobustBufferAccess || m_cooperativeVectorRobustBufferAccess) ? VK_TRUE : VK_FALSE;
+	enabledFeatures.robustBufferAccess = robustBufferAccess ? VK_TRUE : VK_FALSE;
 	enabledFeatures.shaderInt64 = supported.shaderInt64;
 	enabledFeatures.shaderInt16 = m_shaderInt16 ? VK_TRUE : VK_FALSE;
 	enabledFeatures.shaderFloat64 = m_shaderFloat64 ? VK_TRUE : VK_FALSE;

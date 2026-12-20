@@ -202,6 +202,8 @@ namespace XUSG
 				using CoreEZ::clearRTVs;
 				using CoreEZ::clearUAVs;
 				using CoreEZ::setBarriers;
+				using CoreEZ::setGraphicsDescriptorsDirty;
+				using CoreEZ::setComputeDescriptorsDirty;
 				using CoreEZ::m_graphicsPipelineLib;
 				using CoreEZ::m_computePipelineLib;
 				using CoreEZ::m_pipelineLayoutLib;
@@ -213,7 +215,9 @@ namespace XUSG
 				using CoreEZ::m_isGraphicsDirty;
 				using CoreEZ::m_isComputeDirty;
 				using CoreEZ::m_cbvSrvUavTables;
+				using CoreEZ::m_cbvSrvUavTableDirty;
 				using CoreEZ::m_samplerTables;
+				using CoreEZ::m_samplerDirty;
 				using CoreEZ::m_barriers;
 				using CoreEZ::m_graphicsSpaceToParamIndexMap;
 				using CoreEZ::m_computeSpaceToParamIndexMap;

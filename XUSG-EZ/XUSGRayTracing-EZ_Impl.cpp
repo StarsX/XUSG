@@ -809,12 +809,19 @@ bool XUSG::RayTracing::EZ::CommandList_Impl<CoreList, UltimateList, RTList>::cre
 	const auto maxSpaces = (max)(maxCbvSpaces, (max)(maxSrvSpaces, maxUavSpaces));
 
 	auto& descriptorTables = m_cbvSrvUavTables[Shader::Stage::CS];
+	auto& tableDirty = m_cbvSrvUavTableDirty[Shader::Stage::CS];
 	if (descriptorTables[static_cast<uint32_t>(DescriptorType::CBV)].empty())
 		descriptorTables[static_cast<uint32_t>(DescriptorType::CBV)].resize(maxCbvSpaces);
+	if (tableDirty[static_cast<uint32_t>(DescriptorType::CBV)].empty())
+		tableDirty[static_cast<uint32_t>(DescriptorType::CBV)].resize(maxCbvSpaces);
 	if (descriptorTables[static_cast<uint32_t>(DescriptorType::SRV)].empty())
 		descriptorTables[static_cast<uint32_t>(DescriptorType::SRV)].resize(maxSrvSpaces);
+	if (tableDirty[static_cast<uint32_t>(DescriptorType::SRV)].empty())
+		tableDirty[static_cast<uint32_t>(DescriptorType::SRV)].resize(maxSrvSpaces);
 	if (descriptorTables[static_cast<uint32_t>(DescriptorType::UAV)].empty())
 		descriptorTables[static_cast<uint32_t>(DescriptorType::UAV)].resize(maxUavSpaces);
+	if (tableDirty[static_cast<uint32_t>(DescriptorType::UAV)].empty())
+		tableDirty[static_cast<uint32_t>(DescriptorType::UAV)].resize(maxUavSpaces);
 
 	m_computeSpaceToParamIndexMap[static_cast<uint32_t>(DescriptorType::CBV)].resize(maxCbvSpaces);
 	m_computeSpaceToParamIndexMap[static_cast<uint32_t>(DescriptorType::SRV)].resize(maxSrvSpaces);
@@ -965,27 +972,28 @@ void XUSG::RayTracing::EZ::CommandList_Impl<CoreList, UltimateList, RTList>::pre
 
 	// Create and set sampler table
 	auto& samplerTable = m_samplerTables[COMPUTE];
-	if (samplerTable)
+	if (samplerTable && m_samplerDirty[COMPUTE])
 	{
 		const auto descriptorTable = samplerTable->GetSamplerTable(m_descriptorTableLib.get());
 		if (descriptorTable) CoreList::SetComputeDescriptorTable(0, descriptorTable);
-		samplerTable.reset();
+		m_samplerDirty[COMPUTE] = false;
 	}
 
 	// Create and set CBV/SRV/UAV tables
 	for (uint8_t t = 0; t < CbvSrvUavTypes; ++t)
 	{
 		auto& cbvSrvUavTables = m_cbvSrvUavTables[Shader::Stage::CS][t];
+		auto& tableDirty = m_cbvSrvUavTableDirty[Shader::Stage::CS][t];
 		const auto numSpaces = static_cast<uint32_t>(cbvSrvUavTables.size());
 		for (auto s = 0u; s < numSpaces; ++s)
 		{
 			auto& cbvSrvUavTable = cbvSrvUavTables[s];
-			if (cbvSrvUavTable)
+			if (cbvSrvUavTable && tableDirty[s])
 			{
 				const auto descriptorTable = cbvSrvUavTable->GetCbvSrvUavTable(m_descriptorTableLib.get());
 				if (descriptorTable) CoreList::SetComputeDescriptorTable(
 					m_computeSpaceToParamIndexMap[t][s], descriptorTable);
-				cbvSrvUavTable.reset();
+				tableDirty[s] = false;
 			}
 		}
 	}

@@ -178,6 +178,7 @@ namespace XUSG
 				using UltimateEZ::clearUAVs;
 				using UltimateEZ::COMPUTE;
 				using UltimateEZ::m_cbvSrvUavTables;
+				using UltimateEZ::m_cbvSrvUavTableDirty;
 				using UltimateEZ::m_computeSpaceToParamIndexMap;
 				using UltimateEZ::m_computeConstantParamIndex;
 				using UltimateEZ::m_pipelineLayouts;
@@ -186,6 +187,7 @@ namespace XUSG
 				using UltimateEZ::m_barriers;
 				using UltimateEZ::m_descriptorTableLib;
 				using UltimateEZ::m_samplerTables;
+				using UltimateEZ::m_samplerDirty;
 				using UltimateEZ::m_spaceStarts;
 				using UltimateEZ::recordSpaceStarts;
 				using UltimateEZ::spaceStart;
