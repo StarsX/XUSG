@@ -15,7 +15,7 @@
 
 BoundingBox ComputeLeafAABB(uint leafIndex, uint unused, out uint2 flags)
 {
-    RWByteAddressBufferPointer topLevelAccelerationStructure = CreateRWByteAddressBufferPointer(outputBVH, 0);
+	RWByteAddressBufferPointer topLevelAccelerationStructure = CreateRWByteAddressBufferPointer((RWByteAddressBuffer)outputBVH, 0);
     
     uint offsetToInstanceLevelDesc = GetOffsetToInstanceDesc(topLevelAccelerationStructure);
     BVHMetadata metadata = GetBVHMetadataFromLeafIndex(

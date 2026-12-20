@@ -106,7 +106,7 @@ Blend PipelineLib::NonPremultipliedRT0(uint8_t n)
 	blend.RenderTargets->WriteMask = ColorWrite::ALL;
 
 	// Default
-	for (uint8_t i = 1; i < D3D12_SIMULTANEOUS_RENDER_TARGET_COUNT; ++i)
+	for (uint8_t i = 1; i < 8; ++i)
 	{
 		auto& renderTarget = blend.RenderTargets[i];
 		renderTarget.BlendEnable = false;
@@ -250,7 +250,7 @@ Blend PipelineLib::WeightedPremulPerRT(uint8_t n)
 	blend.AlphaToCoverageEnable = false;
 	blend.IndependentBlendEnable = true;
 
-	assert(n < D3D12_SIMULTANEOUS_RENDER_TARGET_COUNT);
+	assert(n < 8);
 
 	// Accumulations
 	for (uint8_t i = 0; i < n; ++i)
@@ -282,7 +282,7 @@ Blend PipelineLib::WeightedPremulPerRT(uint8_t n)
 	renderTarget.WriteMask = ColorWrite::ALL;
 
 	// Default
-	for (uint8_t i = n + 1; i < D3D12_SIMULTANEOUS_RENDER_TARGET_COUNT; ++i)
+	for (uint8_t i = n + 1; i < 8; ++i)
 	{
 		auto& renderTarget = blend.RenderTargets[i];
 		renderTarget.BlendEnable = false;
@@ -306,7 +306,7 @@ Blend PipelineLib::WeightedPerRT(uint8_t n)
 	blend.AlphaToCoverageEnable = false;
 	blend.IndependentBlendEnable = true;
 
-	assert(n < D3D12_SIMULTANEOUS_RENDER_TARGET_COUNT);
+	assert(n < 8);
 
 	// Accumulations
 	for (uint8_t i = 0; i < n; ++i)
@@ -338,7 +338,7 @@ Blend PipelineLib::WeightedPerRT(uint8_t n)
 	renderTarget.WriteMask = ColorWrite::ALL;
 
 	// Default
-	for (uint8_t i = n + 1; i < D3D12_SIMULTANEOUS_RENDER_TARGET_COUNT; ++i)
+	for (uint8_t i = n + 1; i < 8; ++i)
 	{
 		auto& renderTarget = blend.RenderTargets[i];
 		renderTarget.BlendEnable = false;

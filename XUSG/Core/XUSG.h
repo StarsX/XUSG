@@ -14,18 +14,31 @@
 #define XUSG_NO_VULKAN
 #endif
 
-#define XUSG_M_RETURN(x, o, m, r)		if (x) { o << m << std::endl; assert(!m); return r; }
-#define XUSG_C_RETURN(x, r)				if (x) return r
-#define XUSG_N_RETURN(x, r)				XUSG_C_RETURN(!(x), r)
-#define XUSG_X_RETURN(x, f, r)			{ x = f; XUSG_N_RETURN(x, r); }
+#define XUSG_MESSAGE_RETURN(x, o, m, r)				if (x) { o << m << std::endl; assert(!m); return r; }
+#define XUSG_CONDITIONAL_RETURN(x, r)				if (x) return r
+#define XUSG_NEGATIVE_CONDITION_RETURN(x, r)		XUSG_CONDITIONAL_RETURN(!(x), r)
+#define XUSG_FUNCTION_ASSIGNMENT_RETURN(x, f, r)	{ x = f; XUSG_NEGATIVE_CONDITION_RETURN(x, r); }
 
-#define XUSG_DIV_UP(x, n)				(((x) + (n) - 1) / (n))
-#define XUSG_UINT32_SIZE_OF(obj)		XUSG_DIV_UP(sizeof(obj), sizeof(uint32_t))
+#define XUSG_M_RETURN								XUSG_MESSAGE_RETURN
+#define XUSG_C_RETURN								XUSG_CONDITIONAL_RETURN
+#define XUSG_N_RETURN								XUSG_NEGATIVE_CONDITION_RETURN
+#define XUSG_X_RETURN								XUSG_FUNCTION_ASSIGNMENT_RETURN
 
-#define XUSG_APPEND_ALIGNED_ELEMENT		0xffffffff
-#define XUSG_BARRIER_ALL_SUBRESOURCES	0xffffffff
-#define XUSG_DESCRIPTOR_OFFSET_APPEND	0xffffffff
-#define XUSG_NULL						0
+#define XUSG_DIV_UP(x, n)							(((x) + (n) - 1) / (n))
+#define XUSG_UINT32_SIZE_OF(obj)					XUSG_DIV_UP(sizeof(obj), sizeof(uint32_t))
+
+#ifdef _WIN32
+#define XUSG_DXBC(name)								name, sizeof(name)
+#define XUSG_SELECT_DXBC(condition, name0, name1)	(condition ? name0 : name1), (condition ? sizeof(name0) : sizeof(name1))
+#else
+#define XUSG_DXBC(name)								nullptr, static_cast<size_t>(0)
+#define XUSG_SELECT_DXBC(condition, name0, name1)	XUSG_DXBC(name0)
+#endif
+
+#define XUSG_APPEND_ALIGNED_ELEMENT					0xffffffff
+#define XUSG_BARRIER_ALL_SUBRESOURCES				0xffffffff
+#define XUSG_DESCRIPTOR_OFFSET_APPEND				0xffffffff
+#define XUSG_NULL									0
 
 #define XUSG_DEF_ENUM_FLAG_OPERATORS(ENUMTYPE) \
 extern "C++" \
@@ -412,8 +425,8 @@ namespace XUSG
 		TOOLS_USE_MANUAL_WRITE_TRACKING = (1 << 11),
 		ALLOW_ALL_BUFFERS_AND_TEXTURES = 0,
 		ALLOW_ONLY_BUFFERS = DENY_RT_DS_TEXTURES | DENY_NON_RT_DS_TEXTURES,
-		ALLOW_ONLY_NON_RT_DS_TEXTURES = D3D12_HEAP_FLAG_DENY_BUFFERS | DENY_RT_DS_TEXTURES,
-		ALLOW_ONLY_RT_DS_TEXTURES = D3D12_HEAP_FLAG_DENY_BUFFERS | DENY_NON_RT_DS_TEXTURES
+		ALLOW_ONLY_NON_RT_DS_TEXTURES = DENY_BUFFERS | DENY_RT_DS_TEXTURES,
+		ALLOW_ONLY_RT_DS_TEXTURES = DENY_BUFFERS | DENY_NON_RT_DS_TEXTURES
 	};
 
 	XUSG_DEF_ENUM_FLAG_OPERATORS(MemoryFlag);
@@ -1050,20 +1063,20 @@ namespace XUSG
 	struct Point
 	{
 		Point() = default;
-		Point(long x, long y)
+		Point(int32_t x, int32_t y)
 		{
 			X = x;
 			Y = y;
 		}
 
-		long X;
-		long Y;
+		int32_t X;
+		int32_t Y;
 	};
 
 	struct RectRange
 	{
 		RectRange() = default;
-		RectRange(long left, long top, long right, long bottom)
+		RectRange(int32_t left, int32_t top, int32_t right, int32_t bottom)
 		{
 			Left = left;
 			Top = top;
@@ -1071,16 +1084,16 @@ namespace XUSG
 			Bottom = bottom;
 		}
 
-		long Left;
-		long Top;
-		long Right;
-		long Bottom;
+		int32_t Left;
+		int32_t Top;
+		int32_t Right;
+		int32_t Bottom;
 	};
 
 	struct BoxRange
 	{
 		BoxRange() = default;
-		BoxRange(long left, long right)
+		BoxRange(int32_t left, int32_t right)
 		{
 			Left = static_cast<uint32_t>(left);
 			Top = 0;
@@ -1089,7 +1102,7 @@ namespace XUSG
 			Bottom = 1;
 			Back = 1;
 		}
-		BoxRange(long left, long top, long right, long bottom)
+		BoxRange(int32_t left, int32_t top, int32_t right, int32_t bottom)
 		{
 			Left = static_cast<uint32_t>(left);
 			Top = static_cast<uint32_t>(top);
@@ -1098,7 +1111,7 @@ namespace XUSG
 			Bottom = static_cast<uint32_t>(bottom);
 			Back = 1;
 		}
-		BoxRange(long left, long top, long front, long right, long bottom, long back)
+		BoxRange(int32_t left, int32_t top, int32_t front, int32_t right, int32_t bottom, int32_t back)
 		{
 			Left = static_cast<uint32_t>(left);
 			Top = static_cast<uint32_t>(top);
@@ -3038,4 +3051,11 @@ namespace XUSG
 	XUSG_INTERFACE uint8_t Log2(uint32_t value);
 
 	XUSG_INTERFACE uint32_t DivideAndRoundUp(uint32_t x, uint32_t n);
+
+#ifndef _WIN32
+	void* CreateEvent();
+	void WaitEvent(void* event);
+	void CloseEvent(void* event);
+	void SignalEvent(void* event);
+#endif
 }

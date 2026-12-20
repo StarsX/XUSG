@@ -6,11 +6,13 @@
 #include "XUSGSHSharedConsts.h"
 #include "XUSGSphericalHarmonics.h"
 
+#ifdef _WIN32
 #include "CSSHCubeMap.h"
-#include "CSSHCubeMapSpv.h"
 #include "CSSHSum.h"
-#include "CSSHSumSpv.h"
 #include "CSSHNormalize.h"
+#endif
+#include "CSSHCubeMapSpv.h"
+#include "CSSHSumSpv.h"
 #include "CSSHNormalizeSpv.h"
 
 using namespace std;
@@ -135,7 +137,7 @@ bool SphericalHarmonics_Impl::createPipelineLayouts()
 
 		// Load shader
 		XUSG_N_RETURN(m_shaderLib->CreateShader(Shader::Stage::CS, m_baseCSIndex + SH_CUBE_MAP,
-			CSSHCubeMap, sizeof(CSSHCubeMap), CSSHCubeMapSpv, sizeof(CSSHCubeMapSpv)), false);
+			XUSG_DXBC(CSSHCubeMap), CSSHCubeMapSpv, sizeof(CSSHCubeMapSpv)), false);
 
 		// Get compute shader slots
 		const auto reflector = m_shaderLib->GetReflector(Shader::Stage::CS, m_baseCSIndex + SH_CUBE_MAP);
@@ -179,7 +181,7 @@ bool SphericalHarmonics_Impl::createPipelineLayouts()
 
 		// Load shader
 		XUSG_N_RETURN(m_shaderLib->CreateShader(Shader::Stage::CS, m_baseCSIndex + SH_SUM,
-			CSSHSum, sizeof(CSSHSum), CSSHSumSpv, sizeof(CSSHSumSpv)), false);
+			XUSG_DXBC(CSSHSum), CSSHSumSpv, sizeof(CSSHSumSpv)), false);
 
 		// Get compute shader slots
 		const auto reflector = m_shaderLib->GetReflector(Shader::Stage::CS, m_baseCSIndex + SH_SUM);
@@ -220,7 +222,7 @@ bool SphericalHarmonics_Impl::createPipelineLayouts()
 
 		// Load shader
 		XUSG_N_RETURN(m_shaderLib->CreateShader(Shader::Stage::CS, m_baseCSIndex + SH_NORMALIZE,
-			CSSHNormalize, sizeof(CSSHNormalize), CSSHNormalizeSpv, sizeof(CSSHNormalizeSpv)), false);
+			XUSG_DXBC(CSSHNormalize), CSSHNormalizeSpv, sizeof(CSSHNormalizeSpv)), false);
 
 		// Get compute shader slots
 		const auto reflector = m_shaderLib->GetReflector(Shader::Stage::CS, m_baseCSIndex + SH_NORMALIZE);

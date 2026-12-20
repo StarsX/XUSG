@@ -144,7 +144,7 @@ namespace FallbackLayer
 
         //---------------------------------------------------------------------------------------------------------------------------------
         // CDXBCParser::GetBlob()
-        const void* CDXBCParser::GetBlob(UINT BlobIndex)
+        const void* GetBlob(UINT BlobIndex)
         {
             if (!m_pHeader || !m_pIndex || m_pHeader->BlobCount <= BlobIndex)
             {
@@ -154,7 +154,7 @@ namespace FallbackLayer
         }
 
         // CDXBCParser::GetBlobSize()
-        UINT CDXBCParser::GetBlobSize(UINT BlobIndex)
+        UINT GetBlobSize(UINT BlobIndex)
         {
             if (!m_pHeader || !m_pIndex || m_pHeader->BlobCount <= BlobIndex)
             {

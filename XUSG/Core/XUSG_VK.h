@@ -6,8 +6,14 @@
 
 #include "XUSG.h"
 
+#ifdef _WIN32
 #ifndef VK_USE_PLATFORM_WIN32_KHR
 #define VK_USE_PLATFORM_WIN32_KHR
+#endif
+#else
+#ifndef VK_USE_PLATFORM_XCB_KHR
+#define VK_USE_PLATFORM_XCB_KHR
+#endif
 #endif
 
 #include <vulkan/vulkan.h>
@@ -36,7 +42,7 @@ typedef struct VkPhysicalDeviceUnifiedImageLayoutsFeaturesKHR
 #if defined(WIN32) || defined(_WIN32)
 #define XUSG_SIGNAL_EVENT(event) SetEvent(static_cast<HANDLE>(event))
 #else
-#define XUSG_SIGNAL_EVENT(event) do { (void)(event); assert(!"Fence event is not implemented on this platform"); } while (0)
+#define XUSG_SIGNAL_EVENT(event) XUSG::SignalEvent(event)
 #endif
 
 namespace XUSG

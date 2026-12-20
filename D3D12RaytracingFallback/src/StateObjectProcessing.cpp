@@ -3102,11 +3102,11 @@ void CStateObjectInfo::CAssociatedSubobjectIterator::ResetAndSelectExport(
     {
         return;
     }
+    auto ASN = m_pSOI->AssociateableSubobjectName(Type);
     if(nullptr == MangledExportNameOrHitGroupName)
     {
         goto Clear;
     }
-    auto ASN = m_pSOI->AssociateableSubobjectName(Type);
     if(((int)Type != -1) && (ASN_INVALID == ASN))
     {
         goto Clear;

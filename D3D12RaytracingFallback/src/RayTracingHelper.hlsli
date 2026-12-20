@@ -149,7 +149,7 @@ BoundingBox RawDataToBoundingBox(int4 a, int4 b, out uint2 flags)
 }
 
 static
-BoundingBox GetBoxFromBuffer(RWByteAddressBuffer buffer, uint boxStartOffset, uint boxIndex)
+BoundingBox GetBoxFromBuffer(globallycoherent RWByteAddressBuffer buffer, uint boxStartOffset, uint boxIndex)
 {
     uint boxAddress = GetBoxAddress(boxStartOffset, boxIndex);
 

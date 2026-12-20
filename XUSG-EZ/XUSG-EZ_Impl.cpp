@@ -12,8 +12,10 @@
 #include "XUSG-EZ_Impl.h"
 #include "Advanced/XUSGAdvanced.h"
 
+#ifdef _WIN32
 #include "CSBlit2D.h"
 #include "CSBlit3D.h"
+#endif
 #ifndef XUSG_NO_VULKAN
 #include "CSBlit2DSpv.h"
 #include "CSBlit3DSpv.h"
@@ -32,6 +34,7 @@ EZ::CommandList_Impl<Base>::CommandList_Impl() :
 	m_graphicsState(nullptr),
 	m_computeState(nullptr),
 	m_samplerTables(),
+	m_samplerDirty(),
 	m_pInputLayout(nullptr),
 	m_pipelineLayouts(),
 	m_blitPipelineLayout(nullptr),
@@ -42,6 +45,7 @@ EZ::CommandList_Impl<Base>::CommandList_Impl() :
 	m_isComputeDirty(false),
 	m_descriptors(0),
 	m_cbvSrvUavTables(),
+	m_cbvSrvUavTableDirty(),
 	m_barriers(0),
 	m_clearDSVs(0),
 	m_clearRTVs(0),
@@ -188,6 +192,8 @@ bool EZ::CommandList_Impl<Base>::Reset(uint8_t allocatorIndex, const Pipeline& i
 
 	// Set pipeline layout
 	Base::SetComputePipelineLayout(m_pipelineLayouts[COMPUTE]);
+	setGraphicsDescriptorsDirty();
+	setComputeDescriptorsDirty();
 	m_pipeline = initialState;
 	m_pInputLayout = nullptr;
 
@@ -466,6 +472,7 @@ void EZ::CommandList_Impl<Base>::SetGraphicsPipelineState(const Pipeline& pipeli
 		if (m_pipeline != m_graphicsPipeline)
 		{
 			Base::SetGraphicsPipelineLayout(m_pipelineLayouts[GRAPHICS]);
+			setGraphicsDescriptorsDirty();
 			Base::SetPipelineState(m_graphicsPipeline);
 			m_pipeline = m_graphicsPipeline;
 		}
@@ -496,6 +503,7 @@ void EZ::CommandList_Impl<Base>::SetComputePipelineState(const Pipeline& pipelin
 		if (m_pipeline != m_computePipeline)
 		{
 			Base::SetComputePipelineLayout(m_pipelineLayouts[COMPUTE]);
+			setComputeDescriptorsDirty();
 			Base::SetPipelineState(m_computePipeline);
 			m_pipeline = m_computePipeline;
 		}
@@ -515,6 +523,7 @@ void EZ::CommandList_Impl<Base>::SetSamplers(Shader::Stage stage, uint32_t start
 	auto& descriptorTable = m_samplerTables[stage];
 	if (!descriptorTable) descriptorTable = Util::DescriptorTable::MakeUnique();
 	descriptorTable->SetSamplers(startBinding, numSamplers, ppSamplers);
+	m_samplerDirty[stage] = true;
 }
 
 template<typename Base>
@@ -523,6 +532,7 @@ void EZ::CommandList_Impl<Base>::SetSamplerStates(Shader::Stage stage, uint32_t 
 	auto& descriptorTable = m_samplerTables[stage];
 	if (!descriptorTable) descriptorTable = Util::DescriptorTable::MakeUnique();
 	descriptorTable->SetSamplers(startBinding, numSamplers, pSamplerPresets, m_descriptorTableLib.get());
+	m_samplerDirty[stage] = true;
 }
 
 template<typename Base>
@@ -580,6 +590,7 @@ void EZ::CommandList_Impl<Base>::SetResources(Shader::Stage stage, DescriptorTyp
 	if (m_descriptors.size() < numResources) m_descriptors.resize(numResources);
 	for (auto i = 0u; i < numResources; ++i) m_descriptors[i] = pResourceViews[i].View;
 	descriptorTable->SetDescriptors(startBinding, numResources, m_descriptors.data());
+	m_cbvSrvUavTableDirty[stage][static_cast<uint32_t>(descriptorType)][spaceIndex] = true;
 
 	// Set barriers. Non-PS SRV reads also need NON_PIXEL_SHADER_RESOURCE.
 	if (descriptorType == DescriptorType::SRV || descriptorType == DescriptorType::UAV)
@@ -731,7 +742,7 @@ void EZ::CommandList_Impl<Base>::OMSetRenderTargets(uint32_t numRenderTargets,
 
 	m_graphicsState->OMSetNumRenderTargets(numRenderTargets);
 
-	Descriptor pRTVs[D3D12_SIMULTANEOUS_RENDER_TARGET_COUNT];
+	Descriptor pRTVs[8];
 	for (auto i = 0u; i < numRenderTargets; ++i)
 	{
 		pRTVs[i] = pRenderTargetViews[i].View;
@@ -739,7 +750,7 @@ void EZ::CommandList_Impl<Base>::OMSetRenderTargets(uint32_t numRenderTargets,
 		m_graphicsState->OMSetRTVFormat(i, pTexture ? pTexture->GetFormat() : Format::UNKNOWN);
 	}
 
-	for (auto i = numRenderTargets; i < D3D12_SIMULTANEOUS_RENDER_TARGET_COUNT; ++i)
+	for (auto i = numRenderTargets; i < 8; ++i)
 		m_graphicsState->OMSetRTVFormat(i, Format::UNKNOWN);
 
 	m_isGraphicsDirty = true;
@@ -1086,12 +1097,19 @@ bool EZ::CommandList_Impl<Base>::createGraphicsPipelineLayouts(
 		const auto maxSpaces = (max)(stageMaxCbvSpaces, (max)(stageMaxSrvSpaces, stageMaxUavSpaces));
 
 		auto& descriptorTables = m_cbvSrvUavTables[stage];
+		auto& tableDirty = m_cbvSrvUavTableDirty[stage];
 		if (descriptorTables[static_cast<uint32_t>(DescriptorType::CBV)].empty())
 			descriptorTables[static_cast<uint32_t>(DescriptorType::CBV)].resize(stageMaxCbvSpaces);
+		if (tableDirty[static_cast<uint32_t>(DescriptorType::CBV)].empty())
+			tableDirty[static_cast<uint32_t>(DescriptorType::CBV)].resize(stageMaxCbvSpaces);
 		if (descriptorTables[static_cast<uint32_t>(DescriptorType::SRV)].empty())
 			descriptorTables[static_cast<uint32_t>(DescriptorType::SRV)].resize(stageMaxSrvSpaces);
+		if (tableDirty[static_cast<uint32_t>(DescriptorType::SRV)].empty())
+			tableDirty[static_cast<uint32_t>(DescriptorType::SRV)].resize(stageMaxSrvSpaces);
 		if (descriptorTables[static_cast<uint32_t>(DescriptorType::UAV)].empty())
 			descriptorTables[static_cast<uint32_t>(DescriptorType::UAV)].resize(stageMaxUavSpaces);
+		if (tableDirty[static_cast<uint32_t>(DescriptorType::UAV)].empty())
+			tableDirty[static_cast<uint32_t>(DescriptorType::UAV)].resize(stageMaxUavSpaces);
 
 		auto& spaceToParamIndexMap = m_graphicsSpaceToParamIndexMap[i];
 		spaceToParamIndexMap[static_cast<uint32_t>(DescriptorType::CBV)].resize(stageMaxCbvSpaces);
@@ -1169,12 +1187,19 @@ bool EZ::CommandList_Impl<Base>::createComputePipelineLayouts(uint32_t maxSample
 	const auto maxSpaces = (max)(maxCbvSpaces, (max)(maxSrvSpaces, maxUavSpaces));
 
 	auto& descriptorTables = m_cbvSrvUavTables[Shader::Stage::CS];
+	auto& tableDirty = m_cbvSrvUavTableDirty[Shader::Stage::CS];
 	if (descriptorTables[static_cast<uint32_t>(DescriptorType::CBV)].empty())
 		descriptorTables[static_cast<uint32_t>(DescriptorType::CBV)].resize(maxCbvSpaces);
+	if (tableDirty[static_cast<uint32_t>(DescriptorType::CBV)].empty())
+		tableDirty[static_cast<uint32_t>(DescriptorType::CBV)].resize(maxCbvSpaces);
 	if (descriptorTables[static_cast<uint32_t>(DescriptorType::SRV)].empty())
 		descriptorTables[static_cast<uint32_t>(DescriptorType::SRV)].resize(maxSrvSpaces);
+	if (tableDirty[static_cast<uint32_t>(DescriptorType::SRV)].empty())
+		tableDirty[static_cast<uint32_t>(DescriptorType::SRV)].resize(maxSrvSpaces);
 	if (descriptorTables[static_cast<uint32_t>(DescriptorType::UAV)].empty())
 		descriptorTables[static_cast<uint32_t>(DescriptorType::UAV)].resize(maxUavSpaces);
+	if (tableDirty[static_cast<uint32_t>(DescriptorType::UAV)].empty())
+		tableDirty[static_cast<uint32_t>(DescriptorType::UAV)].resize(maxUavSpaces);
 
 	m_computeSpaceToParamIndexMap[static_cast<uint32_t>(DescriptorType::CBV)].resize(maxCbvSpaces);
 	m_computeSpaceToParamIndexMap[static_cast<uint32_t>(DescriptorType::SRV)].resize(maxSrvSpaces);
@@ -1239,7 +1264,7 @@ bool EZ::CommandList_Impl<Base>::createShaders()
 	auto csIndex = 0u;
 
 #ifndef XUSG_NO_VULKAN
-	XUSG_N_RETURN(m_shaderLib->CreateShader(Shader::Stage::CS, csIndex, CSBlit2D, sizeof(CSBlit2D),
+	XUSG_N_RETURN(m_shaderLib->CreateShader(Shader::Stage::CS, csIndex, XUSG_DXBC(CSBlit2D),
 		CSBlit2DSpv, sizeof(CSBlit2DSpv)), false);
 #else
 	XUSG_N_RETURN(m_shaderLib->CreateShader(Shader::Stage::CS, csIndex, CSBlit2D, sizeof(CSBlit2D)), false);
@@ -1247,7 +1272,7 @@ bool EZ::CommandList_Impl<Base>::createShaders()
 	m_shaders[CS_BLIT_2D] = m_shaderLib->GetShader(Shader::Stage::CS, csIndex++);
 
 #ifndef XUSG_NO_VULKAN
-	XUSG_N_RETURN(m_shaderLib->CreateShader(Shader::Stage::CS, csIndex, CSBlit3D, sizeof(CSBlit3D),
+	XUSG_N_RETURN(m_shaderLib->CreateShader(Shader::Stage::CS, csIndex, XUSG_DXBC(CSBlit3D),
 		CSBlit3DSpv, sizeof(CSBlit3DSpv)), false);
 #else
 	XUSG_N_RETURN(m_shaderLib->CreateShader(Shader::Stage::CS, csIndex, CSBlit3D, sizeof(CSBlit3D)), false);
@@ -1365,6 +1390,7 @@ void EZ::CommandList_Impl<Base>::dispatchBlit(const Blob& shader, SamplerPreset 
 	uavTable->SetDescriptors(0, 1, &uav.View);
 
 	Base::SetComputePipelineLayout(m_blitPipelineLayout);
+	setComputeDescriptorsDirty();
 	assert(m_computeState);
 	m_computeState->SetPipelineLayout(m_blitPipelineLayout);
 	m_computeState->SetShader(shader);
@@ -1381,6 +1407,7 @@ void EZ::CommandList_Impl<Base>::dispatchBlit(const Blob& shader, SamplerPreset 
 	Base::Dispatch(threadGroupCountX, threadGroupCountY, threadGroupCountZ);
 
 	Base::SetComputePipelineLayout(m_pipelineLayouts[COMPUTE]);
+	setComputeDescriptorsDirty();
 	m_computeState->SetPipelineLayout(m_pipelineLayouts[COMPUTE]);
 	m_isComputeDirty = true;
 	m_pipeline = nullptr;
@@ -1413,6 +1440,7 @@ void EZ::CommandList_Impl<Base>::predraw()
 	if (m_graphicsPipeline && m_pipeline != m_graphicsPipeline)
 	{
 		Base::SetGraphicsPipelineLayout(m_pipelineLayouts[GRAPHICS]);
+		setGraphicsDescriptorsDirty();
 		Base::SetPipelineState(m_graphicsPipeline);
 		m_pipeline = m_graphicsPipeline;
 	}
@@ -1422,27 +1450,28 @@ void EZ::CommandList_Impl<Base>::predraw()
 	{
 		// Create and set sampler table
 		auto& samplerTable = m_samplerTables[i];
-		if (samplerTable)
+		if (samplerTable && m_samplerDirty[i])
 		{
 			const auto descriptorTable = samplerTable->GetSamplerTable(m_descriptorTableLib.get());
 			if (descriptorTable) Base::SetGraphicsDescriptorTable(i, descriptorTable);
-			samplerTable.reset();
+			m_samplerDirty[i] = false;
 		}
 
 		// Create and set CBV/SRV/UAV tables
 		for (uint8_t t = 0; t < CbvSrvUavTypes; ++t)
 		{
 			auto& cbvSrvUavTables = m_cbvSrvUavTables[i][t];
+			auto& tableDirty = m_cbvSrvUavTableDirty[i][t];
 			const auto numSpaces = static_cast<uint32_t>(cbvSrvUavTables.size());
 			for (auto s = 0u; s < numSpaces; ++s)
 			{
 				auto& cbvSrvUavTable = cbvSrvUavTables[s];
-				if (cbvSrvUavTable)
+				if (cbvSrvUavTable && tableDirty[s])
 				{
 					const auto descriptorTable = cbvSrvUavTable->GetCbvSrvUavTable(m_descriptorTableLib.get());
 					if (descriptorTable) Base::SetGraphicsDescriptorTable(
 						m_graphicsSpaceToParamIndexMap[i][t][s], descriptorTable);
-					cbvSrvUavTable.reset();
+					tableDirty[s] = false;
 				}
 			}
 		}
@@ -1496,33 +1525,35 @@ void EZ::CommandList_Impl<Base>::predispatch()
 	if (m_computePipeline && m_pipeline != m_computePipeline)
 	{
 		Base::SetComputePipelineLayout(m_pipelineLayouts[COMPUTE]);
+		setComputeDescriptorsDirty();
 		Base::SetPipelineState(m_computePipeline);
 		m_pipeline = m_computePipeline;
 	}
 
 	// Create and set sampler table
 	auto& samplerTable = m_samplerTables[Shader::Stage::CS];
-	if (samplerTable)
+	if (samplerTable && m_samplerDirty[Shader::Stage::CS])
 	{
 		const auto descriptorTable = samplerTable->GetSamplerTable(m_descriptorTableLib.get());
 		if (descriptorTable) Base::SetComputeDescriptorTable(0, descriptorTable);
-		samplerTable.reset();
+		m_samplerDirty[Shader::Stage::CS] = false;
 	}
 
 	// Create and set CBV/SRV/UAV tables
 	for (uint8_t t = 0; t < CbvSrvUavTypes; ++t)
 	{
 		auto& cbvSrvUavTables = m_cbvSrvUavTables[Shader::Stage::CS][t];
+		auto& tableDirty = m_cbvSrvUavTableDirty[Shader::Stage::CS][t];
 		const auto numSpaces = static_cast<uint32_t>(cbvSrvUavTables.size());
 		for (auto s = 0u; s < numSpaces; ++s)
 		{
 			auto& cbvSrvUavTable = cbvSrvUavTables[s];
-			if (cbvSrvUavTable)
+			if (cbvSrvUavTable && tableDirty[s])
 			{
 				const auto descriptorTable = cbvSrvUavTable->GetCbvSrvUavTable(m_descriptorTableLib.get());
 				if (descriptorTable) Base::SetComputeDescriptorTable(
 					m_computeSpaceToParamIndexMap[t][s], descriptorTable);
-				cbvSrvUavTable.reset();
+				tableDirty[s] = false;
 			}
 		}
 	}
@@ -1581,6 +1612,28 @@ void EZ::CommandList_Impl<Base>::clearUAVs()
 
 	m_clearUAVsUint.clear();
 	m_clearUAVsFloat.clear();
+}
+
+template<typename Base>
+void EZ::CommandList_Impl<Base>::setGraphicsDescriptorsDirty()
+{
+	for (uint8_t i = 0; i < Shader::Stage::NUM_STAGE; ++i)
+	{
+		if (i != Shader::Stage::CS)
+		{
+			m_samplerDirty[i] = true;
+			for (uint8_t t = 0; t < CbvSrvUavTypes; ++t)
+				for (auto& dirty : m_cbvSrvUavTableDirty[i][t]) dirty = true;
+		}
+	}
+}
+
+template<typename Base>
+void EZ::CommandList_Impl<Base>::setComputeDescriptorsDirty()
+{
+	m_samplerDirty[Shader::Stage::CS] = true;
+	for (uint8_t t = 0; t < CbvSrvUavTypes; ++t)
+		for (auto& dirty : m_cbvSrvUavTableDirty[Shader::Stage::CS][t]) dirty = true;
 }
 
 template<typename Base>

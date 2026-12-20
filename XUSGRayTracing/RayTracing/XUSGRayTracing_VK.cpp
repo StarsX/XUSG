@@ -63,7 +63,11 @@ bool Device_VK::createInterface(uint8_t flags)
 	(void)flags;
 	if (!HasAccelerationStructure() && !HasRayTracingPipeline())
 	{
+#ifdef _WIN32
 		OutputDebugString(L"Vulkan ray tracing is not enabled on this device.\n");
+#else
+		cerr << "Vulkan ray tracing is not enabled on this device." << endl;
+#endif
 
 		return false;
 	}

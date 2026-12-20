@@ -1344,7 +1344,7 @@ void Resource_VK::ensureTiling()
 
 	auto mipDims = [&](uint32_t mip, uint32_t& width, uint32_t& height, uint32_t& depth)
 	{
-		width = static_cast<uint32_t>((max)(m_width >> mip, 1ull));
+		width = static_cast<uint32_t>((max)(m_width >> mip, static_cast<uint64_t>(1)));
 		height = (max)(m_height >> mip, 1u);
 		depth = m_is3D ? (max)(m_depthOrArray >> mip, 1u) : 1u;
 	};
@@ -2152,7 +2152,7 @@ bool Texture_VK::Upload(CommandList* pCommandList, Resource* pUploader, const Su
 	{
 		const auto subresource = firstSubresource + i;
 		const auto mip = subresource % (max)(m_mipLevels, 1u);
-		const auto width = static_cast<uint32_t>((max)(m_width >> mip, 1ull));
+		const auto width = static_cast<uint32_t>((max)(m_width >> mip, static_cast<uint64_t>(1)));
 		const auto height = (max)(m_height >> mip, 1u);
 		const auto depth = m_is3D ? (max)(m_depthOrArray >> mip, 1u) : 1u;
 		const auto block = IsCompressedFormat(m_format) ? 4u : 1u;
@@ -2226,7 +2226,7 @@ bool Texture_VK::ReadBack(CommandList* pCommandList, Buffer* pReadBuffer, uint32
 			"Texture::ReadBack subresource is out of range on Vulkan");
 		const auto mip = subresource % mips;
 		const auto layer = m_is3D ? 0u : (subresource / mips) % layers;
-		const auto width = static_cast<uint32_t>((max)(m_width >> mip, 1ull));
+		const auto width = static_cast<uint32_t>((max)(m_width >> mip, static_cast<uint64_t>(1)));
 		const auto height = (max)(m_height >> mip, 1u);
 		const auto depth = m_is3D ? (max)(m_depthOrArray >> mip, 1u) : 1u;
 		const auto pitch = AlignMultiple(RowPitch(m_format, width), 256, texelBytes);
@@ -2464,7 +2464,7 @@ size_t Texture_VK::GetRequiredIntermediateSize(uint32_t firstSubresource, uint32
 	for (auto i = 0u; i < numSubresources; ++i)
 	{
 		const auto mip = (firstSubresource + i) % (max)(m_mipLevels, 1u);
-		const auto width = static_cast<uint32_t>((max)(m_width >> mip, 1ull));
+		const auto width = static_cast<uint32_t>((max)(m_width >> mip, static_cast<uint64_t>(1)));
 		const auto height = (max)(m_height >> mip, 1u);
 		const auto depth = m_is3D ? (max)(m_depthOrArray >> mip, 1u) : 1u;
 		const auto block = IsCompressedFormat(m_format) ? 4u : 1u;
@@ -2598,7 +2598,7 @@ void Texture_VK::fillImageView(ResourceView_VK& view, VkImageViewType viewType, 
 	target.Rendering.loadOp = VK_ATTACHMENT_LOAD_OP_LOAD;
 	target.Rendering.storeOp = VK_ATTACHMENT_STORE_OP_STORE;
 	vkCreateImageView(m_pDevice->GetDevice(), &info, nullptr, &target.Rendering.imageView);
-	target.Width = static_cast<uint32_t>((max)(m_width >> baseMip, 1ull));
+	target.Width = static_cast<uint32_t>((max)(m_width >> baseMip, static_cast<uint64_t>(1)));
 	target.Height = (max)(m_height >> baseMip, 1u);
 	target.BaseMip = baseMip;
 	target.MipCount = static_cast<uint16_t>(info.subresourceRange.levelCount);
@@ -3472,7 +3472,7 @@ void Buffer_VK::GetAllocationInfo(uint64_t& byteSize, uint64_t& alignment, Devic
 {
 	(void)pDevice;
 	(void)resourceFlags;
-	alignment = (max)(requiredAlignment, 65536ull);
+	alignment = (max)(requiredAlignment, static_cast<uint64_t>(65536));
 	byteSize = XUSG_DIV_UP(byteWidth, alignment) * alignment;
 }
 

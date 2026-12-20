@@ -678,12 +678,12 @@ void CommandList_VK::ResolveSubresourceRegion(Resource* pDstResource, uint32_t d
 	region.dstSubresource.baseArrayLayer = pDst->Is3D() ? 0 : dstSubresource / dstMips;
 	region.dstSubresource.layerCount = 1;
 	region.dstOffset = { static_cast<int32_t>(dstX), static_cast<int32_t>(dstY), 0 };
-	region.extent.width = static_cast<uint32_t>((max)(srcRect.Right - srcRect.Left, 0l));
-	region.extent.height = static_cast<uint32_t>((max)(srcRect.Bottom - srcRect.Top, 0l));
+	region.extent.width = static_cast<uint32_t>((max)(srcRect.Right - srcRect.Left, 0));
+	region.extent.height = static_cast<uint32_t>((max)(srcRect.Bottom - srcRect.Top, 0));
 	region.extent.depth = 1;
 	if (!region.extent.width || !region.extent.height)
 	{
-		region.extent.width = static_cast<uint32_t>((max)(pSrc->GetWidth() >> region.srcSubresource.mipLevel, 1ull));
+		region.extent.width = static_cast<uint32_t>((max)(pSrc->GetWidth() >> region.srcSubresource.mipLevel, static_cast<uint64_t>(1)));
 		region.extent.height = (max)(pSrc->GetHeight() >> region.srcSubresource.mipLevel, 1u);
 	}
 
@@ -1077,8 +1077,8 @@ void CommandList_VK::ResolveSubresourceRegionAsync(Resource* pDstResource, uint3
 		const auto mip = srcSubresource % mips;
 		fullRect.Left = 0;
 		fullRect.Top = 0;
-		fullRect.Right = static_cast<long>((max)(pSrc->GetWidth() >> mip, 1ull));
-		fullRect.Bottom = static_cast<long>((max)(pSrc->GetHeight() >> mip, 1u));
+		fullRect.Right = static_cast<int32_t>((max)(pSrc->GetWidth() >> mip, static_cast<uint64_t>(1)));
+		fullRect.Bottom = static_cast<int32_t>((max)(pSrc->GetHeight() >> mip, 1u));
 		pSrcRect = &fullRect;
 	}
 
@@ -1510,12 +1510,12 @@ void CommandList_VK::resolveMinMax(Resource* pDstResource, uint32_t dstSubresour
 	const auto dstMip = dstSubresource % dstMips;
 	const auto srcLayer = pSrc->Is3D() ? 0u : srcSubresource / srcMips;
 	const auto dstLayer = pDst->Is3D() ? 0u : dstSubresource / dstMips;
-	auto width = static_cast<uint32_t>((max)(srcRect.Right - srcRect.Left, 0l));
-	auto height = static_cast<uint32_t>((max)(srcRect.Bottom - srcRect.Top, 0l));
+	auto width = static_cast<uint32_t>((max)(srcRect.Right - srcRect.Left, 0));
+	auto height = static_cast<uint32_t>((max)(srcRect.Bottom - srcRect.Top, 0));
 	VkOffset2D offset = { srcRect.Left, srcRect.Top };
 	if (!width || !height)
 	{
-		width = static_cast<uint32_t>((max)(pSrc->GetWidth() >> srcMip, 1ull));
+		width = static_cast<uint32_t>((max)(pSrc->GetWidth() >> srcMip, static_cast<uint64_t>(1)));
 		height = (max)(pSrc->GetHeight() >> srcMip, 1u);
 		offset = { 0, 0 };
 	}

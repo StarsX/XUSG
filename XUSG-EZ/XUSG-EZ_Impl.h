@@ -324,6 +324,8 @@ namespace XUSG
 			void clearUAVs();
 			void setBarriers(uint32_t numResources, const ResourceView* pResourceViews,
 				ResourceState state = ResourceState::COMMON);
+			void setGraphicsDescriptorsDirty();
+			void setComputeDescriptorsDirty();
 
 			static uint32_t generateBarriers(ResourceBarrier* pBarriers, const ResourceView& resrouceView,
 				uint32_t numBarriers = 0, BarrierFlag flags = BarrierFlag::NONE,
@@ -337,6 +339,7 @@ namespace XUSG
 			Graphics::State::uptr		m_graphicsState;
 			Compute::State::uptr		m_computeState;
 			Util::DescriptorTable::uptr	m_samplerTables[Shader::Stage::NUM_STAGE];
+			bool m_samplerDirty[Shader::Stage::NUM_STAGE];
 
 			const XUSG::InputLayout* m_pInputLayout;
 			XUSG::PipelineLayout m_pipelineLayouts[NUM_PIPELINE_LAYOUT];
@@ -350,6 +353,7 @@ namespace XUSG
 
 			std::vector<Descriptor> m_descriptors;
 			std::vector<Util::DescriptorTable::uptr> m_cbvSrvUavTables[Shader::Stage::NUM_STAGE][CbvSrvUavTypes];
+			std::vector<uint8_t> m_cbvSrvUavTableDirty[Shader::Stage::NUM_STAGE][CbvSrvUavTypes];
 			std::vector<ResourceBarrier> m_barriers;
 			std::vector<ClearDSV> m_clearDSVs;
 			std::vector<ClearRTV> m_clearRTVs;

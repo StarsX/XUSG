@@ -4,6 +4,8 @@
 
 #pragma once
 
+#include <unordered_set>
+
 #include "XUSGRayTracing-EZ.h"
 #include "XUSG-EZ_Impl.h"
 #include "XUSGUltimate-EZ_Impl.h"
@@ -139,12 +141,25 @@ namespace XUSG
 				//using ShaderTablePtr = ShaderTable*;
 				using CShaderTablePtr = const ShaderTable*;
 
+				struct AddressRange
+				{
+					uint64_t StartAddress;
+					uint64_t SizeInBytes;
+				};
+
+				struct AddressRangeAndStride
+				{
+					uint64_t StartAddress;
+					uint64_t SizeInBytes;
+					uint64_t StrideInBytes;
+				};
+
 				struct DX12DispatchRaysDescHeader
 				{
-					D3D12_GPU_VIRTUAL_ADDRESS_RANGE RayGenerationShaderRecord;
-					D3D12_GPU_VIRTUAL_ADDRESS_RANGE_AND_STRIDE MissShaderTable;
-					D3D12_GPU_VIRTUAL_ADDRESS_RANGE_AND_STRIDE HitGroupTable;
-					D3D12_GPU_VIRTUAL_ADDRESS_RANGE_AND_STRIDE CallableShaderTable;
+					AddressRange RayGenerationShaderRecord;
+					AddressRangeAndStride MissShaderTable;
+					AddressRangeAndStride HitGroupTable;
+					AddressRangeAndStride CallableShaderTable;
 				};
 
 				struct ArgumentBufferVA
@@ -163,6 +178,7 @@ namespace XUSG
 				using UltimateEZ::clearUAVs;
 				using UltimateEZ::COMPUTE;
 				using UltimateEZ::m_cbvSrvUavTables;
+				using UltimateEZ::m_cbvSrvUavTableDirty;
 				using UltimateEZ::m_computeSpaceToParamIndexMap;
 				using UltimateEZ::m_computeConstantParamIndex;
 				using UltimateEZ::m_pipelineLayouts;
@@ -171,6 +187,7 @@ namespace XUSG
 				using UltimateEZ::m_barriers;
 				using UltimateEZ::m_descriptorTableLib;
 				using UltimateEZ::m_samplerTables;
+				using UltimateEZ::m_samplerDirty;
 				using UltimateEZ::m_spaceStarts;
 				using UltimateEZ::recordSpaceStarts;
 				using UltimateEZ::spaceStart;

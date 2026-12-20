@@ -557,9 +557,11 @@ DescriptorTable DescriptorTableLib_VK::createCbvSrvUavTable(const string& key, D
 		for (auto i = 0u; i < numDescriptors; ++i)
 		{
 			const auto pView = static_cast<const ResourceView_VK*>(pDescriptors[i]);
-			memset(dst, 0, descriptorStride);
-			if (pView) writeResource(pView, dst);
-			else writeNullResource(dst);
+			if (pView)
+			{
+				memset(dst, 0, descriptorStride);
+				writeResource(pView, dst);
+			}
 			dst += descriptorStride;
 		}
 

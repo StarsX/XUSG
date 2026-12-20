@@ -6,6 +6,13 @@
 #include "XUSGResource_VK.h"
 #include "XUSGEnum_VK.h"
 
+#ifndef _WIN32
+#include <sys/eventfd.h>
+#include <unistd.h>
+#include <errno.h>
+#include <cstdint>
+#endif
+
 using namespace std;
 using namespace XUSG;
 
@@ -79,7 +86,14 @@ namespace
 	{
 		char* value = nullptr;
 		size_t length = 0;
+#ifdef _WIN32
 		if (_dupenv_s(&value, &length, name) || !value) return false;
+#else
+		(void)length;
+		const auto env = getenv(name);
+		value = env ? strdup(env) : nullptr;
+		if (!value) return false;
+#endif
 
 		auto found = false;
 		for (auto p = value; *p; )
@@ -99,7 +113,14 @@ namespace
 	{
 		char* value = nullptr;
 		size_t length = 0;
+#ifdef _WIN32
 		if (_dupenv_s(&value, &length, "XUSG_SINGLE_QUEUE") == 0 && value)
+#else
+		(void)length;
+		const auto env = getenv("XUSG_SINGLE_QUEUE");
+		value = env ? strdup(env) : nullptr;
+		if (value)
+#endif
 		{
 			const auto enabled = value[0] && value[0] != '0';
 			free(value);
@@ -1811,7 +1832,11 @@ bool Device_VK::createInstance()
 
 	vector<const char*> enabled;
 	enabled.push_back(VK_KHR_SURFACE_EXTENSION_NAME);
+#ifdef _WIN32
 	enabled.push_back(VK_KHR_WIN32_SURFACE_EXTENSION_NAME);
+#else
+	enabled.push_back(VK_KHR_XCB_SURFACE_EXTENSION_NAME);
+#endif
 	if (m_apiVersion < VK_API_VERSION_1_1)
 	{
 		if (!HasExtension(exts, VK_KHR_GET_PHYSICAL_DEVICE_PROPERTIES_2_EXTENSION_NAME))
@@ -2050,6 +2075,15 @@ bool Device_VK::createDevice()
 		robust.pNext = featureNext;
 		featureNext = &robust;
 	}
+	const auto imageRobustnessExt = !coreDynamicRendering &&
+		HasExtension(exts, VK_EXT_IMAGE_ROBUSTNESS_EXTENSION_NAME);
+	VkPhysicalDeviceImageRobustnessFeatures imageRobustness = {};
+	imageRobustness.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_IMAGE_ROBUSTNESS_FEATURES;
+	if (imageRobustnessExt)
+	{
+		imageRobustness.pNext = featureNext;
+		featureNext = &imageRobustness;
+	}
 	if (m_vertexAttributeDivisor)
 	{
 		divisor.pNext = featureNext;
@@ -2154,7 +2188,12 @@ bool Device_VK::createDevice()
 	if (m_deviceGeneratedCommands && !dgcFeatures.deviceGeneratedCommands) m_deviceGeneratedCommands = false;
 	if (m_deviceGeneratedCommands) enabled.push_back(VK_EXT_DEVICE_GENERATED_COMMANDS_EXTENSION_NAME);
 	if (m_nullDescriptor && !robust.nullDescriptor) m_nullDescriptor = false;
-	if (m_nullDescriptor) enabled.push_back(robustName);
+	const auto robustBufferAccess = features.features.robustBufferAccess == VK_TRUE;
+	const auto robustBufferAccess2 = robustName && robustBufferAccess && robust.robustBufferAccess2 == VK_TRUE;
+	const auto robustImageAccess2 = robustName && robust.robustImageAccess2 == VK_TRUE;
+	if (m_nullDescriptor || robustBufferAccess2 || robustImageAccess2) enabled.push_back(robustName);
+	const auto robustImageAccess = imageRobustnessExt && imageRobustness.robustImageAccess == VK_TRUE;
+	if (robustImageAccess) enabled.push_back(VK_EXT_IMAGE_ROBUSTNESS_EXTENSION_NAME);
 	if (m_maintenance5 && !maintenance5.maintenance5) m_maintenance5 = false;
 	if (m_maintenance5) enabled.push_back(VK_KHR_MAINTENANCE_5_EXTENSION_NAME);
 	if (m_conditionalRendering && !conditional.conditionalRendering) m_conditionalRendering = false;
@@ -3344,6 +3383,7 @@ bool Device_VK::createDevice()
 		features13.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VULKAN_1_3_FEATURES;
 		features13.pNext = promoted;
 		features13.dynamicRendering = VK_TRUE;
+		features13.robustImageAccess = supported13.robustImageAccess;
 		features13.synchronization2 = m_synchronization2 ? VK_TRUE : VK_FALSE;
 		features13.shaderDemoteToHelperInvocation = m_shaderDemoteToHelperInvocation ? VK_TRUE : VK_FALSE;
 		features13.subgroupSizeControl = m_subgroupSizeControl ? VK_TRUE : VK_FALSE;
@@ -3413,12 +3453,23 @@ bool Device_VK::createDevice()
 	}
 
 	VkPhysicalDeviceRobustness2FeaturesKHR robustEnable = {};
-	if (m_nullDescriptor)
+	if (m_nullDescriptor || robustBufferAccess2 || robustImageAccess2)
 	{
 		robustEnable.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_ROBUSTNESS_2_FEATURES_KHR;
 		robustEnable.pNext = featureChain;
-		robustEnable.nullDescriptor = VK_TRUE;
+		robustEnable.robustBufferAccess2 = robustBufferAccess2 ? VK_TRUE : VK_FALSE;
+		robustEnable.robustImageAccess2 = robustImageAccess2 ? VK_TRUE : VK_FALSE;
+		robustEnable.nullDescriptor = m_nullDescriptor ? VK_TRUE : VK_FALSE;
 		featureChain = &robustEnable;
+	}
+
+	VkPhysicalDeviceImageRobustnessFeatures imageRobustnessEnable = {};
+	if (robustImageAccess)
+	{
+		imageRobustnessEnable.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_IMAGE_ROBUSTNESS_FEATURES;
+		imageRobustnessEnable.pNext = featureChain;
+		imageRobustnessEnable.robustImageAccess = VK_TRUE;
+		featureChain = &imageRobustnessEnable;
 	}
 
 	VkPhysicalDeviceVertexAttributeDivisorFeatures divisorEnable = {};
@@ -3960,8 +4011,7 @@ bool Device_VK::createDevice()
 	enabledFeatures.multiDrawIndirect = supported.multiDrawIndirect;
 	enabledFeatures.depthClamp = supported.depthClamp;
 	enabledFeatures.fragmentStoresAndAtomics = supported.fragmentStoresAndAtomics;
-	enabledFeatures.robustBufferAccess =
-		(m_cooperativeMatrixRobustBufferAccess || m_cooperativeVectorRobustBufferAccess) ? VK_TRUE : VK_FALSE;
+	enabledFeatures.robustBufferAccess = robustBufferAccess ? VK_TRUE : VK_FALSE;
 	enabledFeatures.shaderInt64 = supported.shaderInt64;
 	enabledFeatures.shaderInt16 = m_shaderInt16 ? VK_TRUE : VK_FALSE;
 	enabledFeatures.shaderFloat64 = m_shaderFloat64 ? VK_TRUE : VK_FALSE;
@@ -4434,8 +4484,6 @@ bool CommandLayout_VK::Create(Device* pDevice, uint32_t byteStride, uint32_t num
 			if (!traceRaysIndirect2) return false;
 			assert(!m_traceRays && !graphics && !m_isDispatch);
 			if (m_traceRays || graphics || m_isDispatch) return false;
-			static_assert(sizeof(VkTraceRaysIndirectCommand2KHR) == sizeof(D3D12_DISPATCH_RAYS_DESC));
-			static_assert(offsetof(VkTraceRaysIndirectCommand2KHR, depth) == offsetof(D3D12_DISPATCH_RAYS_DESC, Depth));
 			token.type = VK_INDIRECT_COMMANDS_TOKEN_TYPE_TRACE_RAYS2_EXT;
 			offset += sizeof(VkTraceRaysIndirectCommand2KHR);
 			m_traceRays = true;
@@ -4684,7 +4732,9 @@ SwapChain_VK::~SwapChain_VK()
 bool SwapChain_VK::Create(void* pFactory, void* hWnd, void* pDevice, uint8_t bufferCount,
 	uint32_t width, uint32_t height, Format format, SwapChainFlag flags, bool windowed)
 {
+#ifdef _WIN32
 	(void)pFactory;
+#endif
 	(void)windowed;
 	const auto queue = static_cast<VkQueue>(pDevice);
 	QueueNative native = {};
@@ -4696,11 +4746,19 @@ bool SwapChain_VK::Create(void* pFactory, void* hWnd, void* pDevice, uint8_t buf
 	m_family = native.Family;
 	assert(m_pDevice);
 
+#ifdef _WIN32
 	VkWin32SurfaceCreateInfoKHR surface = {};
 	surface.sType = VK_STRUCTURE_TYPE_WIN32_SURFACE_CREATE_INFO_KHR;
 	surface.hwnd = static_cast<HWND>(hWnd);
 	surface.hinstance = GetModuleHandle(nullptr);
 	XUSG_VK_CHECK(vkCreateWin32SurfaceKHR(m_pDevice->GetInstance(), &surface, nullptr, &m_surface), cerr, false);
+#else
+	VkXcbSurfaceCreateInfoKHR surface = {};
+	surface.sType = VK_STRUCTURE_TYPE_XCB_SURFACE_CREATE_INFO_KHR;
+	surface.connection = static_cast<xcb_connection_t*>(pFactory);
+	surface.window = static_cast<xcb_window_t>(reinterpret_cast<uintptr_t>(hWnd));
+	XUSG_VK_CHECK(vkCreateXcbSurfaceKHR(m_pDevice->GetInstance(), &surface, nullptr, &m_surface), cerr, false);
+#endif
 
 	VkBool32 supported = VK_FALSE;
 	vkGetPhysicalDeviceSurfaceSupportKHR(m_pDevice->GetPhysicalDevice(), m_family, m_surface, &supported);
@@ -5329,3 +5387,39 @@ void XUSG::DropUnsupportedStorageInputOutput16(const Device_VK* pDevice, const v
 	pOut = storage.data();
 	outSize = storage.size() * sizeof(uint32_t);
 }
+
+#ifndef _WIN32
+void* XUSG::CreateEvent()
+{
+	const auto fd = eventfd(0, EFD_CLOEXEC);
+	if (fd < 0) return nullptr;
+
+	return reinterpret_cast<void*>(static_cast<intptr_t>(fd));
+}
+
+void XUSG::WaitEvent(void* event)
+{
+	uint64_t value = 0;
+	const auto fd = static_cast<int>(reinterpret_cast<intptr_t>(event));
+	while (read(fd, &value, sizeof(value)) < 0)
+	{
+		if (errno != EINTR) break;
+	}
+}
+
+void XUSG::CloseEvent(void* event)
+{
+	const auto fd = static_cast<int>(reinterpret_cast<intptr_t>(event));
+	if (fd >= 0) close(fd);
+}
+
+void XUSG::SignalEvent(void* event)
+{
+	const uint64_t value = 1;
+	const auto fd = static_cast<int>(reinterpret_cast<intptr_t>(event));
+	while (write(fd, &value, sizeof(value)) < 0)
+	{
+		if (errno != EINTR) break;
+	}
+}
+#endif
