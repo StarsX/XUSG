@@ -997,6 +997,13 @@ void XUSG::RayTracing::EZ::CommandList_Impl<CoreList, UltimateList, RTList>::pre
 			}
 		}
 	}
+
+	for (const auto& set : m_computeSetDescriptorTables)
+	{
+		const auto spaceIndex = set.Space - spaceStart(Shader::Stage::CS, set.Type);
+		CoreList::SetComputeDescriptorTable(m_computeSpaceToParamIndexMap[static_cast<uint32_t>(set.Type)][spaceIndex], set.Table);
+	}
+	m_computeSetDescriptorTables.clear();
 }
 
 template<typename CoreList, typename UltimateList, typename RTList>

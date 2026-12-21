@@ -225,6 +225,7 @@ namespace XUSG
 				using CoreEZ::recordSpaceStarts;
 				using CoreEZ::spaceStart;
 				using CoreEZ::m_graphicsSetDescriptorTables;
+				using CoreEZ::m_computeSetDescriptorTables;
 				using CoreEZ::m_graphicsSetSingle32BitConstants;
 				using CoreEZ::m_graphicsSet32BitConstants;
 				using CoreEZ::COMPUTE;

@@ -52,6 +52,7 @@ EZ::CommandList_Impl<Base>::CommandList_Impl() :
 	m_graphicsSpaceToParamIndexMap(),
 	m_computeSpaceToParamIndexMap(),
 	m_graphicsSetDescriptorTables(),
+	m_computeSetDescriptorTables(),
 	m_spaceStarts(),
 	m_graphicsConstantParamIndices(),
 	m_computeConstantParamIndex(0),
@@ -610,10 +611,10 @@ void EZ::CommandList_Impl<Base>::SetGraphicsDescriptorTable(Shader::Stage stage,
 }
 
 template<typename Base>
-void EZ::CommandList_Impl<Base>::SetComputeDescriptorTable(DescriptorType descriptorType, const DescriptorTable& descriptorTable, uint32_t space) const
+void EZ::CommandList_Impl<Base>::SetComputeDescriptorTable(DescriptorType descriptorType, const DescriptorTable& descriptorTable, uint32_t space)
 {
-	const auto spaceIndex = space - spaceStart(Shader::Stage::CS, descriptorType);
-	Base::SetComputeDescriptorTable(m_computeSpaceToParamIndexMap[static_cast<uint32_t>(descriptorType)][spaceIndex], descriptorTable);
+	// Defer setting the descriptor table after pipeline layout set
+	m_computeSetDescriptorTables.emplace_back(SetDescriptorTable{ Shader::Stage::CS, descriptorType, descriptorTable, space });
 }
 
 template<typename Base>
@@ -1557,6 +1558,13 @@ void EZ::CommandList_Impl<Base>::predispatch()
 			}
 		}
 	}
+
+	for (const auto& set : m_computeSetDescriptorTables)
+	{
+		const auto spaceIndex = set.Space - spaceStart(Shader::Stage::CS, set.Type);
+		Base::SetComputeDescriptorTable(m_computeSpaceToParamIndexMap[static_cast<uint32_t>(set.Type)][spaceIndex], set.Table);
+	}
+	m_computeSetDescriptorTables.clear();
 }
 
 template<typename Base>

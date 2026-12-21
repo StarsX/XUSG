@@ -188,6 +188,7 @@ namespace XUSG
 				using UltimateEZ::m_descriptorTableLib;
 				using UltimateEZ::m_samplerTables;
 				using UltimateEZ::m_samplerDirty;
+				using UltimateEZ::m_computeSetDescriptorTables;
 				using UltimateEZ::m_spaceStarts;
 				using UltimateEZ::recordSpaceStarts;
 				using UltimateEZ::spaceStart;

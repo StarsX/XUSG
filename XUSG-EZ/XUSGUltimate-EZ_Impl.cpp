@@ -1030,6 +1030,13 @@ void XUSG::Ultimate::EZ::CommandList_Impl<CoreList, UltimateList>::predispatchGr
 			}
 		}
 	}
+
+	for (const auto& set : m_computeSetDescriptorTables)
+	{
+		const auto spaceIndex = set.Space - spaceStart(Shader::Stage::CS, set.Type);
+		CoreList::SetComputeDescriptorTable(m_computeSpaceToParamIndexMap[static_cast<uint32_t>(set.Type)][spaceIndex], set.Table);
+	}
+	m_computeSetDescriptorTables.clear();
 }
 
 template<typename CoreList, typename UltimateList>
